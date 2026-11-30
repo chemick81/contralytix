@@ -84,7 +84,11 @@ async function dltxPost(token, path, timeoutMs) {
   const body = await res.json().catch(() => ({}));
   if (res.status === 403) throw new DltxError(body && body.error === 'insufficient_scope' ? 'insufficient_scope' : 'token_invalid');
   if (res.status === 401) throw new DltxError('token_invalid');
-  if (!res.ok) throw new DltxError('api_error', `HTTP ${res.status}${body && body.error ? ' ' + body.error : ''}`);
+  if (!res.ok) {
+    const e = body && (body.error || body.message);
+    const t = e && typeof e === 'object' ? (e.message || e.code || JSON.stringify(e)) : e;
+    throw new DltxError('api_error', `HTTP ${res.status}${t ? ' ' + String(t).slice(0, 200) : ''}`);
+  }
   return body;
 }
 

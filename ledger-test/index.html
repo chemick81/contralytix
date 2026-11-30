@@ -23859,9 +23859,22 @@ function dlxBrokerReportText(rep){
       ? `Aucune connexion que Contralytix peut relancer chez Deltalytix (trouvée : ${found.join(', ')}). Recrée-la dans Deltalytix avec Tradovate ou Rithmic.`
       : 'Aucune connexion Tradovate / Rithmic dans Deltalytix : relie ta plateforme dans Deltalytix.';
   }
-  return (rep.r||[]).map(x=> x.ok
-    ? `${dlxSvcLabel(x.s)} : ${x.n ? `${x.n} nouveau${x.n>1?'x':''} trade${x.n>1?'s':''}` : 'aucun nouveau trade'}`
-    : `${dlxSvcLabel(x.s)} : échec${x.m ? ` (${x.m})` : x.c ? ` (${x.c})` : ''}, vérifie la connexion dans Deltalytix`).join(' · ');
+  // Regroupé par plateforme (30/11/2026 : 6 connexions Tradovate donnaient 6 lignes).
+  const by = new Map();
+  for(const x of (rep.r||[])){
+    const k = dlxSvcLabel(x.s);
+    const g = by.get(k) || { ok:0, n:0, fail:[] };
+    if(x.ok){ g.ok++; g.n += Number(x.n)||0; } else g.fail.push(x.m || x.c || 'erreur');
+    by.set(k, g);
+  }
+  const plural = (n, w)=> `${n} ${w}${n>1?'s':''}`;
+  return [...by].map(([k, g])=>{
+    const tot = g.ok + g.fail.length;
+    const head = tot > 1 ? `${k} (${plural(tot,'connexion')})` : k;
+    const okTxt = g.ok ? (g.n ? `${g.n} nouveau${g.n>1?'x':''} trade${g.n>1?'s':''}` : 'aucun nouveau trade') : '';
+    const failTxt = g.fail.length ? `${tot>1 ? plural(g.fail.length,'échec') : 'échec'} (${[...new Set(g.fail)].join(' ; ')}), vérifie dans Deltalytix` : '';
+    return `${head} : ${[okTxt, failTxt].filter(Boolean).join(', ')}`;
+  }).join(' · ');
 }
 function dlxTakeBrokerReport(raw){
   let rep = null;

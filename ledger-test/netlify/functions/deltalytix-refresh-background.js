@@ -41,7 +41,12 @@ async function brokerSync(token) {
     try {
       const r = await L.dltxPost(token, `/connections/${encodeURIComponent(c.id)}/sync`, BROKER_TIMEOUT_MS);
       // 200 avec un avertissement (ex. connexion broker à refaire côté Deltalytix) : signalé tel quel.
-      const warn = r && (r.warning || r.error || (r.status && r.status !== 'ok' && r.status !== 'success' ? r.status : null));
+      // status vaut par ex. 'completed' quand tout va bien (vu le 30/11/2026) : seuls warning / error / un
+      // statut d'échec explicite sont signalés.
+      const st = String((r && r.status) || '').toLowerCase();
+      const badSt = /fail|error|invalid|expired|denied/.test(st);
+      const txt = (v) => (v && typeof v === 'object' ? (v.message || v.code || JSON.stringify(v)) : v);
+      const warn = r && (txt(r.warning) || txt(r.error) || (badSt ? r.status : null));
       return { service: c.service, ok: !warn, imported: Number(r && r.imported) || 0, code: warn ? 'warning' : null, msg: warn ? String(warn).slice(0, 160) : null };
     } catch (e) {
       if (e.code === 'token_invalid') throw e;
