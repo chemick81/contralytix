@@ -9074,6 +9074,43 @@ function poAt(arr, n){ if(!Array.isArray(arr) || !arr.length) return null; const
 function poMoney(v){ return pilotMoney(v, 'USD'); }
 function poSigned(v){ return (v > 0 ? '+' : '') + poMoney(v); }
 function poManualBalance(accId){ const b = (planSettings().payoutBalances || {})[accId]; return b && Number.isFinite(Number(b.v)) ? { v:Number(b.v), at:b.at || null, override:!!b.override, src:b.src || null, day:b.day || null } : null; }
+// Solde retenu pour un compte (30/11/2026). Le solde Deltalytix ne déduit pas toujours les frais
+// (FFFUNDED709486 : 52 330,54 $ chez Deltalytix contre 52 199,50 $ chez Tradovate). Ordre :
+//   1. solde corrigé à la main (override sans relevé) ;
+//   2. solde d'un relevé importé + P&L journaliers NETS connus après la date du relevé (Deltalytix) ;
+//   3. solde Deltalytix ;  4. solde saisi.
+function accBestBalance(a){
+  if(!a) return null;
+  const h = dlxHealthOf(a.id);
+  const man = poManualBalance(a.id);
+  const dlxBal = h && h.balance != null ? Number(h.balance) : null;
+  // Un relevé importé est enregistré comme « override » avec sa source : on le complète quand même
+  // avec les journées suivantes. Une correction à la main (sans source) reste telle quelle.
+  if(man && man.override && !(man.src && man.day)) return { v: man.v, kind:'override', man, dlxBal };
+  if(man && man.src && man.day){
+    let extra = 0, n = 0;
+    (state.dormancyLogs || []).forEach(l=>{
+      if(String(l.accountId) === String(a.id) && l.day > man.day && l.pnl !== null && l.pnl !== undefined && l.pnl !== '' && Number.isFinite(Number(l.pnl))){ extra += Number(l.pnl); n++; }
+    });
+    return { v: Math.round((man.v + extra) * 100) / 100, kind:'stmt', man, extra: Math.round(extra * 100) / 100, days: n, dlxBal };
+  }
+  if(dlxBal != null) return { v: dlxBal, kind:'dlx', dlxBal };
+  if(man) return { v: man.v, kind:'manual', man, dlxBal };
+  return null;
+}
+function accBalanceTip(bb){
+  if(!bb) return '';
+  const usd = v => fmtMoneyCur(v, 'USD');
+  if(bb.kind === 'stmt'){
+    const src = bb.man.src === 'rithmic' ? 'R|Trader Pro' : 'Tradovate';
+    let t = `Solde du relevé ${src} du ${fmtDate(bb.man.day)} (${usd(bb.man.v)})`;
+    if(bb.days) t += ` + P&L net des ${bb.days} journée${bb.days>1?'s':''} suivante${bb.days>1?'s':''} (${bb.extra>=0?'+':''}${usd(bb.extra)})`;
+    if(bb.dlxBal != null && Math.abs(bb.dlxBal - bb.v) >= 0.01) t += `. Deltalytix indique ${usd(bb.dlxBal)} (frais non déduits)`;
+    return t + '.';
+  }
+  if(bb.kind === 'override') return 'Solde corrigé à la main sur la fiche Payout.';
+  return '';
+}
 async function poSaveManualBalance(accId, v, override, meta){
   const cur = planStored() || {};
   const map = { ...(cur.payoutBalances || {}) };
@@ -9123,8 +9160,9 @@ function payoutStatus(a){
   const dlxBal = h && h.balance != null ? Number(h.balance) : null;
   // Solde corrigé à la main (override, 23/11/2026) : prioritaire sur Deltalytix jusqu'à ce que le
   // trader rende la main. Sinon Deltalytix d'abord, puis le solde saisi ou importé.
-  const useMan = man && (man.override || dlxBal == null);
-  const bal = useMan ? man.v : dlxBal;
+  const bb = accBestBalance(a);
+  const useMan = !!(bb && bb.kind !== 'dlx');
+  const bal = bb ? bb.v : null;
   const size = accSizeNum(a);
   // Solde de départ cohérent avec la source du solde (24/11/2026) : un solde Deltalytix va avec le départ
   // réglé dans Deltalytix ; un solde saisi, corrigé ou importé est celui de la plateforme, donc il va avec
@@ -24245,7 +24283,8 @@ function dlxHealthCat(a){
   const tg = a.type==='CHALLENGE' && h.remainingToTarget!=null;
   const prog = tg ? (h.targetProgress!=null ? h.targetProgress : (h.remainingToTarget<=0 ? 100 : null)) : null;
   if(dd==null && prog==null && h.balance==null) return null;
-  return { dd, prog, done: tg && (h.remainingToTarget<=0 || (prog!=null && prog>=100)), balance: h.balance, last: h.lastTradeDay };
+  const bb = accBestBalance(a);
+  return { dd, prog, done: tg && (h.remainingToTarget<=0 || (prog!=null && prog>=100)), balance: bb ? bb.v : h.balance, last: h.lastTradeDay };
 }
 // Raccourcis du filtre « Santé » (mêmes seuils que les jauges des cartes : 20 % et 50 %).
 const ACC_HEALTH = {
@@ -24297,12 +24336,16 @@ function dlxCardHealthHtml(a){
     const need = 'avec Premium';
     return `<div class="dlx-health dlx-health-lock" title="D’après Deltalytix, à la synchro ${dlxAgo(d.health && d.health.at)}"><span class="dlx-logo xs" aria-hidden="true"></span><span>${h.lastTradeDay?`Dernier trade : <strong>${fmtDate(h.lastTradeDay)}</strong> · `:''}<span class="dlx-lock-txt">${icon('lock')}Solde, drawdown et objectif ${need}</span></span>${!isPrem ? `<button type="button" class="btn btn-ghost btn-sm" data-dlx-upsell>Voir Premium</button>` : ''}</div>`;
   }
-  const tip = `D’après Deltalytix, à la synchro ${dlxAgo(d.health && d.health.at)}. Solde calculé sur les trades clôturés (positions ouvertes non comprises).`;
+  const bb = accBestBalance(a);
+  const balV = bb ? bb.v : h.balance;
+  const balTip = accBalanceTip(bb);
+  const tip = escapeHtml(`D’après Deltalytix, à la synchro ${dlxAgo(d.health && d.health.at)}. ` + (balTip || 'Solde calculé sur les trades clôturés (positions ouvertes non comprises).'));
+  const balMark = bb && bb.kind === 'stmt' ? ` <span class="text-dim" style="font-size:11px;">(relevé + Deltalytix)</span>` : '';
   const ddKnown = h.remainingLoss!=null;
   const tgKnown = a.type==='CHALLENGE' && h.remainingToTarget!=null;
   if(!ddKnown && !tgKnown){
-    if(!h.lastTradeDay && h.balance==null) return '';
-    return `<div class="dlx-health" title="${tip}"><span class="dlx-logo xs" aria-hidden="true"></span><span>${h.balance!=null?`Solde <strong>${usd(h.balance)}</strong>${h.lastTradeDay?' · ':''}`:''}${h.lastTradeDay?`Dernier trade : <strong>${fmtDate(h.lastTradeDay)}</strong>`:''}</span></div>`;
+    if(!h.lastTradeDay && balV==null) return '';
+    return `<div class="dlx-health" title="${tip}"><span class="dlx-logo xs" aria-hidden="true"></span><span>${balV!=null?`Solde <strong>${usd(balV)}</strong>${balMark}${h.lastTradeDay?' · ':''}`:''}${h.lastTradeDay?`Dernier trade : <strong>${fmtDate(h.lastTradeDay)}</strong>`:''}</span></div>`;
   }
   let gauges = '';
   if(ddKnown){
@@ -24326,7 +24369,7 @@ function dlxCardHealthHtml(a){
     </div>`;
   }
   return `<div class="dlx-health dlx-health-g" title="${tip}">
-    <div class="dlx-g-head"><span class="dlx-logo xs" aria-hidden="true"></span>${h.balance!=null?`<span>Solde <strong>${usd(h.balance)}</strong></span>`:''}${h.lastTradeDay?`<span class="dlx-g-last">Dernier trade ${fmtDate(h.lastTradeDay)}</span>`:''}</div>
+    <div class="dlx-g-head"><span class="dlx-logo xs" aria-hidden="true"></span>${balV!=null?`<span>Solde <strong>${usd(balV)}</strong>${balMark}</span>`:''}${h.lastTradeDay?`<span class="dlx-g-last">Dernier trade ${fmtDate(h.lastTradeDay)}</span>`:''}</div>
     <div class="dlx-g-grid">${gauges}</div>
   </div>`;
 }
