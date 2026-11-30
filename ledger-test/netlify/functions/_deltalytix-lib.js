@@ -4,7 +4,7 @@
 // Variables d'environnement Netlify :
 //   DELTALYTIX_CLIENT_ID, DELTALYTIX_CLIENT_SECRET  application OAuth créée dans Deltalytix
 //   DELTALYTIX_TOKEN_KEY     secret de chiffrement des jetons (au moins 32 caractères aléatoires)
-//   DELTALYTIX_BASE_URL      optionnel, défaut https://beta.deltalytix.app
+//   DELTALYTIX_BASE_URL      optionnel, défaut https://www.deltalytix.app (sortie de la beta le 30/11/2026)
 //   DELTALYTIX_REDIRECT_URI  optionnel, défaut https://<site>/api/deltalytix-oauth (doit être
 //                            déclarée à l'identique dans l'application OAuth Deltalytix)
 //   DELTALYTIX_SCOPES        optionnel, portées demandées (défaut ci-dessous). Chacune doit être
@@ -12,7 +12,7 @@
 
 const crypto = require('crypto');
 
-const BASE_URL = (process.env.DELTALYTIX_BASE_URL || 'https://beta.deltalytix.app').replace(/\/+$/, '');
+const BASE_URL = (process.env.DELTALYTIX_BASE_URL || 'https://www.deltalytix.app').replace(/\/+$/, '');
 const API_BASE = `${BASE_URL}/api/v1`;
 const CLIENT_ID = process.env.DELTALYTIX_CLIENT_ID || '';
 const CLIENT_SECRET = process.env.DELTALYTIX_CLIENT_SECRET || '';

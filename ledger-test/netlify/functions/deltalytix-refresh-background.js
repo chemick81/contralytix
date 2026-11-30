@@ -33,19 +33,22 @@ async function brokerSync(token) {
   } catch (e) {
     if (e.code === 'token_invalid') throw e;
     if (e.code === 'insufficient_scope') return { scopeMissing: true, results: [] };
-    return { scopeMissing: false, results: [], error: e.code || 'error' };
+    return { scopeMissing: false, results: [], error: e.code || 'error', found: 0, services: [] };
   }
+  const services = list.map((c) => String((c && c.service) || '?'));
   const targets = list.filter((c) => c && c.id && SYNCABLE.has(String(c.service || '').toLowerCase()));
   const results = await Promise.all(targets.map(async (c) => {
     try {
       const r = await L.dltxPost(token, `/connections/${encodeURIComponent(c.id)}/sync`, BROKER_TIMEOUT_MS);
-      return { service: c.service, ok: true, imported: Number(r && r.imported) || 0 };
+      // 200 avec un avertissement (ex. connexion broker à refaire côté Deltalytix) : signalé tel quel.
+      const warn = r && (r.warning || r.error || (r.status && r.status !== 'ok' && r.status !== 'success' ? r.status : null));
+      return { service: c.service, ok: !warn, imported: Number(r && r.imported) || 0, code: warn ? 'warning' : null, msg: warn ? String(warn).slice(0, 160) : null };
     } catch (e) {
       if (e.code === 'token_invalid') throw e;
-      return { service: c.service, ok: false, code: e.code || 'error' };
+      return { service: c.service, ok: false, code: e.code || 'error', msg: String(e.message || '').slice(0, 160) };
     }
   }));
-  return { scopeMissing: results.some((r) => r.code === 'insufficient_scope'), results };
+  return { scopeMissing: results.some((r) => r.code === 'insufficient_scope'), results, found: targets.length, services };
 }
 
 async function refreshUser(db, user, radar) {
@@ -58,7 +61,13 @@ async function refreshUser(db, user, radar) {
     // La synchro broker a pu durer plusieurs minutes : jeton relu (renouvelé s'il expire bientôt).
     token = await L.accessTokenFor(db, user.id);
     const out = await runSync(db, user, token, { radar, deadline: Date.now() + READ_BUDGET_MS });
-    if (broker.scopeMissing) await saveState({ last_error: 'broker_scope' });
+    // Compte rendu de l'étape broker (30/11/2026), relu par l'app juste après last_sync_at :
+    // 'broker:' + JSON { scope:false si portée manquante, n: nb de connexions trouvées, r:[{s,ok,n,c}] }.
+    // Ce n'est pas une erreur : l'app l'affiche puis la synchro lecture suivante l'efface.
+    const rep = { scope: !broker.scopeMissing, n: broker.found || 0, err: broker.error || null,
+      svc: broker.services || [],
+      r: (broker.results || []).map((x) => ({ s: x.service, ok: !!x.ok, n: x.imported || 0, c: x.code || null, m: x.msg || null })) };
+    await saveState({ last_error: broker.scopeMissing ? 'broker_scope' : 'broker:' + JSON.stringify(rep).slice(0, 1500) });
     return { userId: user.id, brokers: broker.results, scopeMissing: broker.scopeMissing, days: out.days };
   } catch (e) {
     const code = e.code || 'error';
