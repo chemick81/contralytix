@@ -7588,12 +7588,21 @@ function catCheckInfo(R){
   if(!vals.length) return { kind:'none', label:'Non contrôlé', tip };
   return { kind:'ok', label:'Confirmé ' + vals.length + '/2', tip };
 }
+// Buffer d'une formule (02/12/2026) : certaines fiches donnent le SOLDE seuil (ex. FFF S2F 50K : 52 100 $)
+// au lieu du buffer (2 100 $). Un « buffer » d'au moins la moitié de la taille du compte est donc lu comme
+// un solde seuil : on retire la taille. Sans ça, le Trading plan comptait 50 000 $ de buffer à construire.
+function ruleBuffer(R, n, size){
+  const raw = (n != null ? poAt(R && R.bufferSteps, n) : 0) || Number(R && R.buffer) || 0;
+  const sz = Number(size) || 0;
+  if(sz > 0 && raw >= sz * 0.5) return Math.max(0, raw - sz);
+  return raw;
+}
 function catRow(p){
   const R = p.rules || {};
   const size = Number(p.size) || 0;
   const firm = state.propfirms.find(x=>x.id===p.propfirm_id) || { id:p.propfirm_id, name:'Prop firm' };
   const t = R.ddTypes || [];
-  const buf = Number(R.buffer) || 0;
+  const buf = ruleBuffer(R, null, size);
   let bufNote = '';
   if(buf && R.bufferPayouts) bufNote = R.bufferPayouts + ' premiers payouts';
   else if(buf && R.bufferSteps) bufNote = 'monte jusqu’à ' + catMoney(Math.max(...R.bufferSteps));
@@ -9228,7 +9237,7 @@ function payoutStatus(a){
     if(!ok) miss.push(poMoney(cyc - profitCycle) + ' de profit');
   }
   // 4. Solde / buffer et montant
-  const buf = poAt(R.bufferSteps, n) || Number(R.buffer) || 0;
+  const buf = ruleBuffer(R, n, size);
   const minPayout = Number(R.minPayout) || 0;
   const need = Number(R.minRequestProfit) || (buf + minPayout);
   let withdrawable = null;
@@ -10029,7 +10038,7 @@ function poDltxAdvice(s){
   const R = s.R, n = s.n;
   const dd = Number(R.ddAmount) || 0;
   const t = R.ddTypes || [];
-  const buf = poAt(R.bufferSteps, n) || Number(R.buffer) || 0;
+  const buf = ruleBuffer(R, n, accSizeNum(s.a));
   let stop, stopNote;
   if(R.trailStop != null && R.trailStop !== ''){ stop = Number(R.trailStop); stopNote = 'valeur du catalogue'; }
   else if(buf){ stop = buf; stopNote = `le seuil se fige au solde de départ + ${poMoney(buf - dd).replace(' $','')} $ quand le compte atteint départ + ${poMoney(buf)}`; }
@@ -14895,7 +14904,7 @@ function planBufferRule(a, p){
   if(amt > 0) return { amount: amt };
   // 3) Catalogue prop firm (23/11/2026) : buffer du programme du compte quand aucun montant n'est saisi.
   const pg = typeof accProgram === 'function' ? accProgram(a) : null;
-  const cat = pg && pg.row && Number(pg.row.rules && (pg.row.rules.buffer || 0));
+  const cat = pg && pg.row ? ruleBuffer(pg.row.rules || {}, null, accSizeNum(a)) : 0;
   return { amount: cat > 0 ? cat : null, fromCatalogue: cat > 0 };
 }
 function planCountedPnl(log, a, p){
@@ -22345,7 +22354,7 @@ function mpPlanReal(v){
     }
     let toBuild = null, buf = 0, suspect = false;   // null = solde inconnu
     if(s && s.bal != null && R){
-      buf = poAt(R.bufferSteps, s.n) || Number(R.buffer) || 0;
+      buf = ruleBuffer(R, s.n, accSizeNum(a));
       toBuild = Math.max(0, s.start + buf - s.bal);
       // Garde-fou (02/12/2026) : un PA sous son départ de plus de 25 % serait déjà perdu chez toute prop
       // firm (drawdown max ~3 à 10 %). C'est donc un solde ou un départ faux (ex. 50 013 € « à construire »
