@@ -3621,6 +3621,24 @@ html{overflow-x:clip;}
 .mp-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
 .mp-sum{padding:20px;display:flex;flex-direction:column;gap:14px;border-color:color-mix(in srgb, var(--accent) 35%, var(--border));}
 .mp-k{display:flex;flex-direction:column;gap:3px;}
+.mp-detail{margin-top:8px;border:1px solid var(--border);border-radius:10px;background:var(--bg-elev,rgba(255,255,255,.02));}
+.mp-detail summary{cursor:pointer;padding:8px 10px;font-size:12px;font-weight:600;color:var(--text-dim);list-style:none;display:flex;align-items:center;gap:8px;}
+.mp-detail summary::-webkit-details-marker{display:none;}
+.mp-detail summary::before{content:'›';display:inline-block;transition:transform .15s;font-size:14px;line-height:1;}
+.mp-detail[open] summary::before{transform:rotate(90deg);}
+.mp-d-warn{margin-left:auto;font-size:11px;font-weight:600;color:var(--danger);background:color-mix(in srgb,var(--danger) 14%,transparent);padding:2px 8px;border-radius:999px;}
+.mp-d-row{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-top:1px solid var(--border);cursor:pointer;}
+.mp-d-row:hover,.mp-d-row:focus-visible{background:rgba(255,255,255,.04);outline:none;}
+.mp-d-l{display:flex;flex-direction:column;gap:2px;min-width:0;}
+.mp-d-l strong{font-size:12px;font-weight:600;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.mp-d-l small{font-size:11px;color:var(--text-dim);line-height:1.35;}
+.mp-d-src{color:var(--text-faint);}
+.mp-d-r{display:flex;flex-direction:column;align-items:flex-end;text-align:right;flex-shrink:0;max-width:45%;}
+.mp-k .mp-d-r b{font-size:12.5px;}
+.mp-d-r em{font-style:normal;font-size:10.5px;color:var(--text-faint);line-height:1.3;}
+.mp-d-row.is-bad .mp-d-r b{color:var(--danger);}
+.mp-d-row.is-dim .mp-d-r b{color:var(--text-faint);}
+.mp-k .mp-d-r b.mp-d-ok{color:var(--accent);font-family:inherit;}
 .mp-k small{font-size:12px;color:var(--text-dim);}
 .mp-k b{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:22px;font-weight:600;}
 .mp-k em{font-style:normal;font-size:11.5px;color:var(--text-faint);}
@@ -22325,13 +22343,17 @@ function mpPlanReal(v){
       for(let k = 0; k < cycles; k++){ const c = poAt(R.caps, s.n + k); if(c) total += Number(c); else unlimited = true; }
       cap = unlimited ? null : total;
     }
-    let toBuild = null;   // null = solde inconnu
+    let toBuild = null, buf = 0, suspect = false;   // null = solde inconnu
     if(s && s.bal != null && R){
-      const buf = poAt(R.bufferSteps, s.n) || Number(R.buffer) || 0;
+      buf = poAt(R.bufferSteps, s.n) || Number(R.buffer) || 0;
       toBuild = Math.max(0, s.start + buf - s.bal);
+      // Garde-fou (02/12/2026) : un PA sous son départ de plus de 25 % serait déjà perdu chez toute prop
+      // firm (drawdown max ~3 à 10 %). C'est donc un solde ou un départ faux (ex. 50 013 € « à construire »
+      // pour un compte vu à ~0 $) : non compté dans le Target, signalé pour correction.
+      if(s.start > 0 && s.start - s.bal > s.start * 0.25){ suspect = true; toBuild = null; }
     } else if(s && s.bal != null) toBuild = 0;
     const firm = getFirm(a.propFirmId);
-    return { a, s, split, cap, cycles, toBuild, name: [(firm || {}).name, s && s.row ? s.row.program : '', sizeLabelRaw(a)].filter(Boolean).join(' ') };
+    return { a, s, split, cap, cycles, toBuild, buf, suspect, name: [(firm || {}).name, s && s.row ? s.row.program : '', sizeLabelRaw(a)].filter(Boolean).join(' ') };
   });
   // Répartition de l'objectif : parts égales, sauf les PA plafonnés par leurs règles (les autres compensent).
   let rest = goal, open = items.slice();
@@ -22347,12 +22369,13 @@ function mpPlanReal(v){
   const capKnown = items.every(x=>x.cap != null);
   const capTotal = capKnown ? items.reduce((t,x)=>t + x.cap, 0) : null;
   const toBuild = items.reduce((t,x)=>t + (x.toBuild || 0), 0);
-  const unknownBuf = items.filter(x=>x.toBuild == null).length;
+  const unknownBuf = items.filter(x=>x.toBuild == null && !x.suspect).length;
+  const suspects = items.filter(x=>x.suspect).length;
   const pnlPayout = items.reduce((t,x)=>t + (x.alloc || 0) / (x.split || PLAN_SPLIT), 0);
   const pnl = pnlPayout + toBuild;
   const limited = items.filter(x=>x.cap != null && x.cap < goal / items.length);
   const splits = [...new Set(items.map(x=>Math.round((x.split || PLAN_SPLIT) * 100)))].sort((x,y)=>x-y);
-  return { n: items.length, items, goal, days, shortfall, capKnown, capTotal, toBuild, unknownBuf, pnl, pnlPayout, daily: pnl / days, limited, splits, noRules: items.filter(x=>x.cap == null && x.cycles == null).length };
+  return { n: items.length, items, goal, days, shortfall, capKnown, capTotal, toBuild, unknownBuf, pnl, pnlPayout, daily: pnl / days, limited, splits, suspects, noRules: items.filter(x=>x.cap == null && x.cycles == null).length };
 }
 function mpSummary(v, cur){
   const m = (x)=> mpMoney(x, cur);
@@ -22372,7 +22395,7 @@ function mpSummary(v, cur){
     perPaSub = real.capKnown ? `max possible selon les règles : ${m(real.capTotal / real.n)} / PA` : real.capTotal === null && real.items.some(x=>x.cap != null) ? 'certaines formules sans plafond de payout' : 'formules sans plafond de payout connu';
     dailyV = goal ? m(real.daily) : '—';
     const splitTxt = real.splits.length === 1 ? `partage ${real.splits[0]} %` : `partage ${real.splits[0]} à ${real.splits[real.splits.length - 1]} % selon la formule`;
-    dailySub = goal ? `${m(real.pnl)} sur le mois, ${splitTxt}${real.toBuild > 0.5 ? ` · dont ${m(real.toBuild)} de buffer à construire` : ''}${real.unknownBuf ? ` · buffer non compté pour ${real.unknownBuf} PA (solde inconnu)` : ''}` : splitTxt;
+    dailySub = goal ? `${m(real.pnl)} sur le mois, ${splitTxt}${real.toBuild > 0.5 ? ` · dont ${m(real.toBuild)} de buffer à construire` : ''}${real.unknownBuf ? ` · buffer non compté pour ${real.unknownBuf} PA (solde inconnu)` : ''}${real.suspects ? ` · ${real.suspects} compte${real.suspects>1?'s':''} écarté${real.suspects>1?'s':''} (solde à vérifier)` : ''}` : splitTxt;
   }
   if(!goal){ cls = 'warn'; txt = 'Fixe un objectif de payouts mensuel pour activer le suivi sur le Dashboard.'; }
   else if(real && real.shortfall > 0.5){ cls = 'bad'; txt = `Impossible ce mois avec tes ${real.n} PA en cours : leurs règles (plafonds, jours entre deux payouts) limitent les payouts à ${m(real.capTotal != null ? real.capTotal : goal - real.shortfall)}. Ajoute des PA ou baisse l’objectif.`; }
@@ -22382,6 +22405,41 @@ function mpSummary(v, cur){
   else if(!budget){ cls = 'warn'; txt = 'Ajoute un budget mensuel : le Coach te préviendra avant de le dépasser.'; }
   else if(real) txt = `Plan cohérent avec tes ${real.n} PA en cours et leurs règles de payout.`;
   return { perPa: perPaV, daily: dailyV, perPaSub, dailySub, paLine, real, ratio: ratio != null ? ratio.toFixed(1).replace('.', ',') + ' ×' : '—', cls, txt };
+}
+// Détail du calcul, compte par compte (02/12/2026) : solde retenu et sa source, départ, buffer, ce qu'il
+// reste à construire et la part de l'objectif. Un clic ouvre la fiche Payout pour corriger le solde.
+function mpDetailHtml(real, cur){
+  if(!real || !real.items || !real.items.length) return '';
+  const m = (x)=> mpMoney(x, cur);
+  // Soldes, départs et buffers sont ceux de la plateforme (en $) ; l'objectif est dans la devise du plan.
+  const u = (x)=> fmtMoneyCur(x, 'USD').replace(/,00(?=\s)/,'');
+  const srcOf = (s)=>{
+    if(!s || s.bal == null) return 'solde inconnu';
+    if(s.balSrc) return `relevé ${s.balSrc === 'rithmic' ? 'R|Trader' : 'Tradovate'}${s.balDay ? ' du ' + fmtDate(s.balDay) : ''}`;
+    if(s.src === 'dlx') return 'Deltalytix';
+    if(s.src === 'override') return 'corrigé à la main';
+    return 'saisi';
+  };
+  const rows = real.items.slice().sort((x,y)=>(y.suspect?1:0) - (x.suspect?1:0) || (y.toBuild||0) - (x.toBuild||0)).map(x=>{
+    const s = x.s, num = x.a.accountNumber ? ` · ${escapeHtml(String(x.a.accountNumber))}` : '';
+    let right, cls = '';
+    if(x.suspect){
+      cls = 'is-bad';
+      right = `<b>Écarté</b><em>solde ${u(s.bal)} pour un départ de ${u(s.start)} : à vérifier</em>`;
+    } else if(x.toBuild == null){
+      cls = 'is-dim';
+      right = `<b>—</b><em>${s && s.state === 'norules' ? 'formule sans règles' : 'solde inconnu, buffer non compté'}</em>`;
+    } else {
+      right = x.toBuild > 0.5 ? `<b>${u(x.toBuild)}</b><em>buffer à construire</em>` : `<b class="mp-d-ok">Atteint</b><em>buffer</em>`;
+    }
+    const left = s && s.bal != null
+      ? `solde ${u(s.bal)} <span class="mp-d-src">(${escapeHtml(srcOf(s))})</span> · départ ${u(s.start)}${x.buf ? ` · buffer ${u(x.buf)}` : ''}`
+      : escapeHtml(srcOf(s));
+    return `<button type="button" class="mp-d-row ${cls}" data-mp-fiche="${escapeHtml(String(x.a.id))}" title="Ouvrir la fiche Payout pour vérifier ou corriger le solde">
+      <span class="mp-d-l"><strong>${escapeHtml(x.name || 'Compte')}${num}</strong><small>${left}${x.alloc > 0.5 ? ` · objectif ${m(x.alloc)}` : ''}</small></span>
+      <span class="mp-d-r">${right}</span></button>`;
+  }).join('');
+  return `<details class="mp-detail" ${real.suspects ? 'open' : ''}><summary>Détail par compte${real.suspects ? ` <span class="mp-d-warn">${real.suspects} à vérifier</span>` : ''}</summary>${rows}</details>`;
 }
 // Bloc « Buffer des PA » du Trading plan : une ligne par prop firm où tu as des PA actifs.
 function mpBufferFirms(){
@@ -22494,7 +22552,7 @@ function viewMonPlan(){
           <div class="section-title" style="margin:0;">Ce que ton trading plan exige</div>
           <div class="mp-k" id="mp-s-pa-wrap" ${sm.paLine ? '' : 'hidden'}><small>PA en cours</small><b id="mp-s-pa">${sm.paLine}</b><em>le plan se calcule sur tes PA et Live actifs, avec les règles de leur formule</em></div>
           <div class="mp-k"><small>Payout moyen par PA et par mois</small><b id="mp-s-perpa">${sm.perPa}</b><em id="mp-s-perpa-sub" ${sm.perPaSub ? '' : 'hidden'}>${sm.perPaSub}</em></div>
-          <div class="mp-k"><small>PnL à produire par jour de trading</small><b id="mp-s-daily" style="color:var(--accent);">${sm.daily}</b><em id="mp-s-daily-sub">${sm.dailySub}</em></div>
+          <div class="mp-k"><small>PnL à produire par jour de trading</small><b id="mp-s-daily" style="color:var(--accent);">${sm.daily}</b><em id="mp-s-daily-sub">${sm.dailySub}</em><div id="mp-s-detail">${mpDetailHtml(sm.real, (computeCoachData().currency) || 'USD')}</div></div>
           <div class="mp-k"><small>Rendement visé sur le budget</small><b id="mp-s-ratio">${sm.ratio}</b><em>objectif ÷ budget</em></div>
           <div class="mp-verdict ${sm.cls}" id="mp-s-verdict"><i style="background:${vColor[sm.cls]};"></i><span>${sm.txt}</span></div>
           <div class="mp-sub" style="font-size:11.5px;">Estimations indicatives, pas un conseil : le Coach compare ensuite ton trading plan à tes vrais chiffres.</div>
@@ -22517,6 +22575,15 @@ function bindMonPlanEvents(){
   if(state.route !== 'mon-plan') return;
   const root = document.getElementById('view-root');
   const cur = (computeCoachData().currency) || 'USD';
+  // Détail par compte : un clic ouvre la fiche Payout (délégué, posé une seule fois sur view-root).
+  if(root && !root.__mpFicheBound){
+    root.__mpFicheBound = true;
+    root.addEventListener('click', (e)=>{
+      if(state.route !== 'mon-plan') return;
+      const b = e.target.closest && e.target.closest('[data-mp-fiche]');
+      if(b && typeof payoutFicheModal === 'function') payoutFicheModal(b.dataset.mpFiche);
+    });
+  }
   const vColor = { ok:'var(--accent)', warn:'var(--gold)', bad:'var(--danger)' };
   const set = (id, html)=>{ const el = document.getElementById(id); if(el) el.innerHTML = html; };
   const refresh = ()=>{
@@ -22524,6 +22591,7 @@ function bindMonPlanEvents(){
     const sm = mpSummary(v, cur);
     set('mp-s-perpa', sm.perPa); set('mp-s-daily', sm.daily); set('mp-calc-daily', sm.daily); set('mp-s-ratio', sm.ratio);
     set('mp-s-pa', sm.paLine); set('mp-s-perpa-sub', sm.perPaSub); set('mp-s-daily-sub', sm.dailySub);
+    { const det = document.getElementById('mp-s-detail'); if(det){ const wasOpen = det.querySelector('details') && det.querySelector('details').open; det.innerHTML = mpDetailHtml(sm.real, cur); const dd = det.querySelector('details'); if(dd && wasOpen) dd.open = true; } }
     const ps = document.getElementById('mp-s-perpa-sub'); if(ps) ps.hidden = !sm.perPaSub;
     const vd = document.getElementById('mp-s-verdict');
     if(vd){ vd.className = 'mp-verdict ' + sm.cls; vd.innerHTML = `<i style="background:${vColor[sm.cls]};"></i><span>${sm.txt}</span>`; }
