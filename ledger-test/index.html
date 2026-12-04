@@ -3620,6 +3620,30 @@ html{overflow-x:clip;}
 .mp-ico{display:inline-flex;flex-shrink:0;}.mp-ico svg{width:15px;height:15px;}
 .mp-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
 .mp-sum{padding:20px;display:flex;flex-direction:column;gap:14px;border-color:color-mix(in srgb, var(--accent) 35%, var(--border));}
+.dlx-prog{position:absolute;left:0;right:0;bottom:0;height:0;z-index:30;}
+.dlx-prog[hidden]{display:none;}
+.dlx-prog > i{position:absolute;left:0;top:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(62,214,181,.25),var(--accent));box-shadow:0 0 8px rgba(62,214,181,.55);pointer-events:none;}
+.dlx-prog::before{content:"";position:absolute;left:0;right:0;top:-6px;height:12px;cursor:help;}
+.dlx-prog.is-broker > i{width:34%;animation:dlxpmove 1.8s ease-in-out infinite;}
+@keyframes dlxpmove{0%{left:-34%}100%{left:100%}}
+.dlx-prog.is-read > i{width:78%;transition:width .6s ease;}
+.dlx-prog.is-read > i::after{content:"";position:absolute;right:0;top:0;bottom:0;width:60px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55));animation:dlxpglow 1.2s ease-in-out infinite;}
+@keyframes dlxpglow{0%,100%{opacity:.2}50%{opacity:.9}}
+.dlx-prog.is-done > i{width:100%;transition:width .3s ease;animation:dlxpfade 1.3s ease-out forwards;}
+@keyframes dlxpfade{0%,60%{opacity:1}100%{opacity:0}}
+.dlx-prog.is-warn > i{width:100%;background:linear-gradient(90deg,rgba(217,166,90,.3),var(--gold,#D9A65A));box-shadow:0 0 8px rgba(217,166,90,.5);animation:dlxpfade 3.2s ease-out forwards;}
+.dlx-prog-tip{position:absolute;right:22px;top:9px;display:none;align-items:center;gap:8px;max-width:min(560px,80vw);background:var(--surface-2,#1A222C);border:1px solid var(--border);border-radius:10px;padding:7px 11px;font-size:11.5px;color:var(--text-dim);box-shadow:0 8px 24px rgba(0,0,0,.35);}
+.dlx-prog-tip b{font:600 10.5px 'JetBrains Mono',ui-monospace,monospace;color:var(--accent);}
+.dlx-prog.is-warn .dlx-prog-tip b{color:var(--gold,#D9A65A);}
+.dlx-prog:hover .dlx-prog-tip,.dlx-prog.tip-on .dlx-prog-tip,.dlx-prog:focus .dlx-prog-tip{display:flex;}
+.pl-chip.is-sync{display:inline-flex;align-items:center;gap:6px;}
+.pl-pulse{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:plpulse 1.2s ease-in-out infinite;}
+@keyframes plpulse{50%{opacity:.25}}
+.pl-card.is-syncing .pl-tile b{opacity:.55;transition:opacity .3s;}
+@media (prefers-reduced-motion: reduce){
+  .dlx-prog.is-broker > i{animation:none;left:0;width:34%;}
+  .dlx-prog.is-read > i::after,.pl-pulse{animation:none;}
+}
 .mp-k{display:flex;flex-direction:column;gap:3px;}
 .mp-detail{margin-top:8px;border:1px solid var(--border);border-radius:10px;background:var(--bg-elev,rgba(255,255,255,.02));}
 .mp-detail summary{cursor:pointer;padding:8px 10px;font-size:12px;font-weight:600;color:var(--text-dim);list-style:none;display:flex;align-items:center;gap:8px;}
@@ -10578,6 +10602,7 @@ function render(){
           ${(state.route==='sessions' && state.sessionDetailId) ? '' : `<button class="btn btn-ghost btn-sm" id="global-search-btn" title="Rechercher : comptes, traders, prop firms et manuel" aria-label="Rechercher dans les comptes, traders, prop firms et le manuel">${icon('search')}</button>${gdHelpBtnHtml()}`}
           <div class="topbar-actions" id="topbar-actions"></div>
         </div>
+        <div class="dlx-prog" id="dlx-prog" hidden role="progressbar" aria-label="Synchronisation Deltalytix" tabindex="-1"><i></i><span class="dlx-prog-tip" id="dlx-prog-tip"></span></div>
       </div>
       <div class="content" id="view-root"></div>
     </div>
@@ -11771,6 +11796,7 @@ function mdToHtml(src){
 }
 
 function renderView(){
+  try{ dlxProgPaint(); }catch(e){}
   if(perms().isTrial && perms().trialEndsAt && new Date(perms().trialEndsAt) <= new Date()) computePermissions();   // fin d'essai pendant la session
   mailSnapshotSchedule();
   iaSync();
@@ -15115,14 +15141,16 @@ function pilotSessionWidgetHtml(pd){
   const ss = pilotSession(pd);
   const dlxOn = !!dlx().connected;
   const when = new Date(ss.day + 'T12:00:00').toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long' });
-  const chip = dlxOn ? `<span class="pl-chip" title="Dernière synchronisation Deltalytix">Deltalytix · ${dlxAgo(dlx().health && dlx().health.at)}</span>` : '';
+  const chip = dlxOn ? (dlx().syncing
+    ? `<span class="pl-chip is-sync" title="Synchronisation Deltalytix en cours"><span class="pl-pulse" aria-hidden="true"></span>Deltalytix · synchro…</span>`
+    : `<span class="pl-chip" title="Dernière synchronisation Deltalytix">Deltalytix · ${dlxAgo(dlx().health && dlx().health.at)}</span>`) : '';
   const st = (x)=> x.pnl >= ss.valid ? `<span class="pl-st pl-pos">VERT</span>` : x.pnl < 0 ? `<span class="pl-st pl-neg">ROUGE</span>` : `<span class="pl-st pl-gold">SOUS LE TARGET</span>`;
   const list = ss.items.length ? `
       <div class="pl-lh"><span>Comptes tradés</span><a href="#" data-nav="mon-plan" style="color:var(--text-dim);">Journée verte si P&amp;L ≥ ${pilotMoney(ss.valid, 'USD')} · régler</a></div>
       ${ss.unknownBuf ? `<a href="#" data-nav="mon-plan" class="pl-sub" style="color:var(--gold);">Buffer inconnu pour ${ss.unknownBuf} PA : P&amp;L brut affiché. Renseigne le montant dans ton trading plan (ou dans Deltalytix).</a>` : ''}
       <div class="pl-list">${ss.items.slice(0,6).map(x=>`<div class="pl-li" data-alert-acc="${x.a.id}" role="button" tabindex="0"><span><b>${pilotAccName(x.a)}</b> <span class="text-dim">· ${x.a.type === 'CHALLENGE' ? 'Challenge' : x.a.type}</span>${x.src === 'manual' ? ' <span class="pl-src" title="Saisi à la main">manuel</span>' : ''}</span><span style="display:flex;gap:10px;align-items:center;"><span style="display:flex;flex-direction:column;align-items:flex-end;line-height:1.2;"><span class="pl-m ${x.pnl > 0 ? 'pl-pos' : x.pnl < 0 ? 'pl-neg' : ''}">${pilotSigned(x.pnl, 'USD')}</span>${(x.mode === 'dlx' || x.mode === 'manual') && Math.abs(x.raw - x.pnl) >= 0.01 ? `<span class="pl-raw" title="${x.mode === 'dlx' ? 'Buffer réglé dans Deltalytix' : 'Buffer de ton trading plan'}">brut ${pilotSigned(x.raw, 'USD')}</span>` : (x.mode === 'unknown' ? `<span class="pl-raw" title="Buffer activé pour cette prop firm mais montant inconnu : règle-le dans ton trading plan">buffer ?</span>` : '')}</span>${st(x)}</span></div>`).join('')}</div>`
     : `<div class="pl-empty"><span style="font-size:13.5px;">Aucune journée tradée ${ss.isToday ? 'aujourd’hui' : 'ces 7 derniers jours'}.</span><span class="pl-sub">${dlxOn ? 'Les journées arrivent à la prochaine synchronisation Deltalytix.' : (pilotManualEnabled(pd) ? 'Saisis ton P&amp;L ci-dessous, ou connecte Deltalytix (Profil) pour que tes journées remontent toutes seules.' : 'Connecte Deltalytix (Profil) pour que tes journées remontent toutes seules.')}</span></div>`;
-  return `<section class="panel pl-card" aria-label="P&amp;L du jour">
+  return `<section class="panel pl-card${dlxOn && dlx().syncing ? ' is-syncing' : ''}" aria-label="P&amp;L du jour">
     <div class="pl-top"><div><div class="pl-kicker">${ss.isToday ? 'P&amp;L du jour' : 'Dernière session'}${ss.isToday && ss.items.length ? '<span class="pl-live">LIVE</span>' : ''}</div><h3 class="pl-h" style="text-transform:capitalize;">${when}</h3></div>${chip}</div>
     <div class="pl-tiles">
       <div class="pl-tile"><small>Target du jour ${pilotTip('Objectif de payouts du mois ÷ 0,9 (partage de profit) ÷ jours de trading par mois : le P&L à produire chaque jour, tous comptes confondus.')}</small><b>${ss.dailyGoal ? pilotMoney(ss.dailyGoal, pd.cur) : '—'}</b>${ss.dailyGoal ? '' : '<em>à fixer dans ton trading plan</em>'}</div>
@@ -23960,6 +23988,36 @@ function dlxAgo(iso){
 // de récupérer les derniers trades Tradovate / Rithmic (POST /connections/{id}/sync), puis lit le résultat.
 // On attend qu'elle ait écrit last_sync_at (max ~4 min), puis la synchro « lecture » habituelle donne la
 // santé des comptes et le résumé. Fonction absente (pas encore déployée) → synchro lecture seule, comme avant.
+// Barre de progression discrète (04/12/2026, maquette « Barre de progression — synchro Deltalytix ») :
+// ligne de 2 px sous la barre du haut sur Dashboard, Comptes, Radar et Calendrier. Pas de faux
+// pourcentage : 'broker' (récupération Tradovate / Rithmic, segment qui glisse) → 'read' (lecture,
+// ~80 %) → 'done' (100 % puis fondu) ou 'warn' (doré 3 s). Bulle au survol / toucher.
+const DLX_PROG_ROUTES = ['dashboard','accounts','radar','calendrier'];
+function dlxProgSet(phase, tip){
+  const d = dlx();
+  clearTimeout(d.__progT);
+  d.prog = phase ? { phase, tip: tip || '' } : null;
+  if(phase === 'done' || phase === 'warn') d.__progT = setTimeout(()=>{ d.prog = null; dlxProgPaint(); }, phase === 'warn' ? 3200 : 1300);
+  dlxProgPaint();
+}
+function dlxProgPaint(){
+  const el = document.getElementById('dlx-prog');
+  if(!el) return;
+  const p = dlx().prog;
+  const show = !!p && DLX_PROG_ROUTES.includes(state.route);
+  el.hidden = !show;
+  if(!show){ el.className = 'dlx-prog'; return; }
+  el.className = 'dlx-prog is-' + p.phase;
+  const steps = { broker:'1/2', read: dlx().__progBroker ? '2/2' : '', done:'✓', warn:'!' };
+  const tip = document.getElementById('dlx-prog-tip');
+  if(tip) tip.innerHTML = `<span class="dlx-logo xs" aria-hidden="true"></span><span>${escapeHtml(p.tip)}</span>${steps[p.phase] ? `<b>${steps[p.phase]}</b>` : ''}`;
+  el.setAttribute('aria-valuetext', p.tip);
+  if(!el.__bound){
+    el.__bound = true;
+    // Mobile : un toucher affiche la bulle 3 s.
+    el.addEventListener('click', ()=>{ el.classList.add('tip-on'); clearTimeout(el.__t); el.__t = setTimeout(()=>el.classList.remove('tip-on'), 3000); });
+  }
+}
 const DLX_REFRESH_MAX_MS = 4 * 60 * 1000;
 // Compte rendu de l'étape « récupération chez Tradovate / Rithmic » écrit par la fonction d'arrière-plan
 // (last_error = 'broker:' + JSON, 30/11/2026) → phrase lisible, gardée en cache pour le bandeau du Radar.
@@ -24011,7 +24069,9 @@ async function dlxRefresh(){
   const d = dlx();
   if(!d.connected || d.syncing) return;
   const started = Date.now();
-  d.syncing = true; d.syncPhase = 'broker';
+  d.syncing = true; d.syncPhase = 'broker'; d.__progBroker = true;
+  dlxProgSet('broker', 'Deltalytix récupère tes trades Tradovate / Rithmic…');
+  if(state.route==='dashboard') renderView();
   if(state.route==='radar') renderView();
   if(state.route==='accounts') renderTopbarActions();
   let launched = false;
@@ -24053,13 +24113,17 @@ async function dlxRefresh(){
     }
   }
   d.syncing = false; d.syncPhase = null;
-  await dlxSync();
+  await dlxSync({ fromRefresh:true });
+  d.__progBroker = false;
 }
 async function dlxSync(opts){
   const silent = !!(opts && opts.silent);
   const d = dlx();
   if(!d.connected || d.syncing) return;
   d.syncing = true;
+  if(!(opts && opts.fromRefresh)) d.__progBroker = false;
+  dlxProgSet('read', 'Lecture des comptes, soldes et P&L…');
+  if(state.route==='dashboard') renderView();
   if(state.route==='radar') renderView();
   if(state.route==='accounts') renderTopbarActions();
   const r = await dlxCall('sync', { radar: dmEnabled() });
@@ -24080,6 +24144,8 @@ async function dlxSync(opts){
     await loadDormancy();
     const sum = dlxSyncSummary(r.data, before);
     d.health.summary = sum; dlxSaveCache('health', d.health);
+    if(d.brokerFail && d.brokerLine && opts && opts.fromRefresh) dlxProgSet('warn', 'À jour, avec un souci : ' + d.brokerLine);
+    else dlxProgSet('done', 'À jour' + (opts && opts.fromRefresh && d.brokerLine ? ' · ' + d.brokerLine : ''));
     if(!silent){
       if(!dmEnabled()) showToast('Deltalytix synchronisé.');
       else showToast(dlxSyncToastText(sum), '', state.route!=='radar' ? ()=>{ state.route='radar'; render(); } : null);
@@ -24087,6 +24153,7 @@ async function dlxSync(opts){
     render();
   } else {
     d.lastError = r.data.code || 'error';
+    dlxProgSet('warn', r.data.error || 'Synchronisation impossible pour le moment.');
     // Connexion coupée par le serveur (e-mail différent) : on prévient même pendant une synchro silencieuse.
     if(!silent || !d.connected) showToast(r.data.error || 'Synchronisation impossible pour le moment.', 'danger');
     if(!d.connected){ render(); return; }
