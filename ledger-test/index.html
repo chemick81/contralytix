@@ -23979,7 +23979,13 @@ function dlxBrokerReportText(rep){
   for(const x of (rep.r||[])){
     const k = dlxSvcLabel(x.s);
     const g = by.get(k) || { ok:0, n:0, fail:[] };
-    if(x.ok){ g.ok++; g.n += Number(x.n)||0; } else g.fail.push(x.m || x.c || 'erreur');
+    if(x.ok){ g.ok++; g.n += Number(x.n)||0; }
+    else {
+      // Quelle connexion (04/12/2026) : comptes couverts, sinon identifiant broker ; code d'erreur sans « HTTP 400 ».
+      const id = (x.a && x.a.length) ? x.a.join(', ') : (x.x || '');
+      const why = String(x.m || x.c || 'erreur').replace(/^HTTP \d+\s*/,'');
+      g.fail.push(id ? `${id} : ${why}` : why);
+    }
     by.set(k, g);
   }
   const plural = (n, w)=> `${n} ${w}${n>1?'s':''}`;
@@ -23987,7 +23993,7 @@ function dlxBrokerReportText(rep){
     const tot = g.ok + g.fail.length;
     const head = tot > 1 ? `${k} (${plural(tot,'connexion')})` : k;
     const okTxt = g.ok ? (g.n ? `${g.n} nouveau${g.n>1?'x':''} trade${g.n>1?'s':''}` : 'aucun nouveau trade') : '';
-    const failTxt = g.fail.length ? `${tot>1 ? plural(g.fail.length,'échec') : 'échec'} (${[...new Set(g.fail)].join(' ; ')}), vérifie dans Deltalytix` : '';
+    const failTxt = g.fail.length ? `${tot>1 ? plural(g.fail.length,'échec') : 'échec'} (${[...new Set(g.fail)].join(' ; ')}), vérifie cette connexion dans Deltalytix` : '';
     return `${head} : ${[okTxt, failTxt].filter(Boolean).join(', ')}`;
   }).join(' · ');
 }

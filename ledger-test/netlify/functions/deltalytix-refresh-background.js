@@ -37,6 +37,9 @@ async function brokerSync(token) {
   }
   const services = list.map((c) => String((c && c.service) || '?'));
   const targets = list.filter((c) => c && c.id && SYNCABLE.has(String(c.service || '').toLowerCase()));
+  // Pour dire QUELLE connexion coince (04/12/2026) : identifiant broker + numéros de compte couverts.
+  const who = (c) => ({ x: c.externalId ? String(c.externalId).slice(0, 40) : null,
+    a: Array.isArray(c.accountNumbers) ? c.accountNumbers.slice(0, 4).map((v) => String(v).slice(0, 40)) : [] });
   const results = await Promise.all(targets.map(async (c) => {
     try {
       const r = await L.dltxPost(token, `/connections/${encodeURIComponent(c.id)}/sync`, BROKER_TIMEOUT_MS);
@@ -47,10 +50,13 @@ async function brokerSync(token) {
       const badSt = /fail|error|invalid|expired|denied/.test(st);
       const txt = (v) => (v && typeof v === 'object' ? (v.message || v.code || JSON.stringify(v)) : v);
       const warn = r && (txt(r.warning) || txt(r.error) || (badSt ? r.status : null));
-      return { service: c.service, ok: !warn, imported: Number(r && r.imported) || 0, code: warn ? 'warning' : null, msg: warn ? String(warn).slice(0, 160) : null };
+      return { service: c.service, ok: !warn, imported: Number(r && r.imported) || 0, code: warn ? 'warning' : null, msg: warn ? String(warn).slice(0, 160) : null, ...who(c) };
     } catch (e) {
       if (e.code === 'token_invalid') throw e;
-      return { service: c.service, ok: false, code: e.code || 'error', msg: String(e.message || '').slice(0, 160) };
+      const msg = String(e.message || '');
+      // DUPLICATE_TRADES : Deltalytix n'a trouvé que des trades déjà importés → connexion à jour, pas un échec.
+      if (/DUPLICATE_TRADES/i.test(msg)) return { service: c.service, ok: true, imported: 0, dup: true, ...who(c) };
+      return { service: c.service, ok: false, code: e.code || 'error', msg: msg.slice(0, 160), ...who(c) };
     }
   }));
   return { scopeMissing: results.some((r) => r.code === 'insufficient_scope'), results, found: targets.length, services };
@@ -71,7 +77,7 @@ async function refreshUser(db, user, radar) {
     // Ce n'est pas une erreur : l'app l'affiche puis la synchro lecture suivante l'efface.
     const rep = { scope: !broker.scopeMissing, n: broker.found || 0, err: broker.error || null,
       svc: broker.services || [],
-      r: (broker.results || []).map((x) => ({ s: x.service, ok: !!x.ok, n: x.imported || 0, c: x.code || null, m: x.msg || null })) };
+      r: (broker.results || []).map((x) => ({ s: x.service, ok: !!x.ok, n: x.imported || 0, c: x.code || null, m: x.msg || null, x: x.x || null, a: x.a || [] })) };
     await saveState({ last_error: broker.scopeMissing ? 'broker_scope' : 'broker:' + JSON.stringify(rep).slice(0, 1500) });
     return { userId: user.id, brokers: broker.results, scopeMissing: broker.scopeMissing, days: out.days };
   } catch (e) {
