@@ -241,6 +241,7 @@ async function callProvider(provider, key, { prompt, image, model, json: wantJso
 }
 
 // Moteur Contralytix : Gemini du site, avec nouvelles tentatives et modèle de repli en cas de surcharge.
+const NO_WEB_NOTE = '\n\n(IMPORTANT : la recherche web n’est pas disponible pour cette réponse. N’invente aucune actualité, date ou chiffre de marché : pour une liste d’événements, renvoie une liste vide.)';
 async function callSite({ prompt, image, json: wantJson, maxTokens, deadline, search }) {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw aiError('not_configured', 'GEMINI_API_KEY absente');
@@ -249,7 +250,12 @@ async function callSite({ prompt, image, json: wantJson, maxTokens, deadline, se
     for (let attempt = 1; attempt <= 2; attempt++) {
       if (deadline && deadline - Date.now() < 1500) throw last || aiError('timeout', 'délai dépassé');
       try {
-        return await callProvider('gemini', key, { prompt, image, model, json: wantJson, maxTokens, deadline, search });
+        try { return await callProvider('gemini', key, { prompt, image, model, json: wantJson, maxTokens, deadline, search }); }
+        catch (e) {
+          // Recherche web refusée sur la clé du site (palier gratuit / facturation, 08/12/2026) : on répond sans le web.
+          if (search && (e.code === 'no_credit' || e.code === 'rate_limited')) { const r = await callProvider('gemini', key, { prompt: prompt + NO_WEB_NOTE, image, model, json: wantJson, maxTokens, deadline, search: false }); r.webRefused = true; return r; }
+          throw e;
+        }
       } catch (e) {
         last = e;
         if (e.code === 'overloaded' && attempt < 2) { await new Promise((r) => setTimeout(r, 800)); continue; }
@@ -266,7 +272,7 @@ function userMessage(code, providerName) {
   const n = providerName || 'Le fournisseur';
   return {
     invalid_key: `${n} refuse cette clé : vérifie qu’elle est complète et toujours active.`,
-    no_credit: `Ton compte ${n} n’a plus de crédit ou de moyen de paiement.`,
+    no_credit: providerName ? `Ton compte ${n} n’a plus de crédit ou de moyen de paiement.` : 'Le service IA de Contralytix est momentanément indisponible (crédit du fournisseur). Réessaie plus tard ou utilise ta propre clé IA.',
     rate_limited: `${n} limite le nombre de requêtes de ta clé : réessaie dans une minute.`,
     overloaded: 'Le service IA est surchargé, réessaie dans quelques minutes.',
     bad_model: `Le modèle demandé n’existe pas chez ${n}.`,

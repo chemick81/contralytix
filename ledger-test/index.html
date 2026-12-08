@@ -19757,6 +19757,7 @@ Réponds UNIQUEMENT avec ce JSON, sans texte autour :
   const ph = j.phrase && (j.phrase.a || j.phrase.em) ? { a:String(j.phrase.a || '').slice(0, 120), em:String(j.phrase.em || '').slice(0, 100) } : bperfAutoPhrase(d);
   bperfSetTexts(d, { events, phrase: ph, ai:true });
   bperfRefresh();
+  if(!r.web && !events.length) showToast('Phrase proposée par l’IA. Recherche web indisponible pour le moment : ajoute toi-même les actus de la période.');
 }
 /* ---- Carte 4:5 ---- */
 function bperfCardHtml(d, id){

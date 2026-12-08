@@ -199,6 +199,7 @@ async function callProvider(provider, key, { prompt, model, search, maxTokens, d
   const c = data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
   return { text: String(Array.isArray(c) ? c.map((x) => x.text || '').join('') : (c || '')).trim(), model: mdl, web: false, sources: [] };
 }
+const NO_WEB_NOTE = '\n\n(IMPORTANT : la recherche web n’est pas disponible pour cette réponse. N’invente aucune actualité, date ou chiffre de marché : pour une liste d’événements, renvoie une liste vide.)';
 async function callSite({ prompt, search, maxTokens, deadline }) {
   const key = env('GEMINI_API_KEY');
   if (!key) throw aiError('not_configured');
@@ -207,7 +208,12 @@ async function callSite({ prompt, search, maxTokens, deadline }) {
     for (let attempt = 1; attempt <= 3; attempt++) {
       if (deadline - Date.now() < 3000) throw last || aiError('timeout');
       try {
-        return await callProvider('gemini', key, { prompt, model, search, maxTokens, deadline });
+        try { return await callProvider('gemini', key, { prompt, model, search, maxTokens, deadline }); }
+        catch (e) {
+          // Recherche web refusée sur la clé du site (palier gratuit / facturation, 08/12/2026) : on répond sans le web.
+          if (search && (e.code === 'no_credit' || e.code === 'rate_limited')) { const r = await callProvider('gemini', key, { prompt: prompt + NO_WEB_NOTE, model, search: false, maxTokens, deadline }); r.webRefused = true; return r; }
+          throw e;
+        }
       } catch (e) {
         last = e;
         if (e.code === 'overloaded' && attempt < 3) { await sleep(900 * attempt); continue; }
@@ -218,11 +224,11 @@ async function callSite({ prompt, search, maxTokens, deadline }) {
   }
   throw last || aiError('overloaded');
 }
-function userMessage(code, n) {
-  n = n || 'Le fournisseur';
+function userMessage(code, providerName) {
+  const n = providerName || 'Le fournisseur';
   return {
     invalid_key: `${n} refuse cette clé : vérifie qu’elle est complète et toujours active.`,
-    no_credit: `Ton compte ${n} n’a plus de crédit ou de moyen de paiement.`,
+    no_credit: providerName ? `Ton compte ${n} n’a plus de crédit ou de moyen de paiement.` : 'Le service IA de Contralytix est momentanément indisponible (crédit du fournisseur). Réessaie plus tard ou utilise ta propre clé IA.',
     rate_limited: `${n} limite le nombre de requêtes de ta clé : réessaie dans une minute.`,
     overloaded: 'Le service IA est surchargé, réessaie dans quelques minutes.',
     bad_model: `Le modèle demandé n’existe pas chez ${n}.`,
