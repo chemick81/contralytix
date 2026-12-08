@@ -49,7 +49,7 @@ exports.handler = async (event) => {
     // Brief météo (01/11/2026) : recherche web (Gemini) pour s'appuyer sur l'actualité du jour, au lieu de
     // Groq qui n'a pas accès à internet et inventait des niveaux de prix. Autres fournisseurs : pas de web,
     // la consigne leur interdit alors tout chiffre de marché et le navigateur affiche un avertissement.
-    const wantsWeb = module === 'meteo';
+    const wantsWeb = module === 'meteo' || module === 'bilan';   // bilan : actus de la période (08/12/2026)
     let out;
     if (engine === 'mine') {
       key = A.decrypt(row.key_enc);

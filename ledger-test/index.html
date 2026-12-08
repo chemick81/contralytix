@@ -3644,6 +3644,100 @@ html{overflow-x:clip;}
   .dlx-prog.is-broker > i{animation:none;left:0;width:34%;}
   .dlx-prog.is-read > i::after,.pl-pulse{animation:none;}
 }
+
+/* Bilan « Ma semaine / mon mois » (08/12/2026) */
+.bp-card{width:432px;height:540px;border-radius:16px;position:relative;overflow:hidden;padding:20px 22px 16px;display:flex;flex-direction:column;color:#E8EDF2;font-family:Inter,system-ui,sans-serif;flex-shrink:0;
+  background:radial-gradient(90% 55% at 0% 100%,rgba(62,214,181,.13),transparent 60%),linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px) 0 0/24px 24px,#0A0E13;
+  border:1px solid #1E2833;box-shadow:0 20px 50px rgba(0,0,0,.45);}
+.bp-card.neg{background:radial-gradient(90% 55% at 0% 100%,rgba(232,92,74,.13),transparent 60%),linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px) 0 0/24px 24px,#0A0E13;}
+.bp-card::before,.bp-card::after{content:"";position:absolute;width:14px;height:14px;border-color:rgba(62,214,181,.55);border-style:solid;}
+.bp-card::before{top:10px;left:10px;border-width:1.5px 0 0 1.5px;}
+.bp-card::after{bottom:10px;right:10px;border-width:0 1.5px 1.5px 0;}
+.bp-card.neg::before,.bp-card.neg::after{border-color:rgba(232,92,74,.55);}
+.bp-hd{display:flex;justify-content:space-between;align-items:flex-start;}
+.bp-wk{font:700 11px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.14em;color:#3ED6B5;}
+.bp-card.neg .bp-wk{color:#FF8E7E;}
+.bp-wkd{font-size:11.5px;color:#8B98A5;margin-top:3px;}
+.bp-mk{font:700 10px 'Space Grotesk',Inter,sans-serif;letter-spacing:.12em;color:#5B6673;text-align:right;}
+.bp-mk b{display:block;color:#E8EDF2;font-size:12px;letter-spacing:.06em;margin-bottom:2px;}
+.bp-mk b i{font-style:normal;color:#D9A65A;}
+.bp-hero{display:grid;grid-template-columns:118px 1fr;gap:16px;align-items:center;margin-top:12px;}
+.bp-rw{position:relative;width:118px;height:118px;}
+.bp-rw.sm,.bp-rw.sm .bp-ring{width:96px;height:96px;}
+.bp-ring{width:118px;height:118px;display:block;}
+.bp-ring path{fill:none;stroke-linecap:round;}
+.bp-ring .rg{stroke:#3ED6B5;} .bp-ring .rr{stroke:#E85C4A;} .bp-ring .ro{stroke:rgba(255,255,255,.10);}
+.bp-rc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.bp-rc b{font:700 26px/1 'Space Grotesk',Inter,sans-serif;}
+.bp-rw.sm .bp-rc b{font-size:21px;}
+.bp-rc b small{font-size:15px;color:#8B98A5;}
+.bp-rc span{font-size:8px;color:#8B98A5;letter-spacing:.05em;margin-top:3px;text-transform:uppercase;max-width:70px;text-align:center;line-height:1.2;}
+.bp-rl{font:600 10px Inter;letter-spacing:.1em;color:#5B6673;text-transform:uppercase;}
+.bp-res{font:700 34px/1.05 'JetBrains Mono',ui-monospace,monospace;letter-spacing:-.03em;color:#6FF0CF;text-shadow:0 0 22px rgba(62,214,181,.35);margin:4px 0 6px;white-space:nowrap;}
+.bp-card.neg .bp-res{color:#FF8E7E;text-shadow:0 0 22px rgba(232,92,74,.35);}
+.bp-rs{font-size:11px;color:#8B98A5;line-height:1.5;min-height:16px;}
+.bp-rs b{color:#E8EDF2;font-weight:600;}
+.bp-cv{margin-top:12px;background:rgba(8,12,16,.6);border:1px solid #1C2530;border-radius:12px;padding:8px 6px 4px;}
+.bp-cv.sm{margin-top:8px;padding:2px 4px 0;}
+.bp-cvh{display:flex;justify-content:space-between;padding:0 8px;font:600 9.5px Inter;letter-spacing:.08em;color:#5B6673;text-transform:uppercase;min-height:12px;}
+.bp-curve{width:100%;height:auto;display:block;}
+.bp-curve .zero{stroke:rgba(255,255,255,.14);stroke-dasharray:3 4;}
+.bp-curve .fut{stroke:rgba(62,214,181,.35);stroke-dasharray:3 5;stroke-width:1.5;}
+.bp-curve .ln{fill:none;stroke:#3ED6B5;stroke-width:2.2;stroke-linejoin:round;}
+.bp-curve.neg .ln{stroke:#E85C4A;}
+.bp-curve .dg{fill:#0A0E13;stroke:#3ED6B5;stroke-width:2;} .bp-curve .dr{fill:#0A0E13;stroke:#E85C4A;stroke-width:2;} .bp-curve .do{fill:#0A0E13;stroke:#5B6673;stroke-width:2;}
+.bp-curve .pinl{stroke:rgba(217,166,90,.7);stroke-width:1;stroke-dasharray:2 2;}
+.bp-curve .pinb{fill:#1A1710;stroke:rgba(217,166,90,.75);}
+.bp-curve .pint{fill:#F0C98A;font:600 9.5px Inter,sans-serif;text-anchor:middle;}
+.bp-curve .gd{fill:#D9A65A;stroke:#0A0E13;stroke-width:1.5;}
+.bp-xd{display:flex;justify-content:space-between;padding:0 14px 2px;font:600 9px 'JetBrains Mono',ui-monospace,monospace;color:#5B6673;}
+.bp-st{display:grid;grid-template-columns:repeat(3,1fr);margin-top:10px;border-top:1px solid #1C2530;border-bottom:1px solid #1C2530;}
+.bp-st div{padding:8px 4px;text-align:center;} .bp-st div+div{border-left:1px solid #1C2530;}
+.bp-st small{display:block;font-size:9px;letter-spacing:.08em;color:#5B6673;text-transform:uppercase;}
+.bp-st b{display:block;font:700 13.5px 'JetBrains Mono',ui-monospace,monospace;margin-top:3px;}
+.bp-st .g{color:#6FF0CF;} .bp-st .r{color:#FF8E7E;} .bp-st .y{color:#F0C98A;}
+.bp-qt{position:relative;margin-top:12px;padding-left:16px;font:500 13px/1.45 'Space Grotesk',Inter,sans-serif;color:#E8EDF2;}
+.bp-qt::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:2px;border-radius:2px;background:linear-gradient(180deg,#D9A65A,transparent);}
+.bp-qt em{font-style:normal;color:#D9A65A;}
+.bp-ft{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font:500 10.5px 'JetBrains Mono',ui-monospace,monospace;color:#8B98A5;}
+.bp-who{color:#E8EDF2;} .bp-src{font-family:Inter;font-size:9.5px;color:#5B6673;}
+.bp-ed{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:22px;align-items:start;}
+.bp-stage{background:radial-gradient(60% 60% at 50% 40%,#111821,#0A0D11);border:1px solid var(--border);border-radius:14px;display:flex;align-items:center;justify-content:center;padding:28px 18px;gap:22px;min-height:620px;}
+.bp-thumbs{display:flex;flex-direction:column;gap:8px;}
+.bp-th{width:66px;padding:9px 4px;border-radius:9px;border:1px solid var(--border);background:#0A0E13;color:var(--text-dim);display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;font:inherit;}
+.bp-th b{font:700 11px 'JetBrains Mono',monospace;color:var(--text);} .bp-th span{font:600 10.5px 'JetBrains Mono',monospace;color:#6FF0CF;}
+.bp-th.neg span{color:#FF8E7E;} .bp-th.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset;}
+.bp-scale{transform:scale(1.08);transform-origin:center;}
+.bp-panel{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:13px;}
+.bp-f label{display:block;font-size:11.5px;font-weight:600;color:var(--text-dim);margin-bottom:6px;}
+.bp-seg{display:inline-flex;background:var(--surface-2);border:1px solid var(--border);border-radius:9px;padding:3px;}
+.bp-seg button{padding:5px 12px;border-radius:7px;font-size:12px;color:var(--text-dim);font-weight:600;background:none;border:0;cursor:pointer;}
+.bp-seg button.on{background:var(--accent-dim);color:var(--accent);}
+.bp-nav{display:flex;align-items:center;gap:8px;}
+.bp-nav b{flex:1;text-align:center;background:var(--surface-2);border:1px solid var(--border);border-radius:9px;padding:7px;font-size:12.5px;}
+.bp-nav button{width:32px;height:32px;border:1px solid var(--border);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:var(--text-dim);background:none;cursor:pointer;}
+.bp-accs{max-height:120px;overflow:auto;display:flex;flex-direction:column;gap:4px;padding-right:4px;}
+.bp-acc{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text);cursor:pointer;}
+.bp-inp,.bp-pin input,.bp-pin select{width:100%;background:var(--surface-2);border:1px solid var(--border);border-radius:9px;padding:7px 10px;font-size:12.5px;color:var(--text);font-family:inherit;}
+.bp-gold{color:#F0C98A;}
+.bp-pin{display:grid;grid-template-columns:78px 1fr;gap:6px;}
+.bp-pin select{font:600 11.5px 'JetBrains Mono',monospace;color:var(--gold);padding:7px 6px;}
+.bp-ai{border:1px dashed rgba(62,214,181,.45);border-radius:11px;padding:10px;display:flex;flex-direction:column;gap:7px;background:rgba(62,214,181,.04);}
+.bp-ai-h{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--accent);}
+.bp-ai-h .btn{margin-left:auto;}
+.bp-ai-h > svg,.bp-wbtn svg,.bp-btns .btn svg{width:14px;height:14px;flex-shrink:0;}
+.bp-panel .hint{font-size:11px;color:var(--text-faint);line-height:1.4;font-weight:400;}
+.bp-tog{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;cursor:pointer;gap:10px;}
+.bp-btns{display:flex;gap:8px;} .bp-btns .btn{flex:1;justify-content:center;}
+.bp-wdg{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;}
+.bp-wt{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+.bp-wv{font:700 24px 'JetBrains Mono',ui-monospace,monospace;color:#6FF0CF;margin-top:3px;} .bp-wv.neg{color:#FF8E7E;}
+.bp-ws{font-size:11.5px;color:var(--text-dim);}
+.bp-wbtn{border:1px solid rgba(217,166,90,.6);color:var(--gold);border-radius:8px;padding:6px 11px;font-size:12px;font-weight:600;white-space:nowrap;background:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;}
+.bp-wbtn.off{opacity:.55;cursor:default;}
+.bp-wmain{min-width:0;}
+@media (max-width:1100px){ .bp-ed{grid-template-columns:1fr;} .bp-stage{min-height:0;flex-direction:column;} .bp-thumbs{flex-direction:row;flex-wrap:wrap;justify-content:center;} .bp-scale{transform:none;} }
+@media (max-width:480px){ .bp-scale{transform:scale(.8);transform-origin:top center;margin-bottom:-108px;} }
 .mp-k{display:flex;flex-direction:column;gap:3px;}
 .mp-detail{margin-top:8px;border:1px solid var(--border);border-radius:10px;background:var(--bg-elev,rgba(255,255,255,.02));}
 .mp-detail summary{cursor:pointer;padding:8px 10px;font-size:12px;font-weight:600;color:var(--text-dim);list-style:none;display:flex;align-items:center;gap:8px;}
@@ -4285,7 +4379,7 @@ const TABLES = ['traders','propfirms','accounts','payouts','account_notes','yt_s
 // via loadDashboardLayout() dès la construction de l'objet state (sinon TDZ sur ce const).
 // Modules de pilotage (22/11/2026) : déclarés ici car la disposition du Dashboard est chargée dès l'initialisation de state.
 const PILOT_WIDGET_IDS = ['pilotRisk','pilotPayout','pilotSession','pilotPlan','pilotProgress','pilotKpis'];
-const PILOT_DEFAULT_SIZES = { pilotRisk:'lg', pilotPayout:'md', pilotSession:'md', pilotPlan:'md', pilotProgress:'lg', pilotKpis:'lg' };
+const PILOT_DEFAULT_SIZES = { pilotRisk:'lg', pilotPayout:'md', pilotSession:'md', pilotPlan:'md', pilotProgress:'lg', pilotKpis:'lg', weekCard:'md' };
 const DASHBOARD_WIDGETS = [
   { id:'pilotRisk',      label:'Alertes de risque', pilot:true },
   { id:'pilotPayout',    label:'Prochain payout', pilot:true },
@@ -4294,6 +4388,7 @@ const DASHBOARD_WIDGETS = [
   { id:'pilotProgress',  label:'Courbe des payouts', pilot:true },
   { id:'pilotKpis',      label:'KPI du mois', pilot:true },
   { id:'pnlCal',         label:'Calendrier P&L' },
+  { id:'weekCard',       label:'Ma semaine' },
   { id:'alerts',         label:'Alertes' },
   { id:'kpi',            label:'Indicateurs clés' },
   { id:'decisionRepurchase', label:'Puis-je racheter un compte cette semaine ?' },
@@ -10273,6 +10368,8 @@ function normalizeDashboardLayout(parsed){
   if(missingPilot.length) order.unshift(...missingPilot);
   // Calendrier P&L (25/11/2026) : ajouté juste après les modules de pilotage, pas en fin de liste.
   if(!order.includes('pnlCal')){ const lastPilot = Math.max(-1, ...PILOT_WIDGET_IDS.map(id=>order.indexOf(id))); order.splice(lastPilot + 1, 0, 'pnlCal'); }
+  // Ma semaine (08/12/2026) : juste après le calendrier P&L.
+  if(!order.includes('weekCard')) order.splice(order.indexOf('pnlCal') + 1, 0, 'weekCard');
   defaultOrder.forEach(id=>{ if(!order.includes(id)) order.push(id); });
   const hidden = Array.isArray(parsed.hidden) ? parsed.hidden.filter(id=>known.has(id)) : [];
   const rawSizes = (parsed.sizes && typeof parsed.sizes==='object') ? parsed.sizes : {};
@@ -10731,6 +10828,7 @@ function renderTopbarActions(){
           <button data-admin-tool="export-backup">${icon('download')}Sauvegarde JSON</button>
         </div>` : ''}
       </div>`;
+  else if(state.route==='bilan' && state.filters.bilan.viewMode==='perf') el.innerHTML = '';
   else if(state.route==='bilan') el.innerHTML = `<button class="btn btn-primary" id="export-bilan-all">${icon('image')}Tout exporter (PNG)</button>`;
   else if(state.route==='fiscalite') el.innerHTML = `<button class="btn btn-primary" id="export-fiscal-zip" title="PDF récapitulatif + tous les justificatifs de payout de l'année, dans un seul ZIP">${icon('download')}Export année (ZIP)</button>`;
   else if(state.route==='frais-generaux') el.innerHTML = `<button class="btn btn-primary" id="add-general-expense">${icon('plus')}Nouveau frais</button>`;
@@ -15868,6 +15966,7 @@ function viewDashboard(){
     accountsByType: dashboardAccountsByTypeWidgetHtml({ challenges, pas, lives, challengeCapitalMoney, capitalActifPA, capitalActifLive, accountStatusSummary }),
     propfirmSplit: dashboardPropfirmSplitWidgetHtml(accountsF, f),
     pnlCal: (state.__pnlAccountsF = accountsF, dashboardPnlCalWidgetHtml(accountsF)),
+    weekCard: dashboardWeekCardWidgetHtml(),
     calendar: perms().canCalendar ? dashboardCalendarWidgetHtml(f, accIds) : lockedWidgetInline('Le calendrier'),
     monthRecap: dashboardMonthRecapWidgetHtml(allExpensesUnfiltered, payoutsUnfiltered),
     recentPayouts: dashboardRecentPayoutsWidgetHtml(payoutsUnfiltered),
@@ -19342,14 +19441,18 @@ function viewBilanVisuel(){
   const fraisGenerauxAvailable = perms().canFraisGeneraux && fraisGenerauxModuleEnabled();
   const modeToggle = `
     <div class="recap-granularity" style="margin-bottom:14px;flex-wrap:wrap;gap:8px;">
-      <button class="btn btn-sm ${f.viewMode!=='cards'?'btn-primary':'btn-outline'}" data-bilan-mode="global">${icon('image')}Vue globale (PropFirm)</button>
+      <button class="btn btn-sm ${f.viewMode!=='cards' && f.viewMode!=='perf'?'btn-primary':'btn-outline'}" data-bilan-mode="global">${icon('image')}Vue globale (PropFirm)</button>
       <button class="btn btn-sm ${f.viewMode==='cards'?'btn-primary':'btn-outline'}" data-bilan-mode="cards">Cartes par trader</button>
+      <button class="btn btn-sm ${f.viewMode==='perf'?'btn-primary':'btn-outline'}" data-bilan-mode="perf">${icon('sparkles')}Ma semaine / mon mois</button>
       ${fraisGenerauxAvailable ? `<button class="btn btn-sm ${f.showFraisGeneraux?'btn-primary':'btn-outline'}" id="bilan-toggle-frais-generaux" style="margin-left:auto;">${icon('card')}Frais généraux ${f.showFraisGeneraux?'affichés':'masqués'}</button>` : ''}
     </div>`;
   // Applicable aux 2 vues (cartes par trader ET vue globale PropFirm) — décision utilisateur du
   // 18/09/2026. Réinitialisé à chaque session (comme les autres filtres de cette page), pas
   // persisté en base.
   const showFraisGenerauxNow = fraisGenerauxAvailable && f.showFraisGeneraux;
+
+  // Ma semaine / mon mois (08/12/2026) : carte 4:5 à partager, voir viewBperf.
+  if(f.viewMode==='perf') return `${modeToggle.replace(/<button[^>]*id="bilan-toggle-frais-generaux"[\s\S]*?<\/button>/, '')}<div id="bp-root">${viewBperf()}</div>`;
 
   if(f.viewMode==='cards'){
     const month = f.month || monthKey(todayISO());
@@ -19444,6 +19547,399 @@ function viewBilanVisuel(){
     </div>
   `;
 }
+
+/* ============================================================
+   BILAN « MA SEMAINE / MON MOIS » (08/12/2026, maquette « Bilan v2 — la semaine racontée par sa courbe »
+   validée par Mickael) : carte portrait 4:5 à partager (PNG 1080 × 1350), onglet du Bilan visuel et
+   widget Dashboard « weekCard ». Anneau de séances (un arc par jour), courbe du P&L cumulé avec les
+   actus épinglées au jour concerné, meilleure / pire / moyenne, phrase de conclusion (IA, modifiable).
+   Données : P&L journaliers déjà connus (state.dormancyLogs : Deltalytix, relevés, saisie), jamais
+   inventées ; un jour sans donnée = arc gris. Réglages (pseudo, sous-titre, comptes exclus, textes IA
+   par période) dans localStorage cx_bperf (par utilisateur).
+============================================================ */
+const BPERF_LS = 'cx_bperf';
+function bperf(){
+  if(!state.__bperf){
+    let saved = {};
+    try{ saved = JSON.parse(localStorage.getItem(BPERF_LS + ':' + ((state.session && state.session.user && state.session.user.id) || '')) || '{}') || {}; }catch(e){ saved = {}; }
+    state.__bperf = { gran:'week', key:null, off:[], handle:'', sub:'', hide:false, brand:true, ai:{}, ...saved, aiBusy:false };
+  }
+  return state.__bperf;
+}
+function bperfSave(){
+  const s = bperf();
+  const keep = { gran:s.gran, off:s.off, handle:s.handle, sub:s.sub, hide:s.hide, brand:s.brand, ai:s.ai };
+  try{ localStorage.setItem(BPERF_LS + ':' + ((state.session && state.session.user && state.session.user.id) || ''), JSON.stringify(keep)); }catch(e){}
+}
+function bpISO(dt){ return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`; }
+function bpAdd(iso, n){ const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return bpISO(d); }
+function bpMonday(iso){ const d = new Date(iso + 'T12:00:00'); const dow = (d.getDay() + 6) % 7; d.setDate(d.getDate() - dow); return bpISO(d); }
+function bpWeekNo(iso){
+  const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + 3 - ((d.getDay() + 6) % 7));
+  const w1 = new Date(d.getFullYear(), 0, 4);
+  return { w: 1 + Math.round(((d - w1) / 86400000 - 3 + ((w1.getDay() + 6) % 7)) / 7), y: d.getFullYear() };
+}
+const BP_MONTHS = ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+const BP_MONTHS_FULL = ['JANVIER','FÉVRIER','MARS','AVRIL','MAI','JUIN','JUILLET','AOÛT','SEPTEMBRE','OCTOBRE','NOVEMBRE','DÉCEMBRE'];
+const BP_DOW = ['LUN','MAR','MER','JEU','VEN'];
+function bpShort(iso){ const [y,m,d] = iso.split('-').map(Number); return `${d} ${BP_MONTHS[m-1]}`; }
+// Période par défaut : semaine en cours du vendredi 18 h au dimanche, sinon la dernière semaine complète.
+function bperfDefaultKey(gran){
+  const now = new Date(), today = bpISO(now), dow = now.getDay();
+  if(gran === 'month') return today.slice(0,7);
+  const mon = bpMonday(today);
+  return (dow === 0 || dow === 6 || (dow === 5 && now.getHours() >= 18)) ? mon : bpAdd(mon, -7);
+}
+function bperfKey(){ const s = bperf(); return s.key && (s.gran === 'month' ? /^\d{4}-\d{2}$/.test(s.key) : /^\d{4}-\d{2}-\d{2}$/.test(s.key)) ? s.key : bperfDefaultKey(s.gran); }
+// Jours de séance (lundi → vendredi) de la période.
+function bperfDays(gran, key){
+  if(gran === 'week') return [0,1,2,3,4].map(i=>bpAdd(key, i));
+  const [y, m] = key.split('-').map(Number), out = [];
+  for(let d = 1; d <= new Date(y, m, 0).getDate(); d++){
+    const iso = `${key}-${String(d).padStart(2,'0')}`, dow = new Date(iso + 'T12:00:00').getDay();
+    if(dow >= 1 && dow <= 5) out.push(iso);
+  }
+  return out;
+}
+// P&L par jour et par compte sur une plage : Map(day → Map(accountId → pnl)).
+function bperfLogs(from, to){
+  const out = new Map();
+  (state.dormancyLogs || []).forEach(l=>{
+    if(!l.day || l.day < from || l.day > to) return;
+    if(l.pnl === null || l.pnl === undefined || l.pnl === '') return;
+    const v = Number(l.pnl); if(!isFinite(v)) return;
+    const m = out.get(l.day) || new Map(); m.set(String(l.accountId), (m.get(String(l.accountId)) || 0) + v); out.set(l.day, m);
+  });
+  return out;
+}
+function bperfData(gran, key, opts){
+  const s = bperf(), off = new Set((opts && opts.off) || s.off);
+  const days = bperfDays(gran, key), from = days[0], to = days[days.length - 1], today = todayISO();
+  const scope = new Map(accountsInScope().map(a=>[String(a.id), a]));
+  const logs = bperfLogs(from, to);
+  const withData = new Set();
+  logs.forEach(m=>m.forEach((v, id)=>{ if(scope.has(id)) withData.add(id); }));
+  const accs = [...withData].map(id=>scope.get(id)).filter(Boolean);
+  const sel = accs.filter(a=>!off.has(String(a.id)));
+  const selIds = new Set(sel.map(a=>String(a.id)));
+  const vals = days.map(d=>{
+    if(d > today) return { day:d, v:null, future:true };
+    const m = logs.get(d); if(!m) return { day:d, v:null };
+    let t = 0, any = false; m.forEach((v, id)=>{ if(selIds.has(id)){ t += v; any = true; } });
+    return { day:d, v: any ? Math.round(t * 100) / 100 : null };
+  });
+  const traded = vals.filter(x=>x.v !== null);
+  const total = Math.round(traded.reduce((a, x)=>a + x.v, 0) * 100) / 100;
+  const green = traded.filter(x=>x.v > 0).length;
+  const best = traded.length ? traded.reduce((a, x)=>x.v > a.v ? x : a) : null;
+  const worst = traded.length ? traded.reduce((a, x)=>x.v < a.v ? x : a) : null;
+  const avg = traded.length ? total / traded.length : 0;
+  let streak = 0, cur = 0; vals.forEach(x=>{ if(x.v !== null && x.v > 0){ cur++; streak = Math.max(streak, cur); } else if(x.v !== null) cur = 0; });
+  const size = sel.reduce((a, acc)=>a + (accSizeNum(acc) || 0), 0);
+  let payouts = 0, payN = [];
+  if(gran === 'month'){
+    (state.payouts || []).forEach(p=>{
+      if(!p.date || p.date < from.slice(0,7) + '-01' || p.date > to.slice(0,7) + '-31' || !selIds.has(String(p.accountId))) return;
+      const amt = Number(p.amount) || 0;
+      payouts += (p.currency && p.currency !== 'USD') ? amt * (Number(p.fxRateToEur) || 1) : amt;
+      payN.push(p.date);
+    });
+  }
+  return { gran, key, days, vals, traded, total, green, best, worst, avg, streak, size, accs, sel, payouts: Math.round(payouts * 100) / 100, payDays: payN };
+}
+// « meilleure semaine depuis le … » : seulement si la semaine bat toutes les précédentes sur 6 mois au moins jusqu'à une date.
+function bperfBestSince(d){
+  if(d.gran !== 'week' || d.total <= 0) return '';
+  for(let i = 1; i <= 26; i++){
+    const k = bpAdd(d.key, -7 * i), o = bperfData('week', k);
+    if(o.traded.length && o.total >= d.total) return i >= 3 ? `meilleure semaine depuis le ${bpShort(bpAdd(k, 7))}` : '';
+  }
+  return 'meilleure semaine depuis 6 mois';
+}
+function bpMoney(v, d, opts){
+  const s = bperf();
+  if(s.hide && d && d.size > 0){
+    const p = v / d.size * 100;
+    return (p > 0 ? '+' : p < 0 ? '−' : '') + Math.abs(p).toLocaleString('fr-FR', { minimumFractionDigits:2, maximumFractionDigits:2 }) + ' %';
+  }
+  const short = opts && opts.short;
+  const n = Math.abs(v).toLocaleString('fr-FR', { minimumFractionDigits: short ? 0 : 2, maximumFractionDigits: short ? 0 : 2 }).replace(/ | /g, ' ');
+  return (v > 0 ? '+' : v < 0 ? '−' : '') + n + (short ? '' : ' $');
+}
+/* ---- SVG : anneau de séances et courbe du P&L cumulé ---- */
+function bperfRingSvg(vals){
+  const n = vals.length || 1, seg = 360 / n, gap = n > 10 ? 3.2 : 6, r = 58, cx = 70, cy = 70;
+  const parts = vals.map((x, i)=>{
+    const a0 = (-90 + i * seg + gap / 2) * Math.PI / 180, a1 = (-90 + (i + 1) * seg - gap / 2) * Math.PI / 180;
+    const p0 = [cx + r * Math.cos(a0), cy + r * Math.sin(a0)], p1 = [cx + r * Math.cos(a1), cy + r * Math.sin(a1)];
+    const cls = x.v === null ? 'ro' : x.v > 0 ? 'rg' : x.v < 0 ? 'rr' : 'ro';
+    return `<path class="${cls}" d="M${p0[0].toFixed(1)},${p0[1].toFixed(1)} A${r},${r} 0 ${(a1 - a0) > Math.PI ? 1 : 0} 1 ${p1[0].toFixed(1)},${p1[1].toFixed(1)}" stroke-width="10"/>`;
+  }).join('');
+  return `<svg viewBox="0 0 140 140" class="bp-ring" aria-hidden="true">${parts}</svg>`;
+}
+function bperfCurveSvg(d, opts){
+  const W = (opts && opts.w) || 388, H = (opts && opts.h) || 150, pad = (opts && opts.pad) || 18;
+  const pins = (opts && opts.pins) || [], gold = (opts && opts.gold) || [];
+  const vals = d.vals, cum = [0]; vals.forEach(x=>cum.push(cum[cum.length - 1] + (x.v || 0)));
+  const lastIdx = (()=>{ let k = 0; vals.forEach((x, i)=>{ if(!x.future) k = i + 1; }); return k; })();
+  const shown = cum.slice(0, lastIdx + 1);
+  const lo = Math.min(...shown), hi = Math.max(...shown), rng = (hi - lo) || 1, n = vals.length;
+  const X = (i)=>pad + i * (W - 2 * pad) / n, Y = (c)=>H - 22 - (c - lo) / rng * (H - 46), y0 = Y(0);
+  const neg = shown[shown.length - 1] < 0;
+  const pts = shown.map((c, i)=>`${X(i).toFixed(1)},${Y(c).toFixed(1)}`);
+  const uid = 'bpg' + Math.random().toString(36).slice(2, 7);
+  const out = [`<svg viewBox="0 0 ${W} ${H}" class="bp-curve${neg ? ' neg' : ''}" aria-hidden="true">`,
+    `<defs><linearGradient id="${uid}" x1="0" y1="0" x2="0" y2="1">${neg ? '<stop offset="0" stop-color="#E85C4A" stop-opacity="0"/><stop offset="1" stop-color="#E85C4A" stop-opacity=".35"/>' : '<stop offset="0" stop-color="#3ED6B5" stop-opacity=".35"/><stop offset="1" stop-color="#3ED6B5" stop-opacity="0"/>'}</linearGradient></defs>`,
+    `<line x1="${pad}" x2="${W - pad}" y1="${y0.toFixed(1)}" y2="${y0.toFixed(1)}" class="zero"/>`];
+  if(shown.length > 1){
+    out.push(`<path d="M${X(0).toFixed(1)},${y0.toFixed(1)} L${pts.join(' L')} L${X(shown.length - 1).toFixed(1)},${y0.toFixed(1)} Z" fill="url(#${uid})"/>`);
+    out.push(`<polyline points="${pts.join(' ')}" class="ln"/>`);
+  }
+  // Séances à venir : pointillés jusqu'au bout de la période.
+  if(lastIdx < n) out.push(`<line x1="${X(lastIdx).toFixed(1)}" y1="${Y(shown[shown.length-1]).toFixed(1)}" x2="${X(n).toFixed(1)}" y2="${Y(shown[shown.length-1]).toFixed(1)}" class="fut"/>`);
+  vals.forEach((x, i)=>{ if(i < lastIdx) out.push(`<circle cx="${X(i+1).toFixed(1)}" cy="${Y(cum[i+1]).toFixed(1)}" r="3.6" class="${x.v === null ? 'do' : x.v > 0 ? 'dg' : x.v < 0 ? 'dr' : 'do'}"/>`); });
+  gold.forEach(day=>{ const i = d.days.indexOf(day); if(i < 0 || i >= lastIdx) return; const x = X(i+1), y = Y(cum[i+1]); out.push(`<rect x="${(x-5).toFixed(1)}" y="${(y-5).toFixed(1)}" width="10" height="10" transform="rotate(45 ${x.toFixed(1)} ${y.toFixed(1)})" class="gd"/>`); });
+  pins.forEach((p, k)=>{
+    const i = d.days.indexOf(p.day); if(i < 0 || !p.label) return;
+    const x = X(i+1), y = Y(cum[Math.min(i+1, cum.length-1)]);
+    let up = k % 2 === 1 || y > H * 0.62;
+    if(up && y - 26 < 14) up = false;
+    if(!up && y + 30 > H - 26) up = true;
+    const ty = up ? y - 26 : y + 30, txt = escapeHtml(String(p.label).slice(0, 22));
+    const tw = Math.min(150, String(p.label).slice(0, 22).length * 5.6 + 14), tx = Math.min(Math.max(x - tw / 2, 4), W - tw - 4);
+    out.push(`<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${x.toFixed(1)}" y2="${(up ? ty + 6 : ty - 12).toFixed(1)}" class="pinl"/><rect x="${tx.toFixed(1)}" y="${(ty-11).toFixed(1)}" width="${tw.toFixed(1)}" height="17" rx="8.5" class="pinb"/><text x="${(tx + tw/2).toFixed(1)}" y="${(ty+1).toFixed(1)}" class="pint">${txt}</text>`);
+  });
+  out.push('</svg>');
+  return out.join('');
+}
+/* ---- Textes : IA ou phrase calculée ---- */
+function bperfAutoPhrase(d){
+  if(!d.traded.length) return { a:'Pas encore de séance enregistrée sur la période.', em:'' };
+  const n = d.traded.length, per = d.gran === 'week' ? 'cette semaine' : 'ce mois-ci';
+  if(d.total >= 0) return { a: d.gran === 'week' ? 'Semaine bouclée dans le vert :' : 'Mois bouclé dans le vert :', em:`${d.green} séance${d.green>1?'s':''} verte${d.green>1?'s':''} sur ${n}.` };
+  return { a:`Résultat négatif ${per}, sans masquer l’essentiel :`, em:`${d.green} séance${d.green>1?'s':''} verte${d.green>1?'s':''} sur ${n}.` };
+}
+function bperfTexts(d){
+  const t = bperf().ai[d.gran + ':' + d.key];
+  return { events: (t && Array.isArray(t.events)) ? t.events : [], phrase: (t && t.phrase) || bperfAutoPhrase(d), fromAi: !!(t && t.ai) };
+}
+function bperfSetTexts(d, patch){
+  const s = bperf(), k = d.gran + ':' + d.key;
+  s.ai[k] = { ...(s.ai[k] || { events:[], phrase: bperfAutoPhrase(d) }), ...patch };
+  // On garde les 12 dernières périodes seulement.
+  const keys = Object.keys(s.ai); if(keys.length > 12) keys.slice(0, keys.length - 12).forEach(x=>delete s.ai[x]);
+  bperfSave();
+}
+async function bperfAskAi(d){
+  const s = bperf();
+  if(s.aiBusy) return;
+  s.aiBusy = true; bperfRefresh();
+  const lines = d.vals.map(x=>`${x.day} : ${x.v === null ? (x.future ? 'à venir' : 'pas de séance') : (x.v >= 0 ? '+' : '') + x.v.toFixed(2) + ' $'}`).join('\n');
+  const prompt = `Tu prépares une carte « bilan ${d.gran === 'week' ? 'de la semaine' : 'du mois'} » qu'un trader de futures (prop firm) va partager.
+Période : du ${d.days[0]} au ${d.days[d.days.length-1]}. Marché suivi : ${s.sub || 'indices US (Nasdaq / S&P 500)'}.
+P&L par séance (somme de ses comptes, en dollars) :
+${lines}
+Total : ${d.total.toFixed(2)} $, ${d.green} séance(s) verte(s) sur ${d.traded.length}.${d.gran === 'month' && d.payouts ? ` Payouts encaissés : ${d.payouts.toFixed(0)} $.` : ''}
+
+1. Trouve les ${d.gran === 'week' ? 3 : 3} événements de marché les plus marquants de la période pour ces indices (statistique macro, banque centrale, résultats d'entreprise, actualité). Pour chacun : la date exacte (AAAA-MM-JJ, un jour de la période) et un libellé très court (2 à 3 mots, 20 caractères maximum, ex. « NFP », « Powell », « ISM services »). Ne mets un événement que si tu l'as trouvé dans une source fiable ; sinon, mets-en moins.
+2. Écris une phrase de conclusion en français, tutoiement inutile, ton factuel et sobre, en deux morceaux : « a » (le contexte, 12 mots max) et « em » (la chute mise en valeur, 10 mots max). Appuie-toi uniquement sur les chiffres ci-dessus ; si le résultat est négatif, reste honnête et souligne seulement un point positif réel s'il existe. N'invente aucun chiffre.
+
+Réponds UNIQUEMENT avec ce JSON, sans texte autour :
+{"events":[{"day":"AAAA-MM-JJ","label":"..."}],"phrase":{"a":"...","em":"..."}}`;
+  const r = await callAi('bilan', prompt);
+  s.aiBusy = false;
+  if(!r.ok){ showToast(r.code === 'premium_only' ? 'Textes IA réservés au Premium : la phrase calculée est utilisée.' : ('IA indisponible : ' + (r.error || 'réessaie plus tard') + '. Tu peux écrire les textes toi-même.'), 'danger'); bperfRefresh(); return; }
+  let j = null;
+  try{ const m = r.text.match(/\{[\s\S]*\}/); j = m ? JSON.parse(m[0]) : null; }catch(e){ j = null; }
+  if(!j){ showToast('Réponse de l’IA illisible : réessaie ou écris les textes toi-même.', 'danger'); bperfRefresh(); return; }
+  const events = (Array.isArray(j.events) ? j.events : []).filter(e=>e && d.days.includes(e.day) && e.label).slice(0, 3).map(e=>({ day:e.day, label:String(e.label).slice(0, 22) }));
+  const ph = j.phrase && (j.phrase.a || j.phrase.em) ? { a:String(j.phrase.a || '').slice(0, 120), em:String(j.phrase.em || '').slice(0, 100) } : bperfAutoPhrase(d);
+  bperfSetTexts(d, { events, phrase: ph, ai:true });
+  bperfRefresh();
+}
+/* ---- Carte 4:5 ---- */
+function bperfCardHtml(d, id){
+  const s = bperf(), tx = bperfTexts(d), neg = d.total < 0;
+  const head = d.gran === 'week'
+    ? (()=>{ const w = bpWeekNo(d.key); return { k:`SEMAINE ${w.w} · ${w.y}`, sub:`${bpShort(d.days[0])} → ${bpShort(d.days[4])}` }; })()
+    : (()=>{ const [y, m] = d.key.split('-').map(Number); return { k:`${BP_MONTHS_FULL[m-1]} ${y}`, sub:`${d.traded.length} séance${d.traded.length>1?'s':''}` }; })();
+  const subParts = [head.sub, s.sub, `${d.sel.length} compte${d.sel.length>1?'s':''}`].filter(Boolean).join(' · ');
+  const pct = d.size > 0 ? (d.total / d.size * 100) : null;
+  const pctTxt = pct === null ? '' : (pct > 0 ? '+' : pct < 0 ? '−' : '') + Math.abs(pct).toLocaleString('fr-FR', { minimumFractionDigits:2, maximumFractionDigits:2 }) + ' %';
+  const sizeTxt = d.size >= 1000 ? Math.round(d.size / 1000) + ' K$' : d.size + ' $';
+  let side1, side2;
+  if(d.gran === 'month'){
+    side1 = d.payouts > 0 ? `<b>${d.payDays.length} payout${d.payDays.length>1?'s':''}</b> encaissé${d.payDays.length>1?'s':''} · ${s.hide ? '' : d.payouts.toLocaleString('fr-FR', { maximumFractionDigits:0 }) + ' $'}` : (s.hide ? '' : `soit <b>${pctTxt}</b> sur ${sizeTxt} de comptes`);
+    side2 = d.payouts > 0 ? '◆ = jour du payout sur la courbe' : (d.streak > 1 ? `série de <b>${d.streak}</b> séances vertes` : '');
+  } else {
+    side1 = s.hide ? `<b>${d.green} séance${d.green>1?'s':''} verte${d.green>1?'s':''}</b> sur ${d.traded.length}` : (pct !== null ? `soit <b>${pctTxt}</b> sur ${sizeTxt} de comptes` : '');
+    side2 = bperfBestSince(d) || (d.vals.some(x=>x.v === null && !x.future) ? `${d.vals.filter(x=>x.v === null && !x.future).length} jour(s) sans séance` : '');
+  }
+  const third = d.gran === 'month' ? { l:'Série', v: d.streak ? `${d.streak} verte${d.streak>1?'s':''}` : '—' } : { l:'Moyenne', v: d.traded.length ? bpMoney(d.avg, d, { short:true }) : '—' };
+  const xd = d.gran === 'week'
+    ? `<span>·</span>${BP_DOW.map(x=>`<span>${x}</span>`).join('')}`
+    : (()=>{ const ws = []; d.days.forEach((day, i)=>{ const w = bpWeekNo(day).w; if(!ws.length || ws[ws.length-1] !== w) ws.push(w); }); return ws.map(w=>`<span>S${w}</span>`).join(''); })();
+  const pins = tx.events.map(e=>({ day:e.day, label:e.label }));
+  const gold = d.gran === 'month' ? d.payDays : [];
+  return `<div class="bp-card${neg ? ' neg' : ''}" id="${id || 'bperf-card'}">
+    <div class="bp-hd"><div><div class="bp-wk">${escapeHtml(head.k)}</div><div class="bp-wkd">${escapeHtml(subParts)}</div></div>${s.brand ? `<div class="bp-mk"><b>CONTRALYTI<i>X</i></b>BILAN</div>` : ''}</div>
+    <div class="bp-hero">
+      <div class="bp-rw">${bperfRingSvg(d.vals)}<div class="bp-rc"><b>${d.green}<small>/${d.traded.length}</small></b><span>séances vertes</span></div></div>
+      <div><div class="bp-rl">P&amp;L ${d.gran === 'week' ? 'de la semaine' : 'du mois'}</div><div class="bp-res">${bpMoney(d.total, d)}</div><div class="bp-rs">${side1}${side1 && side2 ? '<br>' : ''}${side2}</div></div>
+    </div>
+    <div class="bp-cv"><div class="bp-cvh"><span>P&amp;L cumulé</span><span>${d.gran === 'month' && d.payDays.length ? '◆ payouts' : (pins.length ? 'actus épinglées' : '')}</span></div>${bperfCurveSvg(d, { pins, gold })}<div class="bp-xd">${xd}</div></div>
+    <div class="bp-st"><div><small>Meilleure</small><b class="g">${d.best ? bpMoney(d.best.v, d, { short:true }) : '—'}</b></div><div><small>Pire</small><b class="${d.worst && d.worst.v < 0 ? 'r' : 'g'}">${d.worst ? bpMoney(d.worst.v, d, { short:true }) : '—'}</b></div><div><small>${third.l}</small><b class="y">${third.v}</b></div></div>
+    <div class="bp-qt">${escapeHtml(tx.phrase.a || '')} ${tx.phrase.em ? `<em>${escapeHtml(tx.phrase.em)}</em>` : ''}</div>
+    <div class="bp-ft"><span class="bp-who">${escapeHtml(s.handle || '')}</span>${s.brand ? '<span class="bp-src">contralytix.fr</span>' : ''}</div>
+  </div>`;
+}
+/* ---- Onglet du Bilan visuel ---- */
+function viewBperf(){
+  const s = bperf(), key = bperfKey(), d = bperfData(s.gran, key), tx = bperfTexts(d);
+  const label = s.gran === 'week' ? (()=>{ const w = bpWeekNo(key); return `Semaine ${w.w} · ${bpShort(d.days[0])} → ${bpShort(d.days[4])}`; })() : (()=>{ const [y,m] = key.split('-').map(Number); return `${BP_MONTHS_FULL[m-1].charAt(0) + BP_MONTHS_FULL[m-1].slice(1).toLowerCase()} ${y}`; })();
+  // Vignettes : 4 dernières semaines + 2 derniers mois.
+  const thumbs = [];
+  const wk0 = bperfDefaultKey('week');
+  for(let i = 0; i < 4; i++){ const k = bpAdd(wk0, -7 * i), o = bperfData('week', k); thumbs.push({ g:'week', k, t:`S${bpWeekNo(k).w}`, v:o.traded.length ? bpMoney(o.total, o, { short:true }) : '—', neg:o.total < 0 }); }
+  const m0 = todayISO().slice(0,7);
+  [m0, (()=>{ const [y,m] = m0.split('-').map(Number); return m === 1 ? `${y-1}-12` : `${y}-${String(m-1).padStart(2,'0')}`; })()].forEach(k=>{ const o = bperfData('month', k), [y,m] = k.split('-').map(Number); thumbs.push({ g:'month', k, t:BP_MONTHS[m-1], v:o.traded.length ? bpMoney(o.total, o, { short:true }) : '—', neg:o.total < 0 }); });
+  const accList = d.accs.length ? d.accs.map(a=>{ const firm = getFirm(a.propFirmId); return `<label class="bp-acc"><input type="checkbox" data-bp-acc="${escapeHtml(String(a.id))}" ${s.off.includes(String(a.id)) ? '' : 'checked'}><span>${escapeHtml([(firm||{}).name, a.accountNumber].filter(Boolean).join(' · ') || 'Compte')}</span></label>`; }).join('') : '<div class="hint">Aucune séance enregistrée sur la période.</div>';
+  const evRows = [0,1,2].map(i=>{ const e = tx.events[i] || { day:'', label:'' };
+    return `<div class="bp-pin"><select data-bp-evday="${i}"><option value="">—</option>${d.days.filter(x=>!d.vals.find(v=>v.day===x).future).map(x=>`<option value="${x}" ${e.day===x?'selected':''}>${d.gran==='week' ? BP_DOW[d.days.indexOf(x)] : x.slice(8)+'/'+x.slice(5,7)}</option>`).join('')}</select><input type="text" maxlength="22" placeholder="Actu (ex. NFP)" data-bp-evlbl="${i}" value="${escapeHtml(e.label)}"></div>`; }).join('');
+  return `<div class="bp-ed">
+    <div class="bp-stage">
+      <div class="bp-thumbs">${thumbs.map(t=>`<button type="button" class="bp-th${t.g===s.gran && t.k===key ? ' on' : ''}${t.neg ? ' neg' : ''}" data-bp-go="${t.g}|${t.k}"><b>${t.t}</b><span>${t.v}</span></button>`).join('')}</div>
+      <div class="bp-scale">${d.traded.length || d.vals.some(x=>!x.future) ? bperfCardHtml(d) : emptyState('camera','Aucune séance sur la période','Choisis une autre semaine ou un autre mois.')}</div>
+    </div>
+    <div class="bp-panel">
+      <div class="bp-f"><label>Période</label><div class="bp-seg"><button type="button" class="${s.gran==='week'?'on':''}" data-bp-gran="week">Semaine</button><button type="button" class="${s.gran==='month'?'on':''}" data-bp-gran="month">Mois</button></div></div>
+      <div class="bp-f"><div class="bp-nav"><button type="button" data-bp-step="-1" aria-label="Période précédente">${icon('chevLeft')}</button><b>${escapeHtml(label)}</b><button type="button" data-bp-step="1" aria-label="Période suivante">${icon('chevRight')}</button></div></div>
+      <div class="bp-f"><label>Comptes inclus <span class="hint">(${d.sel.length}/${d.accs.length} avec des séances)</span></label><div class="bp-accs">${accList}</div></div>
+      <div class="bp-f"><label>Sous-titre</label><input type="text" class="bp-inp" maxlength="24" placeholder="ex. NQ, ES, Nasdaq" data-bp-sub value="${escapeHtml(s.sub)}"></div>
+      <div class="bp-ai">
+        <div class="bp-ai-h">${icon('sparkles')} Textes ${tx.fromAi ? 'proposés par l’IA' : 'de la carte'} <button type="button" class="btn btn-outline btn-sm" data-bp-ai ${s.aiBusy ? 'disabled' : ''}>${s.aiBusy ? '<span class="co-spin"></span> L’IA cherche…' : (tx.fromAi ? '↻ Régénérer' : '✦ Proposer avec l’IA')}</button></div>
+        ${evRows}
+        <input type="text" class="bp-inp" maxlength="120" placeholder="Phrase (contexte)" data-bp-pa value="${escapeHtml(tx.phrase.a || '')}">
+        <input type="text" class="bp-inp bp-gold" maxlength="100" placeholder="Chute en doré" data-bp-pe value="${escapeHtml(tx.phrase.em || '')}">
+        <div class="hint">Chaque actu est rattachée à un jour et s’épingle sur la courbe à ce point. Tout est modifiable.</div>
+      </div>
+      <div class="bp-f"><label>Signature</label><input type="text" class="bp-inp" maxlength="30" placeholder="@ton.pseudo" data-bp-handle value="${escapeHtml(s.handle)}"></div>
+      <label class="bp-tog"><span>Masquer les montants (en % des comptes)</span><input type="checkbox" data-bp-hide ${s.hide ? 'checked' : ''}></label>
+      <label class="bp-tog"><span>Afficher la marque Contralytix</span><input type="checkbox" data-bp-brand ${s.brand ? 'checked' : ''}></label>
+      <div class="bp-btns"><button type="button" class="btn btn-outline" data-bp-copy>${icon('copy')}Copier l’image</button><button type="button" class="btn btn-primary" data-bp-png>${icon('image')}Télécharger PNG</button></div>
+    </div>
+  </div>`;
+}
+// Rafraîchit la carte et le panneau sans recharger toute la page (saisie fluide dans les champs).
+function bperfRefresh(){
+  if(state.route !== 'bilan' || state.filters.bilan.viewMode !== 'perf') return;
+  const root = document.getElementById('bp-root'); if(!root) return;
+  const ae = document.activeElement, keyAttr = ae && ae.attributes && [...ae.attributes].find(a=>a.name.startsWith('data-bp-'));
+  const sel = keyAttr ? `[${keyAttr.name}${keyAttr.value ? `="${keyAttr.value}"` : ''}]` : null, pos = ae && ae.selectionStart;
+  root.innerHTML = viewBperf();
+  if(sel){ const el = root.querySelector(sel); if(el){ el.focus(); try{ if(pos != null) el.setSelectionRange(pos, pos); }catch(e){} } }
+}
+function bperfCardOnly(){
+  const c = document.getElementById('bperf-card'); if(!c) return bperfRefresh();
+  const s = bperf(), d = bperfData(s.gran, bperfKey());
+  c.outerHTML = bperfCardHtml(d);
+}
+async function bperfCanvas(){
+  const el = document.getElementById('bperf-card');
+  if(!el || !window.html2canvas){ showToast('Export impossible : la librairie d’image ne s’est pas chargée.', 'danger'); return null; }
+  // Rendu à taille réelle (432 × 540) × 2,5 = 1080 × 1350, hors de l'aperçu agrandi.
+  const clone = el.cloneNode(true); clone.id = 'bperf-card-export';
+  const host = document.createElement('div'); host.style.cssText = 'position:fixed;left:-10000px;top:0;';
+  host.appendChild(clone); document.body.appendChild(host);
+  try{ return await html2canvas(clone, { backgroundColor:'#0A0E13', scale:2.5, useCORS:true, logging:false }); }
+  finally{ host.remove(); }
+}
+function bperfFileName(){ const s = bperf(), k = bperfKey(); return (s.gran === 'week' ? `Bilan_semaine_S${bpWeekNo(k).w}_${bpWeekNo(k).y}` : `Bilan_mois_${k}`) + '.png'; }
+function bindBperf(){
+  const root = document.getElementById('bp-root'); if(!root || root.__bound) return;
+  root.__bound = true;
+  const s = bperf();
+  const cur = ()=>bperfData(s.gran, bperfKey());
+  root.addEventListener('click', async (e)=>{
+    const t = e.target.closest('button,[data-bp-go]'); if(!t) return;
+    if(t.dataset.bpGran){ s.gran = t.dataset.bpGran; s.key = null; bperfSave(); bperfRefresh(); }
+    else if(t.dataset.bpGo){ const [g, k] = t.dataset.bpGo.split('|'); s.gran = g; s.key = k; bperfSave(); bperfRefresh(); }
+    else if(t.dataset.bpStep){
+      const st = Number(t.dataset.bpStep), k = bperfKey();
+      if(s.gran === 'week') s.key = bpAdd(k, 7 * st);
+      else { const [y, m] = k.split('-').map(Number), dt = new Date(y, m - 1 + st, 1); s.key = `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}`; }
+      if((s.gran === 'week' ? s.key : s.key + '-01') > todayISO()) s.key = bperfDefaultKey(s.gran) > todayISO() ? bperfDefaultKey(s.gran) : (s.gran === 'week' ? bpMonday(todayISO()) : todayISO().slice(0,7));
+      bperfRefresh();
+    }
+    else if(t.hasAttribute('data-bp-ai')) bperfAskAi(cur());
+    else if(t.hasAttribute('data-bp-png')){
+      const c = await bperfCanvas(); if(!c) return;
+      const a = document.createElement('a'); a.download = bperfFileName(); a.href = c.toDataURL('image/png'); a.click();
+    }
+    else if(t.hasAttribute('data-bp-copy')){
+      const c = await bperfCanvas(); if(!c) return;
+      try{
+        const blob = await new Promise(r=>c.toBlob(r, 'image/png'));
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        showToast('Image copiée : colle-la dans Discord, WhatsApp…');
+      }catch(err){ showToast('Copie impossible dans ce navigateur : utilise « Télécharger PNG ».', 'danger'); }
+    }
+  });
+  root.addEventListener('change', (e)=>{
+    const t = e.target;
+    if(t.dataset.bpAcc !== undefined){
+      const id = t.dataset.bpAcc, off = new Set(s.off);
+      if(t.checked) off.delete(id); else off.add(id);
+      s.off = [...off]; bperfSave(); bperfRefresh();
+    } else if(t.hasAttribute('data-bp-hide')){ s.hide = t.checked; bperfSave(); bperfCardOnly(); }
+    else if(t.hasAttribute('data-bp-brand')){ s.brand = t.checked; bperfSave(); bperfCardOnly(); }
+    else if(t.dataset.bpEvday !== undefined){
+      const d = cur(), ev = [...bperfTexts(d).events]; const i = Number(t.dataset.bpEvday);
+      ev[i] = { ...(ev[i] || { label:'' }), day:t.value }; bperfSetTexts(d, { events: ev.filter(x=>x && (x.day || x.label)) }); bperfCardOnly();
+    }
+  });
+  root.addEventListener('input', (e)=>{
+    const t = e.target, d = cur();
+    if(t.hasAttribute('data-bp-handle')){ s.handle = t.value.slice(0, 30); bperfSave(); bperfCardOnly(); }
+    else if(t.hasAttribute('data-bp-sub')){ s.sub = t.value.slice(0, 24); bperfSave(); bperfCardOnly(); }
+    else if(t.dataset.bpEvlbl !== undefined){
+      const i = Number(t.dataset.bpEvlbl), ev = [...bperfTexts(d).events];
+      const dayEl = root.querySelector(`[data-bp-evday="${i}"]`);
+      ev[i] = { day: (ev[i] && ev[i].day) || (dayEl && dayEl.value) || '', label:t.value.slice(0, 22) };
+      bperfSetTexts(d, { events: ev.filter(x=>x && (x.day || x.label)) }); bperfCardOnly();
+    }
+    else if(t.hasAttribute('data-bp-pa') || t.hasAttribute('data-bp-pe')){
+      const ph = { ...bperfTexts(d).phrase };
+      if(t.hasAttribute('data-bp-pa')) ph.a = t.value.slice(0, 120); else ph.em = t.value.slice(0, 100);
+      bperfSetTexts(d, { phrase: ph }); bperfCardOnly();
+    }
+  });
+}
+/* ---- Widget Dashboard « Ma semaine » ---- */
+function dashboardWeekCardWidgetHtml(){
+  if(!perms().canStatistics) return lockedWidgetInline('Ma semaine');
+  const mon = bpMonday(todayISO()), now = new Date();
+  const done = now.getDay() === 0 || now.getDay() === 6 || (now.getDay() === 5 && now.getHours() >= 18);
+  let d = bperfData('week', mon), key = mon, inProgress = !done;
+  // Lundi matin sans séance : on montre la semaine précédente, terminée.
+  if(!d.traded.length && !done){ key = bpAdd(mon, -7); d = bperfData('week', key); inProgress = false; }
+  const w = bpWeekNo(key), left = d.vals.filter(x=>x.future).length;
+  const sub = d.traded.length ? (inProgress ? `${d.green} séance${d.green>1?'s':''} verte${d.green>1?'s':''} · ${left} restante${left>1?'s':''}` : `${d.green} séance${d.green>1?'s':''} verte${d.green>1?'s':''} sur ${d.traded.length}`) : 'pas encore de séance enregistrée';
+  return `<section class="panel" aria-label="Ma semaine"><div class="bp-wdg">
+    <div class="bp-rw sm">${bperfRingSvg(d.vals)}<div class="bp-rc"><b>${d.green}<small>/${d.traded.length}</small></b></div></div>
+    <div class="bp-wmain">
+      <div class="bp-wt"><div><div class="bp-wk">SEMAINE ${w.w}${inProgress ? ' · EN COURS' : ''}</div><div class="bp-wv${d.total < 0 ? ' neg' : ''}">${d.traded.length ? (d.total >= 0 ? '+' : '−') + Math.abs(Math.round(d.total)).toLocaleString('fr-FR').replace(/ | /g, ' ') + ' $' : '—'}</div><div class="bp-ws">${sub}</div></div>
+        ${inProgress ? `<span class="bp-wbtn off">Bilan vendredi soir</span>` : `<button type="button" class="bp-wbtn" data-bp-open="${key}">${icon('sparkles')}Créer mon bilan</button>`}</div>
+      <div class="bp-cv sm">${bperfCurveSvg(d, { h:70, pad:10 })}</div>
+    </div>
+  </div></section>`;
+}
+document.addEventListener('click', (e)=>{
+  const b = e.target.closest && e.target.closest('[data-bp-open]'); if(!b) return;
+  const s = bperf(); s.gran = 'week'; s.key = b.dataset.bpOpen; bperfSave();
+  state.filters.bilan.viewMode = 'perf';
+  state.route = 'bilan'; render();
+});
 
 async function exportBilanCard(elId, filename){
   const el = document.getElementById(elId);
@@ -26762,7 +27258,9 @@ function bindViewEvents(){
   document.querySelectorAll('[data-bilan-mode]').forEach(b=>b.onclick=()=>{
     state.filters.bilan.viewMode = b.dataset.bilanMode;
     renderView();
+    if(typeof renderTopbarActions === 'function') renderTopbarActions();
   });
+  if(document.getElementById('bp-root')) bindBperf();
   const bilanFraisGenerauxToggle = document.getElementById('bilan-toggle-frais-generaux');
   if(bilanFraisGenerauxToggle) bilanFraisGenerauxToggle.onclick = ()=>{
     state.filters.bilan.showFraisGeneraux = !state.filters.bilan.showFraisGeneraux;

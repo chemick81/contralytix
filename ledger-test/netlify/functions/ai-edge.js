@@ -25,7 +25,7 @@ const PROVIDERS = {
   openrouter: { name: 'OpenRouter', model: 'openrouter/auto' },
   groq:       { name: 'Groq',       model: 'openai/gpt-oss-120b' },
 };
-const MODULES = { coach: { premium: true }, meteo: { premium: false }, chat: { premium: false } };
+const MODULES = { coach: { premium: true }, meteo: { premium: false }, chat: { premium: false }, bilan: { premium: true } };
 
 const env = (name) => {
   try { if (typeof Netlify !== 'undefined' && Netlify.env) return Netlify.env.get(name); } catch (e) { /* */ }
@@ -263,7 +263,7 @@ async function handle(request) {
     if (engine === 'mine' && !row) return out(409, { error: userMessage('no_key'), code: 'no_key', hasKey: false });
     if (!(await quotaOk(user, engine))) return out(429, { error: userMessage('quota'), code: 'quota', hasKey });
 
-    const wantsWeb = module === 'meteo';
+    const wantsWeb = module === 'meteo' || module === 'bilan';   // bilan : actus de la période (08/12/2026)
     let res;
     if (engine === 'mine') {
       key = await decrypt(row.key_enc);

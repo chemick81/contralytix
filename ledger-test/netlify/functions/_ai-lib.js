@@ -35,6 +35,7 @@ const MODULES = {
   coach:  { premium: true,  vision: false },
   meteo:  { premium: false, vision: false },   // le brief météo n'a jamais été réservé au Premium
   chat:   { premium: false, vision: false },
+  bilan:  { premium: true,  vision: false },   // carte « Ma semaine / mon mois » (08/12/2026) : actus de la période (web)
   import: { premium: false, vision: true },
 };
 const SITE_MODELS = ['gemini-3.6-flash', 'gemini-flash-latest'];
