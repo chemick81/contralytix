@@ -24563,7 +24563,32 @@ function dlxTakeBrokerReport(raw){
   dlxSaveCache('brokerline', d.brokerLine || null);
   return d.brokerLine;
 }
-async function dlxRefresh(){
+// Garde-fous (09/12/2026, « la synchro tourne en rond ») : une erreur imprévue pendant une synchro laissait
+// d.syncing à true pour toujours (roue qui tourne, bouton sans effet jusqu'au rechargement de la page).
+// Désormais : remise à zéro dans tous les cas (finally), message d'erreur, et déblocage automatique si une
+// synchro dure plus de 6 min. Un clic pendant une synchro en cours le dit au lieu de ne rien faire.
+const DLX_STUCK_MS = 6 * 60 * 1000;
+function dlxUnstick(d){ if(d.syncing && (!d.__syncAt || Date.now() - d.__syncAt > DLX_STUCK_MS)){ d.syncing = false; d.syncPhase = null; } }
+async function dlxGuarded(impl, opts){
+  const d = dlx(), silent = !!(opts && opts.silent);
+  dlxUnstick(d);
+  if(!d.connected) return;
+  if(d.syncing){ if(!silent && !(opts && opts.fromRefresh)) showToast('Une synchronisation Deltalytix est déjà en cours…'); return; }
+  d.__syncAt = Date.now();
+  try{ return await impl(opts); }
+  catch(e){
+    console.error('Synchro Deltalytix :', e);
+    dlxProgSet('warn', 'Synchronisation interrompue : réessaie.');
+    if(!silent) showToast('Synchronisation Deltalytix interrompue (' + ((e && e.message) || 'erreur inattendue') + '). Réessaie.', 'danger');
+  }
+  finally{
+    if(d.syncing){ d.syncing = false; d.syncPhase = null; }
+    try{ if(state.route==='radar' || state.route==='dashboard') renderView(); if(state.route==='accounts') renderTopbarActions(); }catch(e){}
+  }
+}
+function dlxSync(opts){ return dlxGuarded(dlxSyncImpl, opts); }
+function dlxRefresh(){ return dlxGuarded(dlxRefreshImpl); }
+async function dlxRefreshImpl(){
   const d = dlx();
   if(!d.connected || d.syncing) return;
   const started = Date.now();
@@ -24614,7 +24639,7 @@ async function dlxRefresh(){
   await dlxSync({ fromRefresh:true });
   d.__progBroker = false;
 }
-async function dlxSync(opts){
+async function dlxSyncImpl(opts){
   const silent = !!(opts && opts.silent);
   const d = dlx();
   if(!d.connected || d.syncing) return;
