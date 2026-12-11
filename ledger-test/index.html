@@ -3752,6 +3752,7 @@ html{overflow-x:clip;}
 .cx-meta b{color:var(--text);font-weight:600;}
 .cx-warn{color:var(--gold);display:inline-flex;align-items:center;gap:6px;} .cx-warn svg{width:14px;height:14px;}
 .cx-tblwrap{overflow-x:auto;}
+.cx-waitbar{display:flex;align-items:center;gap:8px;padding:10px 18px;font-size:12.5px;color:#9CC2FF;background:rgba(94,162,255,.08);border-bottom:1px solid var(--border);}
 .cx-tbl{width:100%;border-collapse:collapse;min-width:720px;}
 .cx-tbl th{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-faint);text-align:left;padding:10px 18px;}
 .cx-tbl td{padding:12px 18px;border-top:1px solid var(--border);vertical-align:middle;font-size:12.5px;}
@@ -25216,6 +25217,7 @@ function viewConnexions(){
         </div>
         ${dlxEmailMismatch() ? `<div class="dlx-alert is-warn" style="margin:0 18px 12px;">${icon('alertTriangle')}<div>Ce compte Deltalytix (<strong>${escapeHtml(d.email)}</strong>) n’a pas le même e-mail que ton compte Contralytix. Si ce n’est pas le tien, déconnecte-le.</div></div>` : ''}
         <div class="cx-meta"><span>Dernière synchro <b>${d.syncing ? 'en cours…' : dlxAgo(d.lastSyncAt)}</b></span><span>Synchro automatique <b>23 h et 7 h</b></span><span>Comptes financés suivis <b>${h.summary && h.summary.matched != null ? h.summary.matched : '—'}${fundedN ? ` / ${fundedN}` : ''}</b></span>${d.needWriteScope ? `<span class="cx-warn">${icon('alertTriangle')}Reconnecte Deltalytix pour lancer les synchros d’ici. <button type="button" class="dlx-textbtn" data-dlx-connect>Reconnecter</button></span>` : ''}</div>
+        ${c.tvWaiting ? `<div class="cx-waitbar"><span class="co-spin"></span>En attente de ta connexion Tradovate dans la fenêtre Deltalytix… ferme-la une fois Tradovate relié.</div>` : ''}
         <div class="cx-tblwrap"><table class="cx-tbl"><thead><tr><th>Plateforme</th><th>Comptes</th><th>Dernière synchro</th><th>État</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
         <div class="cx-foot"><span>Pour retirer une connexion : Paramètres › Connexions sur <a href="${DLX_SITE}" target="_blank" rel="noopener">deltalytix.app ↗</a> (impossible depuis leur API).</span><div class="cx-btns"><button type="button" class="btn btn-ghost btn-sm" data-cx-reload title="Relire la liste">${icon('reset')}</button><button type="button" class="btn btn-outline btn-sm cx-add" data-cx-add>+ Ajouter une plateforme</button></div></div>
       </div>
@@ -25254,8 +25256,8 @@ function connAddModal(pre){
         mode = m;
         document.querySelectorAll('[data-cx-pick]').forEach(b=>b.classList.toggle('on', b.dataset.cxPick === m));
         if(m === 'tradovate'){
-          form.innerHTML = `<div class="cx-tvbox"><b>Tradovate se relie depuis Deltalytix</b> (connexion sécurisée Tradovate, que leur API ne permet pas de faire ailleurs).<ol><li>Ouvre Deltalytix et relie Tradovate.</li><li>Reviens ici : la connexion apparaît dans la liste, prête à synchroniser.</li></ol></div>`;
-          ok.disabled = false; ok.textContent = 'Ouvrir Deltalytix ↗';
+          form.innerHTML = `<div class="cx-tvbox"><b>Tradovate se relie depuis Deltalytix</b> (connexion sécurisée Tradovate, que leur API ne permet pas de faire ailleurs).<ol><li>Une petite fenêtre Deltalytix s’ouvre : clique sur « Connecter Tradovate » et connecte-toi chez Tradovate.</li><li>Ferme la fenêtre : Contralytix ajoute la connexion à la liste et lance la première synchro.</li></ol></div>`;
+          ok.disabled = false; ok.textContent = 'Relier Tradovate';
         } else {
           form.innerHTML = `
             <div class="cx-g2"><div><label class="cx-lab" for="cx-user">Identifiant Rithmic</label><input id="cx-user" autocomplete="off" spellcheck="false" maxlength="120"></div>
@@ -25276,7 +25278,7 @@ function connAddModal(pre){
       document.querySelectorAll('[data-cx-pick]').forEach(b=>b.onclick=()=>pick(b.dataset.cxPick));
       if(pre) pick(pre);
       ok.onclick = async ()=>{
-        if(mode === 'tradovate'){ window.open(DLX_SITE, '_blank', 'noopener'); closeModal(); showToast('Une fois Tradovate relié dans Deltalytix, clique sur ↻ pour relire la liste.'); return; }
+        if(mode === 'tradovate'){ closeModal(); connTradovateFlow(); return; }
         const passEl = document.getElementById('cx-pass'), msg = document.getElementById('cx-msg');
         const payload = { username: document.getElementById('cx-user').value.trim(), password: passEl.value, systemName: document.getElementById('cx-sys').value.trim(), historyStartDate: document.getElementById('cx-from').value, gatewayId: document.getElementById('cx-gw').value.trim() };
         ok.disabled = true; ok.innerHTML = '<span class="co-spin"></span> Connexion à Rithmic…'; msg.hidden = true;
@@ -25297,6 +25299,43 @@ function connAddModal(pre){
       };
     }
   });
+}
+// Option 1 (12/12/2026) : Tradovate se relie dans une petite fenêtre Deltalytix (leur API ne permet pas de le
+// créer ailleurs). À la fermeture de la fenêtre (ou dès qu'une nouvelle connexion apparaît pendant qu'elle est
+// ouverte), Contralytix relit la liste et lance la première synchro de la nouvelle connexion Tradovate.
+async function connTradovateFlow(){
+  const c = connState();
+  if(!c.list) await connLoad(true);
+  const before = new Set((c.list || []).filter(x=>String(x.service).toLowerCase() === 'tradovate').map(x=>String(x.id)));
+  const w = 560, h = 780, left = Math.max(0, (window.screenX || 0) + ((window.outerWidth || w) - w) / 2), top = Math.max(0, (window.screenY || 0) + 60);
+  const pop = window.open(DLX_SITE, 'cx-dlx-tradovate', `width=${w},height=${h},left=${Math.round(left)},top=${Math.round(top)}`);
+  if(!pop){ window.open(DLX_SITE, '_blank', 'noopener'); showToast('Fenêtre bloquée par le navigateur : Deltalytix s’ouvre dans un onglet. Une fois Tradovate relié, reviens ici et clique sur ↻.'); return; }
+  try{ pop.focus(); }catch(e){}
+  showToast('Relie Tradovate dans la fenêtre Deltalytix, puis ferme-la : Contralytix s’occupe du reste.');
+  c.tvWaiting = true; connPaint();
+  let done = false, ticks = 0;
+  const finish = async (fromClose)=>{
+    if(done) return;
+    await connLoad(true);
+    const fresh = (c.list || []).filter(x=>String(x.service).toLowerCase() === 'tradovate' && !before.has(String(x.id)));
+    if(fresh.length){
+      done = true; c.tvWaiting = false; clearInterval(timer);
+      try{ if(!pop.closed) pop.close(); }catch(e){}
+      showToast(`Tradovate relié${fresh[0].externalId ? ` (${fresh[0].externalId})` : ''} : première synchro en cours…`);
+      for(const x of fresh) await connSyncOne(x.id);
+      dlxSync({ silent:true });
+    } else if(fromClose){
+      done = true; c.tvWaiting = false; clearInterval(timer); connPaint();
+      showToast('Aucune nouvelle connexion Tradovate trouvée dans Deltalytix. Si tu l’as reliée, clique sur ↻ dans un instant.');
+    }
+  };
+  const timer = setInterval(()=>{
+    ticks++;
+    let closed = false; try{ closed = pop.closed; }catch(e){ closed = false; }
+    if(closed) return finish(true);
+    if(ticks % 15 === 0) finish(false);           // fenêtre encore ouverte : on regarde toutes les 15 s
+    if(ticks > 900){ clearInterval(timer); c.tvWaiting = false; connPaint(); }   // 15 min max
+  }, 1000);
 }
 function bindConnexions(){
   document.querySelectorAll('[data-cx-sync]').forEach(b=>b.onclick=()=>connSyncOne(b.dataset.cxSync));
