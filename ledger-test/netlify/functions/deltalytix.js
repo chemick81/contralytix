@@ -392,6 +392,54 @@ exports.handler = async (event) => {
 
     if (action === 'sync') return json(200, await runSync(db, user, token, { radar: body.radar, deadline }));
 
+    // ---- Profil › Connexions (12/12/2026) : connexions Tradovate / Rithmic du compte Deltalytix ----
+    // Les erreurs de ces actions ne touchent pas last_error (ce n'est pas la synchro qui échoue).
+    const connErr = (e) => {
+      const code = e.code || 'error';
+      if (code === 'token_invalid') return json(409, { error: 'Deltalytix a refusé l’accès. Reconnecte Deltalytix.', code });
+      if (code === 'insufficient_scope') return json(403, { error: 'Reconnecte Deltalytix pour autoriser Contralytix à gérer tes connexions.', code });
+      if (code === 'timeout') return json(202, { pending: true, error: 'Deltalytix travaille encore : la liste se mettra à jour dans un instant.', code });
+      const detail = e.detail || String(e.message || '').replace(/^HTTP \d+\s*/, '');
+      return json(e.status === 422 || e.status === 400 ? 422 : 502, { error: detail ? `Deltalytix : ${detail}` : 'Deltalytix a renvoyé une erreur. Réessaie plus tard.', code });
+    };
+    if (action === 'connections') {
+      try {
+        const out = await L.dltx(token, '/connections?limit=100', deadline);
+        const list = (Array.isArray(out && out.data) ? out.data : []).map((c) => ({
+          id: c.id, service: String(c.service || ''), externalId: c.externalId || null, environment: c.environment || null,
+          lastSyncedAt: c.lastSyncedAt || null, accountNumbers: Array.isArray(c.accountNumbers) ? c.accountNumbers.slice(0, 60).map(String) : [],
+        }));
+        return json(200, { connections: list });
+      } catch (e) { return connErr(e); }
+    }
+    if (action === 'connection_sync') {
+      const id = String(body.id || '');
+      if (!/^[\w-]{1,80}$/.test(id)) return json(400, { error: 'Connexion inconnue.' });
+      try {
+        const r = await L.dltxPost(token, `/connections/${encodeURIComponent(id)}/sync`, Math.max(2000, deadline - Date.now() - 300));
+        return json(200, { status: r && r.status || null, imported: Number(r && r.imported) || 0, duplicates: Number(r && r.duplicates) || 0, warning: r && r.warning || null });
+      } catch (e) {
+        if (/DUPLICATE_TRADES/i.test(String(e.message || ''))) return json(200, { status: 'completed', imported: 0, duplicates: 0 });
+        return connErr(e);
+      }
+    }
+    if (action === 'connection_create') {
+      // Seul Rithmic est créé depuis Contralytix (Tradovate : tableau de bord Deltalytix, limite de leur API).
+      // Identifiants transmis tels quels à Deltalytix, jamais enregistrés ni journalisés ici.
+      const username = String(body.username || '').trim(), password = String(body.password || '');
+      const systemName = String(body.systemName || '').trim(), gatewayId = String(body.gatewayId || '').trim();
+      const historyStartDate = String(body.historyStartDate || '');
+      if (!username || !password || !systemName || !/^\d{4}-\d{2}-\d{2}$/.test(historyStartDate) || username.length > 120 || password.length > 200 || systemName.length > 80 || gatewayId.length > 40) {
+        return json(400, { error: 'Renseigne l’identifiant, le mot de passe, le système Rithmic et la date de début.' });
+      }
+      const payload = { service: 'rithmic-protocol', username, password, systemName, historyStartDate };
+      if (gatewayId) payload.gatewayId = gatewayId;
+      try {
+        const r = await L.dltxPost(token, '/connections', Math.max(2000, deadline - Date.now() - 300), payload);
+        return json(201, { id: r && r.id, accountNumbers: Array.isArray(r && r.accountNumbers) ? r.accountNumbers.map(String) : [], imported: Number(r && r.imported) || 0, duplicates: Number(r && r.duplicates) || 0, warning: r && r.warning || null });
+      } catch (e) { return connErr(e); }
+    }
+
     return json(400, { error: 'Action inconnue' });
   } catch (e) {
     const code = e.code || 'error';

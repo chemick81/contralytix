@@ -72,24 +72,27 @@ async function dltx(token, path, deadline) {
 }
 
 // POST sans corps (lancer une synchro de connexion broker). Délai long : la synchro se fait pendant l'appel.
-async function dltxPost(token, path, timeoutMs) {
+// body (12/12/2026) : corps JSON facultatif (création de connexion). Jamais journalisé : il peut contenir des identifiants.
+async function dltxPost(token, path, timeoutMs, body) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs || 120000);
   let res;
   try {
-    res = await fetch(`${API_BASE}${path}`, { method: 'POST', headers: { Authorization: `Bearer ${token}`, Accept: 'application/json', 'Content-Type': 'application/json' }, body: '{}', signal: ctrl.signal });
+    res = await fetch(`${API_BASE}${path}`, { method: 'POST', headers: { Authorization: `Bearer ${token}`, Accept: 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}), signal: ctrl.signal });
   } catch (e) {
     throw new DltxError(e.name === 'AbortError' ? 'timeout' : 'unreachable');
   } finally { clearTimeout(timer); }
-  const body = await res.json().catch(() => ({}));
-  if (res.status === 403) throw new DltxError(body && body.error === 'insufficient_scope' ? 'insufficient_scope' : 'token_invalid');
+  const out = await res.json().catch(() => ({}));
+  if (res.status === 403) throw new DltxError(out && out.error === 'insufficient_scope' ? 'insufficient_scope' : 'token_invalid');
   if (res.status === 401) throw new DltxError('token_invalid');
   if (!res.ok) {
-    const e = body && (body.error || body.message);
+    const e = out && (out.error || out.message);
     const t = e && typeof e === 'object' ? (e.message || e.code || JSON.stringify(e)) : e;
-    throw new DltxError('api_error', `HTTP ${res.status}${t ? ' ' + String(t).slice(0, 200) : ''}`);
+    const err = new DltxError('api_error', `HTTP ${res.status}${t ? ' ' + String(t).slice(0, 200) : ''}`);
+    err.status = res.status; err.detail = out && out.message && typeof out.message === 'string' ? out.message.slice(0, 200) : null;
+    throw err;
   }
-  return body;
+  return out;
 }
 
 // Clé interne de la synchro automatique (tâche planifiée → fonction d'arrière-plan), dérivée du secret de

@@ -3739,6 +3739,66 @@ html{overflow-x:clip;}
 .bp-wmain{min-width:0;}
 @media (max-width:1100px){ .bp-ed{grid-template-columns:1fr;} .bp-stage{min-height:0;flex-direction:column;} .bp-thumbs{flex-direction:row;flex-wrap:wrap;justify-content:center;} .bp-scale{transform:none;} }
 @media (max-width:480px){ .bp-scale{transform:scale(.8);transform-origin:top center;margin-bottom:-108px;} }
+
+/* Profil › Connexions (12/12/2026) */
+.cx-page{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start;}
+.cx-intro h2{font-family:'Space Grotesk',Inter,sans-serif;font-size:20px;margin:0;}
+.cx-intro p{margin:6px 0 16px;color:var(--text-dim);font-size:13px;line-height:1.5;}
+.cx-card{padding:0;overflow:hidden;}
+.cx-card-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.cx-dl{display:flex;align-items:center;gap:10px;} .cx-dl b{display:block;font-size:14.5px;} .cx-dl small{color:var(--text-dim);font-size:12px;}
+.cx-btns{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.cx-meta{display:flex;flex-wrap:wrap;gap:8px 22px;padding:11px 18px;font-size:12px;color:var(--text-dim);border-bottom:1px solid var(--border);}
+.cx-meta b{color:var(--text);font-weight:600;}
+.cx-warn{color:var(--gold);display:inline-flex;align-items:center;gap:6px;} .cx-warn svg{width:14px;height:14px;}
+.cx-tblwrap{overflow-x:auto;}
+.cx-tbl{width:100%;border-collapse:collapse;min-width:720px;}
+.cx-tbl th{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-faint);text-align:left;padding:10px 18px;}
+.cx-tbl td{padding:12px 18px;border-top:1px solid var(--border);vertical-align:middle;font-size:12.5px;}
+.cx-load{color:var(--text-dim);text-align:center;padding:22px !important;}
+.cx-plat{display:flex;align-items:center;gap:10px;}
+.cx-lg{width:28px;height:28px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font:800 11px 'Space Grotesk',Inter,sans-serif;flex-shrink:0;}
+.cx-lg.tv{background:#0E2A4F;color:#5EA2FF;} .cx-lg.rt{background:#3A1717;color:#FF7A6B;} .cx-lg.ot{background:var(--surface-2);color:var(--text-dim);}
+.cx-plat b{display:block;font-weight:600;} .cx-plat small{color:var(--text-faint);font:500 11px 'JetBrains Mono',ui-monospace,monospace;}
+.cx-chips{display:flex;flex-wrap:wrap;gap:5px;max-width:300px;}
+.cx-chip{font:600 10.5px 'JetBrains Mono',ui-monospace,monospace;background:var(--surface-2);border:1px solid var(--border);border-radius:6px;padding:2px 6px;color:var(--text-dim);}
+.cx-chip.more{color:var(--accent);border-color:rgba(62,214,181,.4);}
+.cx-when b{display:block;font-weight:600;} .cx-when small{color:var(--text-faint);font-size:11px;}
+.cx-st{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;border-radius:999px;padding:3px 9px;white-space:nowrap;}
+.cx-st i{width:6px;height:6px;border-radius:50%;}
+.cx-st.ok{background:var(--accent-dim);color:var(--accent);} .cx-st.ok i{background:var(--accent);}
+.cx-st.ko{background:rgba(232,92,74,.14);color:#FF8E7E;} .cx-st.ko i{background:var(--danger);}
+.cx-st.wait{background:rgba(217,166,90,.14);color:var(--gold);} .cx-st.wait i{background:var(--gold);}
+.cx-st.off{background:var(--surface-2);color:var(--text-faint);} .cx-st.off i{background:var(--text-faint);}
+.cx-err{font-size:11px;color:#FF8E7E;margin-top:4px;max-width:240px;line-height:1.35;}
+.cx-acts{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;}
+.cx-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid var(--border);font-size:11.5px;color:var(--text-faint);flex-wrap:wrap;}
+.cx-foot a{color:var(--accent);}
+.cx-side{padding:16px 18px;} .cx-side h4{margin:0 0 8px;font-size:13.5px;} .cx-side ol{margin:0;padding-left:18px;color:var(--text-dim);font-size:12px;line-height:1.7;} .cx-side b{color:var(--text);}
+.cx-empty{padding:26px 22px;display:grid;grid-template-columns:1.2fr 1fr;gap:26px;align-items:center;}
+.cx-empty h3{font-size:18px;margin:0;} .cx-empty p{color:var(--text-dim);font-size:13px;line-height:1.55;margin:8px 0 14px;}
+.cx-flow{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;} .cx-flow > span{color:var(--accent);}
+.cx-node{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;text-align:center;font-size:11.5px;color:var(--text-dim);min-width:104px;}
+.cx-node b{display:block;color:var(--text);font-size:12.5px;margin-bottom:2px;} .cx-node.hl{border-color:rgba(62,214,181,.5);}
+.cx-picks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.cx-pick{border:1px solid var(--border);border-radius:12px;padding:12px;display:flex;gap:10px;align-items:flex-start;background:var(--surface-2);text-align:left;cursor:pointer;color:var(--text);font:inherit;}
+.cx-pick.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset;}
+.cx-pick b{display:block;font-size:13px;} .cx-pick small{font-size:11px;color:var(--text-dim);line-height:1.35;}
+#cx-form{display:flex;flex-direction:column;gap:12px;}
+#cx-form input{width:100%;background:var(--surface-2);border:1px solid var(--border);color:var(--text);padding:9px 11px;border-radius:var(--radius-sm,8px);font-size:13px;font-family:inherit;color-scheme:dark;}
+#cx-form input:focus{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent);}
+.cx-pw .dlx-textbtn{font-size:11.5px;}
+.cx-g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.cx-lab{display:block;font-size:11.5px;font-weight:600;color:var(--text-dim);margin-bottom:5px;}
+.cx-pw{position:relative;} .cx-pw input{padding-right:70px;} .cx-pw .dlx-textbtn{position:absolute;right:8px;top:50%;transform:translateY(-50%);}
+.cx-hintline{font-size:11.5px;color:var(--text-faint);line-height:1.4;}
+.cx-lock{display:flex;gap:9px;align-items:flex-start;border:1px solid rgba(62,214,181,.35);background:rgba(62,214,181,.06);border-radius:10px;padding:9px 11px;font-size:11.5px;color:var(--text-dim);line-height:1.45;}
+.cx-lock b{color:var(--text);}
+.cx-msg{color:#FF8E7E;font-size:12px;line-height:1.4;}
+.cx-tvbox{border:1px solid rgba(94,162,255,.35);background:rgba(94,162,255,.06);border-radius:12px;padding:12px 14px;font-size:12.5px;color:var(--text-dim);line-height:1.5;}
+.cx-tvbox b{color:var(--text);} .cx-tvbox ol{margin:8px 0 0;padding-left:18px;}
+@media (max-width:1000px){ .cx-page{grid-template-columns:1fr;} .cx-empty{grid-template-columns:1fr;} }
+@media (max-width:560px){ .cx-g2,.cx-picks{grid-template-columns:1fr;} }
 .mp-k{display:flex;flex-direction:column;gap:3px;}
 .mp-detail{margin-top:8px;border:1px solid var(--border);border-radius:10px;background:var(--bg-elev,rgba(255,255,255,.02));}
 .mp-detail summary{cursor:pointer;padding:8px 10px;font-size:12px;font-weight:600;color:var(--text-dim);list-style:none;display:flex;align-items:center;gap:8px;}
@@ -10237,6 +10297,7 @@ const BASE_NAV = [
   { id:'subscription', label:'Abonnement', icon:'wallet' },
   { id:'profil', label:'Profil', icon:'userCircle' },
   { id:'mon-plan', label:'Trading plan', icon:'target' },
+  { id:'connexions', label:'Connexions', icon:'link' },
   { id:'parametres', label:'Paramètres', icon:'gear' },
   { id:'aide-centre', label:'Centre d’aide', icon:'chat' },
   { id:'manuel', label:'Manuel', icon:'help' },
@@ -10255,6 +10316,7 @@ function getNav(){
     .filter(n => !SP_ROUTES.includes(n.id) || isAdmin())
     // Mon plan (22/11/2026) : onglet du Profil, admins seulement tant que les nouveautés pilotage ne sont pas ouvertes.
     .filter(n => n.id !== 'mon-plan' || pilotageEnabled())
+    .filter(n => n.id !== 'connexions' || dlx().available)
     // Catalogue prop firm (22/11/2026) : même interrupteur que les nouveautés pilotage (admins d'abord).
     .filter(n => n.id !== 'catalogue' || pilotageEnabled())
     .map(n => hidden.has(n.id) ? { ...n, hiddenForOthers:true } : n);
@@ -10287,7 +10349,7 @@ const NAV_GROUPS = [
 ];
 // Pages affichées comme un onglet d'une autre page : elles n'ont pas d'entrée propre dans le menu,
 // mais allument celle de leur page parente (18/10/2026 : le Coach est un onglet de Rentabilité réelle).
-const NAV_TAB_PARENT = { coach:'rentabilite', 'seance-methode':'plan-seance', 'mon-plan':'profil' };
+const NAV_TAB_PARENT = { coach:'rentabilite', 'seance-methode':'plan-seance', 'mon-plan':'profil', connexions:'profil' };
 function navRouteOwner(route){ return NAV_TAB_PARENT[route] || route; }
 // Les pages légales (confidentialité, mentions légales, CGV/CGU) ne sont plus un groupe du menu
 // principal — elles sont rarement consultées au quotidien et vivent désormais en pied de page
@@ -10782,6 +10844,7 @@ function topbarSub(){
     rentabilite: 'Ce que tu as vraiment gagné, toutes dépenses comprises',
     coach: 'Où tu perds de l’argent et quoi changer ce mois-ci',
     'mon-plan': 'Tes objectifs de payouts, ton budget, ton P&L du jour et tes alertes de risque',
+    connexions: 'Deltalytix et tes connexions Tradovate / Rithmic',
     ecole: 'Bilans de cohorte anonymes, calculés à partir des comptes réels',
     subscription: 'Choisis la formule qui correspond à tes besoins',
     admin: 'Utilisateurs, rôles et journal d\u2019activité',
@@ -11923,6 +11986,7 @@ function renderView(){
   else if(state.route==='changelog') el.innerHTML = viewChangelog();
   else if(state.route==='subscription') el.innerHTML = viewSubscription();
   else if(state.route==='profil') el.innerHTML = viewProfil();
+  else if(state.route==='connexions') el.innerHTML = viewConnexions();
   else if(state.route==='mon-plan') el.innerHTML = pilotageEnabled() ? (perms().isPremium ? viewMonPlan() : `${accountTabsHtml('mon-plan')}${lockedFeatureView('Le trading plan')}`) : viewProfil();
   else if(state.route==='parametres') el.innerHTML = viewParametres();
   else if(state.route==='aide-centre') el.innerHTML = viewCentreAide();
@@ -22412,6 +22476,7 @@ function accountTabsHtml(active){
   const tabs = [
     { id:'profil', label:'Profil', icon:'userCircle' },
     ...(pilotageEnabled() ? [{ id:'mon-plan', label:'Trading plan', icon:'target' }] : []),
+    ...(dlx().available ? [{ id:'connexions', label:'Connexions', icon:'link' }] : []),
     { id:'parametres', label:'Paramètres', icon:'gear' },
     { id:'subscription', label:'Abonnement', icon:'wallet' },
   ];
@@ -23205,7 +23270,7 @@ function viewProfil(){
         </div>
 
         ${radarSettingsPanelHtml()}
-        ${dlxProfilPanelHtml()}
+        ${dlx().available ? `<div class="panel" style="padding:16px 20px;display:flex;align-items:center;gap:12px;"><span class="dlx-logo" aria-hidden="true"></span><div style="flex:1;min-width:0;"><div style="font-weight:600;">Deltalytix</div><div class="text-dim" style="font-size:12.5px;margin-top:2px;">${dlx().connected ? `Connecté · synchronisé ${dlxAgo(dlx().lastSyncAt)}` : 'Non connecté'} · tes connexions Tradovate / Rithmic</div></div><button type="button" class="btn btn-outline btn-sm" data-nav="connexions">Gérer mes connexions</button></div>` : ''}
         ${aikPanelHtml()}
 
         <div class="panel" style="padding:20px;">
@@ -25069,6 +25134,177 @@ function dlxProfilPanelHtml(){
     </div>
   </div>`;
 }
+/* ============================================================
+   PROFIL › CONNEXIONS (12/12/2026, maquette « Profil › Connexions — plateformes reliées », version
+   Deltalytix seul validée par Mickael) : la carte Deltalytix et les connexions Tradovate / Rithmic de
+   son compte Deltalytix (liste en direct, synchro par connexion, ajout Rithmic depuis Contralytix,
+   Tradovate via le site Deltalytix, retrait via Deltalytix faute d'API).
+============================================================ */
+const DLX_SITE = 'https://www.deltalytix.app/fr/dashboard/connections';
+const RITHMIC_SYSTEMS = ['Rithmic 01', 'Rithmic Paper Trading', 'Apex', 'Bulenox', 'TopstepTrader', 'MyFundedFutures', 'LucidTrading', 'TradeFundrr', 'FundedFuturesNetwork', 'ThriveTrading'];
+function connState(){ if(!state.__conn) state.__conn = { list:null, loading:false, error:null, busy:{} }; return state.__conn; }
+async function connLoad(force){
+  const c = connState(), d = dlx();
+  if(!d.connected || c.loading || (c.list && !force)) return;
+  c.loading = true; c.error = null; connPaint();
+  const r = await dlxCall('connections');
+  c.loading = false;
+  if(r.ok) c.list = Array.isArray(r.data.connections) ? r.data.connections : [];
+  else c.error = r.data.error || 'Liste indisponible pour le moment.';
+  connPaint();
+}
+function connSvc(s){
+  s = String(s || '').toLowerCase();
+  if(s === 'tradovate') return { k:'tv', n:'Tradovate', lg:'TV' };
+  if(s === 'rithmic-protocol') return { k:'rt', n:'Rithmic', lg:'R' };
+  if(s === 'rithmic') return { k:'rt', n:'Rithmic (ancienne connexion)', lg:'R', legacy:true };
+  return { k:'ot', n: s || 'Plateforme', lg:(s || '?').slice(0,2).toUpperCase(), other:true };
+}
+// Erreur du dernier compte rendu de synchro pour cette connexion (rapport de la fonction d'arrière-plan).
+function connLastIssue(c){
+  const rep = dlx().brokerReport;
+  if(!rep || !Array.isArray(rep.r)) return null;
+  const hit = rep.r.find(x=>!x.ok && ((x.x && c.externalId && x.x === c.externalId) || (x.a && x.a.length && c.accountNumbers.some(n=>x.a.includes(n)))));
+  return hit ? String(hit.m || hit.c || 'échec').replace(/^HTTP \d+\s*/, '') : null;
+}
+function connRowHtml(c){
+  const sv = connSvc(c.service), busy = connState().busy[c.id];
+  const issue = connLastIssue(c);
+  const stale = c.lastSyncedAt && (Date.now() - Date.parse(c.lastSyncedAt)) > 3 * 86400000;
+  const nums = c.accountNumbers || [];
+  const chips = nums.slice(0, 3).map(n=>`<span class="cx-chip" title="${escapeHtml(n)}">${escapeHtml(n.length > 16 ? n.slice(0, 9) + '…' + n.slice(-4) : n)}</span>`).join('') + (nums.length > 3 ? `<span class="cx-chip more" title="${escapeHtml(nums.slice(3).join(', '))}">+${nums.length - 3}</span>` : '') || '<span class="text-faint">aucun compte</span>';
+  const st = busy ? `<span class="cx-st wait"><i></i>Synchro…</span>`
+    : issue ? `<span class="cx-st ko"><i></i>Échec</span><div class="cx-err">${escapeHtml(issue)}</div>`
+    : stale ? `<span class="cx-st wait"><i></i>En retard</span>`
+    : c.lastSyncedAt ? `<span class="cx-st ok"><i></i>À jour</span>` : `<span class="cx-st off"><i></i>Jamais</span>`;
+  const canSync = !sv.legacy && !sv.other;
+  return `<tr>
+    <td><div class="cx-plat"><span class="cx-lg ${sv.k}">${escapeHtml(sv.lg)}</span><div><b>${escapeHtml(sv.n)}</b><small>${escapeHtml([c.externalId, c.environment].filter(Boolean).join(' · ') || '—')}</small></div></div></td>
+    <td><div class="cx-chips">${chips}</div></td>
+    <td class="cx-when"><b>${c.lastSyncedAt ? dlxAgo(c.lastSyncedAt) : '—'}</b>${c.lastSyncedAt ? `<small>${fmtDate(c.lastSyncedAt.slice(0,10))} ${c.lastSyncedAt.slice(11,16)}</small>` : ''}</td>
+    <td>${st}</td>
+    <td><div class="cx-acts">${sv.legacy ? `<a class="btn btn-outline btn-sm" href="${DLX_SITE}" target="_blank" rel="noopener">Refaire dans Deltalytix</a>` : ''}${issue && sv.k === 'rt' && !sv.legacy ? `<button type="button" class="btn btn-outline btn-sm" data-cx-add="rithmic">Refaire</button>` : ''}${canSync ? `<button type="button" class="btn btn-ghost btn-sm" data-cx-sync="${escapeHtml(String(c.id))}" ${busy ? 'disabled' : ''}>${icon('reset')}Synchroniser</button>` : ''}</div></td>
+  </tr>`;
+}
+function viewConnexions(){
+  const d = dlx(), c = connState();
+  if(d.connected && !c.list && !c.loading && !c.error) setTimeout(()=>connLoad(), 0);
+  const howto = `<div class="panel cx-side"><h4>Comment ça marche</h4><ol><li><b>Ta plateforme</b> (Tradovate, Rithmic) envoie tes trades à Deltalytix.</li><li><b>Contralytix</b> lit Deltalytix : comptes, soldes, P&amp;L du jour.</li><li>Le <b>radar</b>, le calendrier et tes payouts se remplissent seuls, avec une synchro automatique à 23 h et 7 h.</li></ol></div>`;
+  if(!d.available) return `${accountTabsHtml('connexions')}${emptyState('link','Connexions indisponibles','La connexion Deltalytix n’est pas activée sur ce site.')}`;
+  if(!d.connected){
+    return `${accountTabsHtml('connexions')}
+    <div class="cx-intro"><h2>Connexions</h2><p>Relie un service qui suit déjà tes comptes pour les importer et remplir le radar automatiquement.</p></div>
+    <div class="panel cx-empty">
+      <div><h3>Fais remplir Contralytix tout seul</h3><p>Deltalytix récupère les trades de tes comptes Tradovate et Rithmic. Relie-le une fois : Contralytix importe tes comptes, suit tes soldes et coche ton radar chaque jour, sans relevé à déposer.</p>
+        <div class="cx-btns"><button type="button" class="btn btn-primary" data-dlx-connect>${icon('link')}Connecter Deltalytix</button><a class="btn btn-outline" href="https://www.deltalytix.app" target="_blank" rel="noopener">Créer un compte Deltalytix ↗</a></div></div>
+      <div class="cx-flow"><div class="cx-node"><b>Plateforme</b>Tradovate, Rithmic</div><span>→</span><div class="cx-node"><b>Deltalytix</b>tes trades</div><span>→</span><div class="cx-node hl"><b>Contralytix</b>comptes, radar, P&amp;L</div></div>
+    </div>`;
+  }
+  const h = d.health || {}, fundedN = dmFundedAccounts().length;
+  const rows = c.loading && !c.list ? `<tr><td colspan="5" class="cx-load"><span class="co-spin"></span> Lecture de tes connexions Deltalytix…</td></tr>`
+    : c.error && !c.list ? `<tr><td colspan="5" class="cx-load">${escapeHtml(c.error)} <button type="button" class="dlx-textbtn" data-cx-reload>Réessayer</button></td></tr>`
+    : (c.list || []).length ? c.list.map(connRowHtml).join('')
+    : `<tr><td colspan="5" class="cx-load">Aucune plateforme reliée à ton Deltalytix pour l’instant. Ajoute Tradovate ou Rithmic.</td></tr>`;
+  return `${accountTabsHtml('connexions')}
+  <div class="cx-page">
+    <div class="cx-main">
+      <div class="cx-intro"><h2>Connexions</h2><p>Relie un service qui suit déjà tes comptes pour les importer et remplir le radar automatiquement.</p></div>
+      <div class="panel cx-card">
+        <div class="cx-card-h">
+          <div class="cx-dl"><span class="dlx-logo" aria-hidden="true"></span><div><b>Deltalytix</b><small>${escapeHtml(d.email ? (dlxEmailMismatch() ? d.email : maskedEmail(d.email)) : 'connecté')}</small></div></div>
+          <div class="cx-btns"><span class="cx-st ${d.lastError ? 'ko' : 'ok'}"><i></i>${d.lastError ? 'À vérifier' : 'Connecté'}</span><button type="button" class="btn btn-primary btn-sm" data-dlx-sync ${d.syncing ? 'disabled' : ''}>${icon('reset')}Tout synchroniser</button><button type="button" class="btn btn-outline btn-sm" data-dlx-disconnect>Déconnecter</button></div>
+        </div>
+        ${dlxEmailMismatch() ? `<div class="dlx-alert is-warn" style="margin:0 18px 12px;">${icon('alertTriangle')}<div>Ce compte Deltalytix (<strong>${escapeHtml(d.email)}</strong>) n’a pas le même e-mail que ton compte Contralytix. Si ce n’est pas le tien, déconnecte-le.</div></div>` : ''}
+        <div class="cx-meta"><span>Dernière synchro <b>${d.syncing ? 'en cours…' : dlxAgo(d.lastSyncAt)}</b></span><span>Synchro automatique <b>23 h et 7 h</b></span><span>Comptes financés suivis <b>${h.summary && h.summary.matched != null ? h.summary.matched : '—'}${fundedN ? ` / ${fundedN}` : ''}</b></span>${d.needWriteScope ? `<span class="cx-warn">${icon('alertTriangle')}Reconnecte Deltalytix pour lancer les synchros d’ici. <button type="button" class="dlx-textbtn" data-dlx-connect>Reconnecter</button></span>` : ''}</div>
+        <div class="cx-tblwrap"><table class="cx-tbl"><thead><tr><th>Plateforme</th><th>Comptes</th><th>Dernière synchro</th><th>État</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+        <div class="cx-foot"><span>Pour retirer une connexion : Paramètres › Connexions sur <a href="${DLX_SITE}" target="_blank" rel="noopener">deltalytix.app ↗</a> (impossible depuis leur API).</span><div class="cx-btns"><button type="button" class="btn btn-ghost btn-sm" data-cx-reload title="Relire la liste">${icon('reset')}</button><button type="button" class="btn btn-outline btn-sm cx-add" data-cx-add>+ Ajouter une plateforme</button></div></div>
+      </div>
+    </div>
+    ${howto}
+  </div>`;
+}
+function connPaint(){ if(state.route === 'connexions'){ renderView(); } }
+async function connSyncOne(id){
+  const c = connState(); c.busy[id] = true; connPaint();
+  const r = await dlxCall('connection_sync', { id });
+  delete c.busy[id];
+  if(r.ok){
+    showToast(r.data.warning ? `Synchro faite avec un avertissement : ${r.data.warning}` : (r.data.imported ? `${r.data.imported} nouveau${r.data.imported>1?'x':''} trade${r.data.imported>1?'s':''} récupéré${r.data.imported>1?'s':''}.` : 'Connexion à jour : aucun nouveau trade.'), r.data.warning ? 'danger' : '');
+    await connLoad(true);
+    if(r.data.imported) dlxSync({ silent:true });   // fait entrer les nouveaux trades dans le radar, le calendrier…
+  } else if(r.data.pending){ showToast(r.data.error); setTimeout(()=>connLoad(true), 6000); }
+  else { showToast(r.data.error || 'Synchro impossible pour le moment.', 'danger'); connPaint(); }
+}
+function connAddModal(pre){
+  const today = todayISO(), def = bpAdd(today, -90);
+  openModal({
+    title: 'Ajouter une plateforme',
+    bodyHtml: `
+      <div class="cx-picks">
+        <button type="button" class="cx-pick" data-cx-pick="tradovate"><span class="cx-lg tv">TV</span><span><b>Tradovate</b><small>Apex, Lucid, Tradeify, TPT, FFN…</small></span></button>
+        <button type="button" class="cx-pick" data-cx-pick="rithmic"><span class="cx-lg rt">R</span><span><b>Rithmic</b><small>Bulenox, FFF, MyFundedFutures, TopStep…</small></span></button>
+      </div>
+      <div id="cx-form"></div>`,
+    footHtml: `<button class="btn btn-outline" id="cx-cancel">Annuler</button><button class="btn btn-primary" id="cx-ok" disabled>Continuer</button>`,
+    onMount(){
+      let mode = null;
+      const form = document.getElementById('cx-form'), ok = document.getElementById('cx-ok');
+      document.getElementById('cx-cancel').onclick = closeModal;
+      const pick = (m)=>{
+        mode = m;
+        document.querySelectorAll('[data-cx-pick]').forEach(b=>b.classList.toggle('on', b.dataset.cxPick === m));
+        if(m === 'tradovate'){
+          form.innerHTML = `<div class="cx-tvbox"><b>Tradovate se relie depuis Deltalytix</b> (connexion sécurisée Tradovate, que leur API ne permet pas de faire ailleurs).<ol><li>Ouvre Deltalytix et relie Tradovate.</li><li>Reviens ici : la connexion apparaît dans la liste, prête à synchroniser.</li></ol></div>`;
+          ok.disabled = false; ok.textContent = 'Ouvrir Deltalytix ↗';
+        } else {
+          form.innerHTML = `
+            <div class="cx-g2"><div><label class="cx-lab" for="cx-user">Identifiant Rithmic</label><input id="cx-user" autocomplete="off" spellcheck="false" maxlength="120"></div>
+              <div><label class="cx-lab" for="cx-pass">Mot de passe Rithmic</label><div class="cx-pw"><input id="cx-pass" type="password" autocomplete="new-password" maxlength="200"><button type="button" class="dlx-textbtn" id="cx-eye">Afficher</button></div></div></div>
+            <div class="cx-g2"><div><label class="cx-lab" for="cx-sys">Système Rithmic</label><input id="cx-sys" list="cx-sys-list" placeholder="ex. Rithmic 01" maxlength="80"><datalist id="cx-sys-list">${RITHMIC_SYSTEMS.map(x=>`<option value="${escapeHtml(x)}">`).join('')}</datalist></div>
+              <div><label class="cx-lab" for="cx-from">Historique depuis</label><input id="cx-from" type="date" value="${def}" max="${today}"></div></div>
+            <div><label class="cx-lab" for="cx-gw">Passerelle <span class="text-faint">(facultatif)</span></label><input id="cx-gw" placeholder="Automatique" maxlength="40"></div>
+            <div class="cx-hintline">Le système est celui affiché dans R|Trader Pro à la connexion (souvent le nom de ta prop firm ou « Rithmic 01 »).</div>
+            <div class="cx-lock">🔒<span>Ton identifiant et ton mot de passe sont <b>transmis une seule fois à Deltalytix</b>, qui garde la connexion. <b>Contralytix ne les enregistre pas</b> et ne les écrit dans aucun journal.</span></div>
+            <div class="cx-msg" id="cx-msg" hidden></div>`;
+          ok.textContent = 'Relier et importer';
+          const chk = ()=>{ ok.disabled = !(document.getElementById('cx-user').value.trim() && document.getElementById('cx-pass').value && document.getElementById('cx-sys').value.trim() && document.getElementById('cx-from').value); };
+          form.querySelectorAll('input').forEach(i=>i.addEventListener('input', chk)); chk();
+          document.getElementById('cx-eye').onclick = (e)=>{ const p = document.getElementById('cx-pass'); p.type = p.type === 'password' ? 'text' : 'password'; e.target.textContent = p.type === 'password' ? 'Afficher' : 'Masquer'; };
+          setTimeout(()=>document.getElementById('cx-user').focus(), 30);
+        }
+      };
+      document.querySelectorAll('[data-cx-pick]').forEach(b=>b.onclick=()=>pick(b.dataset.cxPick));
+      if(pre) pick(pre);
+      ok.onclick = async ()=>{
+        if(mode === 'tradovate'){ window.open(DLX_SITE, '_blank', 'noopener'); closeModal(); showToast('Une fois Tradovate relié dans Deltalytix, clique sur ↻ pour relire la liste.'); return; }
+        const passEl = document.getElementById('cx-pass'), msg = document.getElementById('cx-msg');
+        const payload = { username: document.getElementById('cx-user').value.trim(), password: passEl.value, systemName: document.getElementById('cx-sys').value.trim(), historyStartDate: document.getElementById('cx-from').value, gatewayId: document.getElementById('cx-gw').value.trim() };
+        ok.disabled = true; ok.innerHTML = '<span class="co-spin"></span> Connexion à Rithmic…'; msg.hidden = true;
+        const r = await dlxCall('connection_create', payload);
+        payload.password = ''; passEl.value = '';   // effacé aussitôt
+        if(r.ok){
+          closeModal();
+          showToast(r.data.warning ? `Rithmic relié, mais le premier import a échoué : ${r.data.warning}` : `Rithmic relié : ${r.data.imported || 0} trade${(r.data.imported||0)>1?'s':''} importé${(r.data.imported||0)>1?'s':''}.`, r.data.warning ? 'danger' : '');
+          await connLoad(true); dlxSync({ silent:true });
+        } else if(r.data.pending){
+          closeModal(); showToast('Deltalytix termine la connexion et l’import : la liste se met à jour dans un instant.');
+          setTimeout(()=>connLoad(true), 8000); setTimeout(()=>connLoad(true), 30000);
+        } else {
+          const em = String(r.data.error || 'Connexion impossible').replace(/[.\s]+$/, '');
+          msg.hidden = false; msg.textContent = em + '. Vérifie tes identifiants et le nom du système, puis ressaisis le mot de passe.';
+          ok.disabled = false; ok.textContent = 'Relier et importer';
+        }
+      };
+    }
+  });
+}
+function bindConnexions(){
+  document.querySelectorAll('[data-cx-sync]').forEach(b=>b.onclick=()=>connSyncOne(b.dataset.cxSync));
+  document.querySelectorAll('[data-cx-reload]').forEach(b=>b.onclick=()=>connLoad(true));
+  document.querySelectorAll('[data-cx-add]').forEach(b=>b.onclick=()=>connAddModal(b.dataset.cxAdd || null));
+  dlxBindEvents();
+}
+
 function dlxBindEvents(){
   document.querySelectorAll('[data-dlx-connect]').forEach(b=>b.onclick=dlxConnectAndRefresh);
   document.querySelectorAll('[data-dlx-sync]').forEach(b=>b.onclick=()=>dlxRefresh());
@@ -26762,6 +26998,7 @@ function bindViewEvents(){
   const editDnBtn = document.getElementById('edit-display-name');
   if(editDnBtn) editDnBtn.onclick = editDisplayNameModal;
   dlxBindEvents();
+  if(state.route==='connexions') bindConnexions();
   const radarSave = document.getElementById('radar-settings-save');
   if(radarSave) radarSave.onclick = ()=>{
     const n = Number(document.getElementById('radar-max-days').value);
