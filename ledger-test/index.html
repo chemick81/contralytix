@@ -875,6 +875,7 @@ th.th-sort-active svg{opacity:1;}
 .radar-firm-in input{width:100%;min-width:0;background:var(--surface);border:1px solid var(--border);color:var(--text);padding:7px 9px;border-radius:var(--radius-sm);font-size:13px;font-family:inherit;}
 .radar-firm-mode{width:100%;min-width:0;background:var(--surface);border:1px solid var(--border);color:var(--text);padding:7px 8px;border-radius:var(--radius-sm);font-size:12.5px;font-family:inherit;}
 .radar-firm-hint{grid-column:1 / -1;font-size:11.5px;color:var(--text-faint);padding:0 4px 2px;}
+.radar-set-head{margin:-6px 0 12px;}
 .radar-firm-add{width:100%;background:var(--surface-2);border:1px dashed var(--border);color:var(--text-dim);padding:9px 11px;border-radius:var(--radius-sm);font-size:13px;font-family:inherit;cursor:pointer;}
 @media (max-width:560px){
   .radar-firm-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;}
@@ -10747,7 +10748,19 @@ function legalFooterLinksHtml(){
   return `<div class="legal-foot-links">${items.map(n=>`<a href="#" data-nav="${n.id}">${n.label}</a>`).join('<span class="legal-foot-sep">·</span>')}</div>`;
 }
 
+function radarOpenSettings(scrollToRules){
+  state.route = 'radar'; state.radarSettingsView = true; render();
+  window.scrollTo(0,0);
+  if(scrollToRules) setTimeout(()=>{ const el = document.getElementById('radar-rules-anchor'); if(el) el.scrollIntoView({ behavior:'smooth', block:'start' }); }, 60);
+}
+document.addEventListener('click', (e)=>{
+  const o = e.target.closest('[data-radar-settings]');
+  if(o){ e.preventDefault(); closeModal(); radarOpenSettings(); return; }
+  const c = e.target.closest('[data-radar-settings-close]');
+  if(c){ e.preventDefault(); state.radarSettingsView = false; render(); }
+});
 function render(){
+  if(state.route !== 'radar') state.radarSettingsView = false;
   // Si la page courante vient d'être masquée (ou n'est plus dans le menu pour ce rôle),
   // on retombe sur le Dashboard plutôt que d'afficher une page inaccessible.
   if(!getNav().find(n=>n.id===state.route)) state.route = 'dashboard';
@@ -10942,7 +10955,7 @@ function renderTopbarActions(){
   }
   else if(state.route==='catalogue') el.innerHTML = pilotageEnabled() ? `<button class="btn btn-primary" onclick="accountFormModal({})">${icon('plus')}Nouveau compte</button>` : '';
   else if(state.route==='plan-seance') el.innerHTML = `<button class="btn btn-primary" id="sp-open-cockpit">${icon('play')}Ouvrir le cockpit</button>`;
-  else if(state.route==='radar') el.innerHTML = perms().isPremium && state.dormancyReady && dmOptedIn() ? `<button class="btn btn-outline" onclick="dmOpenActivation(['all'])">${icon('edit')}Dernier trade connu</button><button class="btn btn-primary" onclick="dmOpenPointage()" title="Pointer la même journée pour tous tes comptes funded">${icon('check')}Pointer une journée · multi-comptes</button>` : '';
+  else if(state.route==='radar') el.innerHTML = perms().isPremium && state.dormancyReady && dmOptedIn() ? (state.radarSettingsView ? '' : `<button class="btn btn-ghost" data-radar-settings title="Activation, règles officielles des PropFirms, règles personnelles">${icon('gear')}Réglages</button><button class="btn btn-outline" onclick="dmOpenActivation(['all'])">${icon('edit')}Dernier trade connu</button><button class="btn btn-primary" onclick="dmOpenPointage()" title="Pointer la même journée pour tous tes comptes funded">${icon('check')}Pointer une journée · multi-comptes</button>`) : '';
   // Un seul « Importer ▾ » (24/11/2026) pour les 3 sources : synchro Deltalytix, relevé Tradovate /
   // R|Trader Pro, capture ou connexion Deltalytix (accImportItems). Sans autre source que la capture,
   // le bouton ouvre directement l'import.
@@ -15238,7 +15251,7 @@ function pilotRiskWidgetHtml(pd){
     const prem = perms().isPremium;
     return `<section class="panel pl-card pl-risk-card" aria-label="Alertes de risque">${head('<span class="pl-dot ok" aria-hidden="true" style="background:var(--type-challenge);"></span>')}
       <div class="pl-risk-empty"><span class="mp-ico" style="color:var(--type-challenge);">${icon('lock')}</span><span style="flex:1;min-width:220px;">Sois prévenu avant qu’un compte casse ou quand un challenge est presque validé. ${prem ? 'Connecte ton compte Deltalytix (gratuit ou payant) : les alertes lisent le drawdown et l’objectif de chaque compte.' : 'Avec Premium et ton compte Deltalytix connecté.'}</span>
-      ${prem ? `<button type="button" class="btn btn-outline btn-sm" data-nav="profil">Connecter Deltalytix</button>` : `<button type="button" class="btn btn-primary btn-sm" onclick="openUpgradeModal()">Voir Premium</button>`}</div></section>`;
+      ${prem ? `<button type="button" class="btn btn-outline btn-sm" data-nav="connexions">Connecter Deltalytix</button>` : `<button type="button" class="btn btn-primary btn-sm" onclick="openUpgradeModal()">Voir Premium</button>`}</div></section>`;
   }
   const items = pilotRiskItems(pd);
   const f = state.pilotRiskFilter || 'all';
@@ -22783,7 +22796,7 @@ function radarSettingsPanelHtml(){
   const fundedCount = id => (state.accounts||[]).filter(a=>isMineAccount(a) && String(a.propFirmId)===String(id) && (a.type==='PA'||a.type==='LIVE') && a.status==='ACTIF').length;
   const firmsForAdd = sortedFirms().slice().sort((x,y)=>fundedCount(y.id)-fundedCount(x.id) || x.name.localeCompare(y.name,'fr',{sensitivity:'base'}));
   return `<div class="panel" style="padding:20px;">
-    <div class="section-title" style="margin-bottom:4px;display:flex;align-items:center;gap:8px;">Radar inactivité ${premium ? '' : '<span class="badge badge-gold">Premium</span>'}</div>
+    <div class="section-title" style="margin-bottom:4px;display:flex;align-items:center;gap:8px;">Réglages du radar ${premium ? '' : '<span class="badge badge-gold">Premium</span>'}</div>
     <div class="text-faint" style="font-size:12.5px;margin-bottom:14px;line-height:1.5;">Chaque compte financé suit la règle d’inactivité officielle de sa PropFirm. Tu peux la remplacer par ta propre règle. Un rappel s’affiche à la connexion quand un compte arrive à ${DM_ALERT_DAYS} jours ou moins.</div>
     ${premium ? `
     <label class="radar-optin">
@@ -23339,8 +23352,6 @@ function viewProfil(){
           </div>
         </div>
 
-        ${radarSettingsPanelHtml()}
-        ${dlx().available ? `<div class="panel" style="padding:16px 20px;display:flex;align-items:center;gap:12px;"><span class="dlx-logo" aria-hidden="true"></span><div style="flex:1;min-width:0;"><div style="font-weight:600;">Deltalytix</div><div class="text-dim" style="font-size:12.5px;margin-top:2px;">${dlx().connected ? `Connecté · synchronisé ${dlxAgo(dlx().lastSyncAt)}` : 'Non connecté'} · tes connexions Tradovate / Rithmic</div></div><button type="button" class="btn btn-outline btn-sm" data-nav="connexions">Gérer mes connexions</button></div>` : ''}
         ${aikPanelHtml()}
 
         <div class="panel" style="padding:20px;">
@@ -23621,8 +23632,8 @@ function dmPersonalRule(firmId){
   const firm = custom ? getFirm(firmId) : null;
   const base = { personal:true, firmCustom:custom, isDefault:false, verifiedAt:'personal', maxDays, consequence:null, sourceUrl:null };
   const tail = custom
-    ? ` C’est ta règle pour ${firm ? firm.name : 'cette PropFirm'}, réglable dans ton Profil.`
-    : ` C’est ta règle Contralytix, réglable dans ton Profil (en général ou par PropFirm) : une règle stricte couvre celles de la plupart des prop firms, mais vérifie toujours les conditions de la tienne.`;
+    ? ` C’est ta règle pour ${firm ? firm.name : 'cette PropFirm'}, réglable dans les réglages du Radar.`
+    : ` C’est ta règle Contralytix, réglable dans les réglages du Radar (en général ou par PropFirm) : une règle stricte couvre celles de la plupart des prop firms, mais vérifie toujours les conditions de la tienne.`;
   if(mode==='MONTHLY'){
     const j = `${days} journée${days>1?'s':''} différente${days>1?'s':''}`;
     return { ...base, engine:'MONTHLY', monthlyDays:days, pnlMode:'POS', pnlThreshold:threshold,
@@ -24356,9 +24367,9 @@ function dmVerifiedHtml(r){
     const c = DM_CONF_META[rule.conf] || DM_CONF_META.unverified;
     return `<span style="display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end;">${dmConfBadgeHtml(rule)}<span class="text-faint" style="font-size:11.5px;" title="${escapeHtml(c.hint)}">${rule.conf==='official' ? 'Vérifiée' : 'Recherchée'} le ${fmtDate(String(rule.verifiedAt).slice(0,10))}</span></span>`;
   }
-  if(rule && rule.origin==='perso') return `<span style="display:inline-flex;gap:6px;align-items:center;"><span class="badge badge-perso">Ta règle</span><a href="#" data-nav="profil" class="text-faint" style="font-size:11.5px;">modifier</a></span>`;
-  if(rule && rule.origin==='general') return `<span style="display:inline-flex;gap:6px;align-items:center;"><span class="badge badge-slate">Règle générale</span><a href="#" data-nav="profil" class="text-faint" style="font-size:11.5px;">modifier</a></span>`;
-  if(r.rule && r.rule.personal) return `<a href="#" data-nav="profil" class="text-faint" style="font-size:11.5px;">Ta règle · modifier</a>`;
+  if(rule && rule.origin==='perso') return `<span style="display:inline-flex;gap:6px;align-items:center;"><span class="badge badge-perso">Ta règle</span><a href="#" data-radar-settings class="text-faint" style="font-size:11.5px;">modifier</a></span>`;
+  if(rule && rule.origin==='general') return `<span style="display:inline-flex;gap:6px;align-items:center;"><span class="badge badge-slate">Règle générale</span><a href="#" data-radar-settings class="text-faint" style="font-size:11.5px;">modifier</a></span>`;
+  if(r.rule && r.rule.personal) return `<a href="#" data-radar-settings class="text-faint" style="font-size:11.5px;">Ta règle · modifier</a>`;
   if(r.isDefault) return `<span class="badge badge-slate" title="${escapeHtml(DM_DEFAULT_RULE.ruleText)}">Règle non confirmée · défaut 21 j</span>`;
   if(!r.verified) return `<span class="badge badge-slate" title="Règle appliquée mais non vérifiée sur une source officielle">À vérifier</span>`;
   return `<span class="text-faint" style="font-size:11.5px;">Vérifiée le ${fmtDate(String(r.rule.verifiedAt).slice(0,10))}</span>`;
@@ -25396,7 +25407,9 @@ function viewRadar(){
   if(!state.dormancyReady){
     return emptyState('clock', 'Radar inactivité indisponible', isAdmin() ? 'Les tables dormancy_* sont introuvables : exécute migration_dormance_dev_20261008.sql sur Supabase.' : 'Le module est en cours d’activation, réessaie un peu plus tard.');
   }
-  if(!dmOptedIn()) return dmOptInViewHtml();
+  if(!dmOptedIn()){ state.radarSettingsView = false; return dmOptInViewHtml(); }
+  // Réglages du Radar (12/12/2026) : déplacés du Profil vers la page Radar, ouverts par le bouton « Réglages ».
+  if(state.radarSettingsView) return `<div class="radar-set-head"><button type="button" class="btn btn-ghost btn-sm" data-radar-settings-close style="padding-left:2px;">${icon('chevLeft')}Retour au radar</button></div>${radarSettingsPanelHtml()}`;
   const allAccounts = dmAllResults();
   if(!allAccounts.length){
     return gdEmptyRadar();
@@ -25446,7 +25459,7 @@ function viewRadar(){
         return `<div class="panel dm-tile" style="border-style:dashed;">
         <div class="dm-tile-label"><span class="dm-dot" style="background:var(--slate)"></span>Règles appliquées</div>
         <div class="dm-tile-value" style="color:var(--text);font-size:22px;">${o.catalog} <span style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:var(--text-dim);">officielle${o.catalog>1?'s':''}</span></div>
-        <div class="dm-tile-sub">${parts.length ? escapeHtml(parts.join(' · ')) + ' · ' : ''}<a href="#" data-nav="profil">Gérer</a></div>
+        <div class="dm-tile-sub">${parts.length ? escapeHtml(parts.join(' · ')) + ' · ' : ''}<a href="#" data-radar-settings>Gérer</a></div>
       </div>`; })()}
     </div>
     <div class="dm-filterbar">
@@ -25463,7 +25476,7 @@ function viewRadar(){
       <span><span class="dm-sw" style="background:var(--accent)"></span>jour tradé / qualifiant</span>
       <span><span class="dm-sw" style="background:var(--surface-3)"></span>jour restant</span>
       ${hasMonthly ? `<span>Quota mensuel : <strong style="color:var(--danger)">rouge</strong> tant qu’aucune journée n’est faite, <strong style="color:var(--dm-yellow)">jaune</strong> dès la première, <strong style="color:var(--accent)">vert</strong> quand le quota est atteint ; rouge « Alerte » à ${DM_MONTHLY_ALERT_DAYS} jours de la fin du mois s’il en manque.</span>` : ''}
-      <div style="flex-basis:100%;line-height:1.5;">Chaque compte suit la règle officielle de sa PropFirm (catalogue vérifié le ${fmtDate(DM_CATALOG_VERSION)}), ta propre règle si tu en as créé une, sinon ta règle générale : ${escapeHtml(dmRuleShortLabel().toLowerCase())} (<a href="#" data-nav="profil">gérer dans Profil</a>). Un jour non pointé compte comme non tradé.</div>
+      <div style="flex-basis:100%;line-height:1.5;">Chaque compte suit la règle officielle de sa PropFirm (catalogue vérifié le ${fmtDate(DM_CATALOG_VERSION)}), ta propre règle si tu en as créé une, sinon ta règle générale : ${escapeHtml(dmRuleShortLabel().toLowerCase())} (<a href="#" data-radar-settings>gérer dans les réglages</a>). Un jour non pointé compte comme non tradé.</div>
     </div>`;
 }
 function dmRowHtml(a, r){
@@ -25596,8 +25609,7 @@ function dmOpenDetail(accountId){
           if(!d[key]) d[key] = { ...rule.spec };
           state.radarFocusKey = key;
         }
-        state.route='profil'; render();
-        setTimeout(()=>{ const el = document.getElementById('radar-rules-anchor'); if(el) el.scrollIntoView({ behavior:'smooth', block:'start' }); }, 60);
+        radarOpenSettings(true);
       };
       const vs = document.getElementById('dm-variant');
       if(vs) vs.onchange = async ()=>{ await dmSaveVariant(a.id, vs.value); closeModal(); dmOpenDetail(a.id); };
@@ -26427,7 +26439,7 @@ function gdEmptyRadar(){
     sub:'Le Radar suit tes comptes PA et Live actifs pour t’éviter une fermeture pour inactivité. Dès qu’un compte financé est ajouté, il apparaît ici avec son délai.',
     opts:[
       { icon:'card', title:'Ajouter un compte financé', sub:'Crée un PA, ou transforme un Challenge réussi avec « Créer le PA ».', run:"gdGo('accounts')", main:true },
-      { icon:'gear', title:'Voir mes règles', sub:'Règles officielles de tes PropFirms, ou ta propre règle, dans ton Profil.', run:"gdGo('profil')" },
+      { icon:'gear', title:'Voir mes règles', sub:'Règles officielles de tes PropFirms, ou ta propre règle, dans les réglages du Radar.', run:"gdCloseHelp();radarOpenSettings()" },
     ], manual:'m-radar' });
 }
 
@@ -26462,7 +26474,7 @@ const GD_HELP = {
     actions:[{ icon:'plus', label:'Nouveau compte', run:'gdCloseHelp();accountFormModal({})' }],
     glossary:[['Buffer','montant à garder au-dessus du solde de départ après un payout.'],['Cohérence','part maximale du meilleur jour dans le profit du cycle.'],['EOD / Intraday','drawdown calculé en fin de journée ou en temps réel.']] },
   radar: { manual:'m-radar', intro:'Évite qu’un compte financé soit fermé parce que tu n’as pas tradé à temps.',
-    points:['<b>Optionnel</b> : tu l’actives si tu veux, et tu le coupes à tout moment dans ton Profil (rien n’est supprimé).','Chaque compte suit la <b>règle officielle de sa PropFirm</b> (catalogue vérifié et sourcé). Tu peux la remplacer par ta propre règle dans ton Profil.','<b>Pointe tes journées</b> en un clic pour plusieurs comptes, ou <b>connecte Deltalytix</b> (beta) pour qu’elles se pointent toutes seules.','Les comptes sont <b>triés par urgence</b>. Une alerte s’affiche à la connexion dès qu’il reste 3 jours.'],
+    points:['<b>Optionnel</b> : tu l’actives si tu veux, et tu le coupes à tout moment dans les réglages du Radar (rien n’est supprimé).','Chaque compte suit la <b>règle officielle de sa PropFirm</b> (catalogue vérifié et sourcé). Tu peux la remplacer par ta propre règle dans ton Profil.','<b>Pointe tes journées</b> en un clic pour plusieurs comptes, ou <b>connecte Deltalytix</b> (beta) pour qu’elles se pointent toutes seules.','Les comptes sont <b>triés par urgence</b>. Une alerte s’affiche à la connexion dès qu’il reste 3 jours.'],
     actions:[{ icon:'check', label:'Pointer une journée', run:"gdCloseHelp();typeof dmOpenPointage==='function'&&dmOpenPointage()" },{ icon:'edit', label:'Indiquer mon dernier trade', run:"gdCloseHelp();dmOpenActivation(['all'])" },{ icon:'gear', label:'Régler ma règle (Profil)', run:"gdGo('profil');gdCloseHelp()" }],
     glossary:[['Délai glissant','au moins un trade (ou une journée au-dessus du seuil) tous les N jours.'],['Quota mensuel','N journées gagnantes à +X $ dans le mois calendaire.'],['Dernier trade connu','point de départ du compteur ; sans lui, la date d’activation du compte.']],
     tour:[
