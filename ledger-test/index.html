@@ -25146,7 +25146,6 @@ function dlxProfilPanelHtml(){
    Tradovate via le site Deltalytix, retrait via Deltalytix faute d'API).
 ============================================================ */
 const DLX_SITE = 'https://www.deltalytix.app/fr/dashboard/connections';
-const RITHMIC_SYSTEMS = ['Rithmic 01', 'Rithmic Paper Trading', 'Apex', 'Bulenox', 'TopstepTrader', 'MyFundedFutures', 'LucidTrading', 'TradeFundrr', 'FundedFuturesNetwork', 'ThriveTrading'];
 function connState(){ if(!state.__conn) state.__conn = { list:null, loading:false, error:null, busy:{} }; return state.__conn; }
 async function connLoad(force){
   const c = connState(), d = dlx();
@@ -25221,7 +25220,7 @@ function viewConnexions(){
         </div>
         ${dlxEmailMismatch() ? `<div class="dlx-alert is-warn" style="margin:0 18px 12px;">${icon('alertTriangle')}<div>Ce compte Deltalytix (<strong>${escapeHtml(d.email)}</strong>) n’a pas le même e-mail que ton compte Contralytix. Si ce n’est pas le tien, déconnecte-le.</div></div>` : ''}
         <div class="cx-meta"><span>Dernière synchro <b>${d.syncing ? 'en cours…' : dlxAgo(d.lastSyncAt)}</b></span><span>Synchro automatique <b>23 h et 7 h</b></span><span>Comptes financés suivis <b>${h.summary && h.summary.matched != null ? h.summary.matched : '—'}${fundedN ? ` / ${fundedN}` : ''}</b></span>${d.needWriteScope ? `<span class="cx-warn">${icon('alertTriangle')}Reconnecte Deltalytix pour lancer les synchros d’ici. <button type="button" class="dlx-textbtn" data-dlx-connect>Reconnecter</button></span>` : ''}</div>
-        ${c.tvWaiting ? `<div class="cx-waitbar"><span class="co-spin"></span>En attente de ta connexion Tradovate dans la fenêtre Deltalytix… ferme-la une fois Tradovate relié.</div>` : ''}
+        ${c.tvWaiting ? `<div class="cx-waitbar"><span class="co-spin"></span>En attente de ta connexion ${escapeHtml(String(c.tvWaiting))} dans la fenêtre Deltalytix… ferme-la une fois ${escapeHtml(String(c.tvWaiting))} relié.</div>` : ''}
         <div class="cx-tblwrap"><table class="cx-tbl"><thead><tr><th>Plateforme</th><th>Comptes</th><th>Dernière synchro</th><th>État</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
         <div class="cx-foot"><span>Pour retirer une connexion : Paramètres › Connexions sur <a href="${DLX_SITE}" target="_blank" rel="noopener">deltalytix.app ↗</a> (impossible depuis leur API).</span><div class="cx-btns"><button type="button" class="btn btn-ghost btn-sm" data-cx-reload title="Relire la liste">${icon('reset')}</button><button type="button" class="btn btn-outline btn-sm cx-add" data-cx-add>+ Ajouter une plateforme</button></div></div>
       </div>
@@ -25242,7 +25241,6 @@ async function connSyncOne(id){
   else { showToast(r.data.error || 'Synchro impossible pour le moment.', 'danger'); connPaint(); }
 }
 function connAddModal(pre){
-  const today = todayISO(), def = bpAdd(today, -90);
   openModal({
     title: 'Ajouter une plateforme',
     bodyHtml: `
@@ -25259,78 +25257,50 @@ function connAddModal(pre){
       const pick = (m)=>{
         mode = m;
         document.querySelectorAll('[data-cx-pick]').forEach(b=>b.classList.toggle('on', b.dataset.cxPick === m));
-        if(m === 'tradovate'){
-          form.innerHTML = `<div class="cx-tvbox"><b>Tradovate se relie depuis Deltalytix</b> (connexion sécurisée Tradovate, que leur API ne permet pas de faire ailleurs).<ol><li>Une petite fenêtre Deltalytix s’ouvre : clique sur « Connecter Tradovate » et connecte-toi chez Tradovate.</li><li>Ferme la fenêtre : Contralytix ajoute la connexion à la liste et lance la première synchro.</li></ol></div>`;
-          ok.disabled = false; ok.textContent = 'Relier Tradovate';
-        } else {
-          form.innerHTML = `
-            <div class="cx-g2"><div><label class="cx-lab" for="cx-user">Identifiant Rithmic</label><input id="cx-user" autocomplete="off" spellcheck="false" maxlength="120"></div>
-              <div><label class="cx-lab" for="cx-pass">Mot de passe Rithmic</label><div class="cx-pw"><input id="cx-pass" type="password" autocomplete="new-password" maxlength="200"><button type="button" class="dlx-textbtn" id="cx-eye">Afficher</button></div></div></div>
-            <div class="cx-g2"><div><label class="cx-lab" for="cx-sys">Système Rithmic</label><input id="cx-sys" list="cx-sys-list" placeholder="ex. Rithmic 01" maxlength="80"><datalist id="cx-sys-list">${RITHMIC_SYSTEMS.map(x=>`<option value="${escapeHtml(x)}">`).join('')}</datalist></div>
-              <div><label class="cx-lab" for="cx-from">Historique depuis</label><input id="cx-from" type="date" value="${def}" max="${today}"></div></div>
-            <div><label class="cx-lab" for="cx-gw">Passerelle <span class="text-faint">(facultatif)</span></label><input id="cx-gw" placeholder="Automatique" maxlength="40"></div>
-            <div class="cx-hintline">Le système est celui affiché dans R|Trader Pro à la connexion (souvent le nom de ta prop firm ou « Rithmic 01 »).</div>
-            <div class="cx-lock">🔒<span>Ton identifiant et ton mot de passe sont <b>transmis une seule fois à Deltalytix</b>, qui garde la connexion. <b>Contralytix ne les enregistre pas</b> et ne les écrit dans aucun journal.</span></div>
-            <div class="cx-msg" id="cx-msg" hidden></div>`;
-          ok.textContent = 'Relier et importer';
-          const chk = ()=>{ ok.disabled = !(document.getElementById('cx-user').value.trim() && document.getElementById('cx-pass').value && document.getElementById('cx-sys').value.trim() && document.getElementById('cx-from').value); };
-          form.querySelectorAll('input').forEach(i=>i.addEventListener('input', chk)); chk();
-          document.getElementById('cx-eye').onclick = (e)=>{ const p = document.getElementById('cx-pass'); p.type = p.type === 'password' ? 'text' : 'password'; e.target.textContent = p.type === 'password' ? 'Afficher' : 'Masquer'; };
-          setTimeout(()=>document.getElementById('cx-user').focus(), 30);
-        }
+        const L = m === 'rithmic' ? 'Rithmic' : 'Tradovate';
+        const extra = m === 'rithmic' ? 'choisis la passerelle et ton système Rithmic dans leur liste, puis saisis tes identifiants Rithmic' : 'clique sur « Connecter Tradovate » et connecte-toi chez Tradovate';
+        form.innerHTML = `<div class="cx-tvbox"><b>${L} se relie dans Deltalytix</b>, sans quitter Contralytix.<ol><li>Une petite fenêtre Deltalytix s’ouvre : ${extra}.</li><li>Ferme la fenêtre : Contralytix ajoute la connexion à la liste et lance la première synchro.</li></ol></div>${m === 'rithmic' ? '<div class="cx-lock">🔒<span>Tes identifiants Rithmic sont saisis <b>chez Deltalytix</b> : ils ne passent pas par Contralytix.</span></div>' : ''}`;
+        ok.disabled = false; ok.textContent = `Relier ${L}`;
       };
       document.querySelectorAll('[data-cx-pick]').forEach(b=>b.onclick=()=>pick(b.dataset.cxPick));
       if(pre) pick(pre);
-      ok.onclick = async ()=>{
-        if(mode === 'tradovate'){ closeModal(); connTradovateFlow(); return; }
-        const passEl = document.getElementById('cx-pass'), msg = document.getElementById('cx-msg');
-        const payload = { username: document.getElementById('cx-user').value.trim(), password: passEl.value, systemName: document.getElementById('cx-sys').value.trim(), historyStartDate: document.getElementById('cx-from').value, gatewayId: document.getElementById('cx-gw').value.trim() };
-        ok.disabled = true; ok.innerHTML = '<span class="co-spin"></span> Connexion à Rithmic…'; msg.hidden = true;
-        const r = await dlxCall('connection_create', payload);
-        payload.password = ''; passEl.value = '';   // effacé aussitôt
-        if(r.ok){
-          closeModal();
-          showToast(r.data.warning ? `Rithmic relié, mais le premier import a échoué : ${r.data.warning}` : `Rithmic relié : ${r.data.imported || 0} trade${(r.data.imported||0)>1?'s':''} importé${(r.data.imported||0)>1?'s':''}.`, r.data.warning ? 'danger' : '');
-          await connLoad(true); dlxSync({ silent:true });
-        } else if(r.data.pending){
-          closeModal(); showToast('Deltalytix termine la connexion et l’import : la liste se met à jour dans un instant.');
-          setTimeout(()=>connLoad(true), 8000); setTimeout(()=>connLoad(true), 30000);
-        } else {
-          const em = String(r.data.error || 'Connexion impossible').replace(/[.\s]+$/, '');
-          msg.hidden = false; msg.textContent = em + '. Vérifie tes identifiants et le nom du système, puis ressaisis le mot de passe.';
-          ok.disabled = false; ok.textContent = 'Relier et importer';
-        }
-      };
+      ok.onclick = ()=>{ if(!mode) return; closeModal(); connDeltalytixFlow(mode); };
     }
   });
 }
+
 // Option 1 (12/12/2026) : Tradovate se relie dans une petite fenêtre Deltalytix (leur API ne permet pas de le
 // créer ailleurs). À la fermeture de la fenêtre (ou dès qu'une nouvelle connexion apparaît pendant qu'elle est
 // ouverte), Contralytix relit la liste et lance la première synchro de la nouvelle connexion Tradovate.
-async function connTradovateFlow(){
+async function connTradovateFlow(){ return connDeltalytixFlow('tradovate'); }
+// Tradovate et Rithmic (12/12/2026, choix de Mickael) se relient tous deux dans la petite fenêtre Deltalytix :
+// leur vraie liste de systèmes Rithmic, et aucun mot de passe de plateforme ne transite par Contralytix.
+async function connDeltalytixFlow(kind){
+  const svcOf = (x)=>{ const v = String(x.service).toLowerCase(); return v === 'tradovate' ? 'tradovate' : (v.startsWith('rithmic') ? 'rithmic' : v); };
+  const label = kind === 'rithmic' ? 'Rithmic' : 'Tradovate';
   const c = connState();
   if(!c.list) await connLoad(true);
-  const before = new Set((c.list || []).filter(x=>String(x.service).toLowerCase() === 'tradovate').map(x=>String(x.id)));
+  const before = new Set((c.list || []).filter(x=>svcOf(x) === kind).map(x=>String(x.id)));
   const w = 560, h = 780, left = Math.max(0, (window.screenX || 0) + ((window.outerWidth || w) - w) / 2), top = Math.max(0, (window.screenY || 0) + 60);
-  const pop = window.open(DLX_SITE, 'cx-dlx-tradovate', `width=${w},height=${h},left=${Math.round(left)},top=${Math.round(top)}`);
-  if(!pop){ window.open(DLX_SITE, '_blank', 'noopener'); showToast('Fenêtre bloquée par le navigateur : Deltalytix s’ouvre dans un onglet. Une fois Tradovate relié, reviens ici et clique sur ↻.'); return; }
+  const pop = window.open(DLX_SITE, 'cx-dlx-' + kind, `width=${w},height=${h},left=${Math.round(left)},top=${Math.round(top)}`);
+  if(!pop){ window.open(DLX_SITE, '_blank', 'noopener'); showToast('Fenêtre bloquée par le navigateur : Deltalytix s’ouvre dans un onglet. Une fois ' + label + ' relié, reviens ici et clique sur ↻.'); return; }
   try{ pop.focus(); }catch(e){}
-  showToast('Relie Tradovate dans la fenêtre Deltalytix, puis ferme-la : Contralytix s’occupe du reste.');
-  c.tvWaiting = true; connPaint();
+  showToast(`Relie ${label} dans la fenêtre Deltalytix, puis ferme-la : Contralytix s’occupe du reste.`);
+  c.tvWaiting = label; connPaint();
   let done = false, ticks = 0;
   const finish = async (fromClose)=>{
     if(done) return;
     await connLoad(true);
-    const fresh = (c.list || []).filter(x=>String(x.service).toLowerCase() === 'tradovate' && !before.has(String(x.id)));
+    const fresh = (c.list || []).filter(x=>svcOf(x) === kind && !before.has(String(x.id)));
     if(fresh.length){
       done = true; c.tvWaiting = false; clearInterval(timer);
       try{ if(!pop.closed) pop.close(); }catch(e){}
-      showToast(`Tradovate relié${fresh[0].externalId ? ` (${fresh[0].externalId})` : ''} : première synchro en cours…`);
+      showToast(`${label} relié${fresh[0].externalId ? ` (${fresh[0].externalId})` : ''} : première synchro en cours…`);
       for(const x of fresh) await connSyncOne(x.id);
       dlxSync({ silent:true });
     } else if(fromClose){
       done = true; c.tvWaiting = false; clearInterval(timer); connPaint();
-      showToast('Aucune nouvelle connexion Tradovate trouvée dans Deltalytix. Si tu l’as reliée, clique sur ↻ dans un instant.');
+      showToast(`Aucune nouvelle connexion ${label} trouvée dans Deltalytix. Si tu l’as reliée, clique sur ↻ dans un instant.`);
     }
   };
   const timer = setInterval(()=>{

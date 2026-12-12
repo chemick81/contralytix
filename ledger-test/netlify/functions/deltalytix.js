@@ -423,22 +423,8 @@ exports.handler = async (event) => {
         return connErr(e);
       }
     }
-    if (action === 'connection_create') {
-      // Seul Rithmic est créé depuis Contralytix (Tradovate : tableau de bord Deltalytix, limite de leur API).
-      // Identifiants transmis tels quels à Deltalytix, jamais enregistrés ni journalisés ici.
-      const username = String(body.username || '').trim(), password = String(body.password || '');
-      const systemName = String(body.systemName || '').trim(), gatewayId = String(body.gatewayId || '').trim();
-      const historyStartDate = String(body.historyStartDate || '');
-      if (!username || !password || !systemName || !/^\d{4}-\d{2}-\d{2}$/.test(historyStartDate) || username.length > 120 || password.length > 200 || systemName.length > 80 || gatewayId.length > 40) {
-        return json(400, { error: 'Renseigne l’identifiant, le mot de passe, le système Rithmic et la date de début.' });
-      }
-      const payload = { service: 'rithmic-protocol', username, password, systemName, historyStartDate };
-      if (gatewayId) payload.gatewayId = gatewayId;
-      try {
-        const r = await L.dltxPost(token, '/connections', Math.max(2000, deadline - Date.now() - 300), payload);
-        return json(201, { id: r && r.id, accountNumbers: Array.isArray(r && r.accountNumbers) ? r.accountNumbers.map(String) : [], imported: Number(r && r.imported) || 0, duplicates: Number(r && r.duplicates) || 0, warning: r && r.warning || null });
-      } catch (e) { return connErr(e); }
-    }
+    // connection_create retiré (12/12/2026) : Rithmic se relie aussi dans la fenêtre Deltalytix,
+    // aucun identifiant de plateforme ne transite par Contralytix.
 
     return json(400, { error: 'Action inconnue' });
   } catch (e) {
