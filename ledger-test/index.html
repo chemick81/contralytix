@@ -290,6 +290,10 @@ a{color:var(--accent);text-decoration:none;}
 .nav-item.nav-pin:hover{background:var(--surface-3);border-color:color-mix(in srgb,var(--accent) 45%,var(--border));}
 .nav-item.nav-pin.active{background:var(--accent-dim);border-color:color-mix(in srgb,var(--accent) 55%,var(--border));border-left-color:color-mix(in srgb,var(--accent) 55%,var(--border));}
 .nav-item.nav-pin-admin{margin-top:6px;}
+/* Communauté (12/12/2026) : bouton comme les autres, juste sous Trading, icône personnages. */
+.nav-item.nav-pin-comm svg{color:#F2A3C4;}
+.nav-item.nav-pin-comm:hover{border-color:color-mix(in srgb,#F2A3C4 45%,var(--border));}
+.nav-item.nav-pin-comm.active{background:color-mix(in srgb,#F2A3C4 14%,transparent);border-color:color-mix(in srgb,#F2A3C4 55%,var(--border));}
 .nav-item.nav-pin-admin svg{color:var(--gold);}
 .nav-item.nav-pin-admin:hover{border-color:color-mix(in srgb,var(--gold) 45%,var(--border));}
 .nav-item.nav-pin-admin.active{background:var(--gold-dim);border-color:color-mix(in srgb,var(--gold) 55%,var(--border));}
@@ -10303,7 +10307,7 @@ const BASE_NAV = [
   { id:'dashboard', label:'Dashboard', icon:'grid' },
   { id:'rentabilite', label:'Rentabilité réelle', icon:'trophy' },
   { id:'coach', label:'Coach rentabilité', icon:'target' },
-  { id:'ecole', label:'Communauté', icon:'layers' },
+  { id:'ecole', label:'Communauté', icon:'users' },
   { id:'traders', label:'Traders', icon:'users' },
   { id:'propfirms', label:'PropFirms', icon:'building' },
   { id:'catalogue', label:'Catalogue prop firm', icon:'book' },
@@ -10640,7 +10644,7 @@ function navItemHtml(n){
   const newMsgBadge = (n.id==='admin' && state.support_messages.some(m=>m.status==='nouveau'))
     ? ` <span class="badge badge-danger nav-hidden-badge">${state.support_messages.filter(m=>m.status==='nouveau').length}</span>` : '';
   // Dashboard et Admin hors groupe : même carte que les têtes de groupe (26/11/2026).
-  const pin = n.id === 'dashboard' ? ' nav-pin' : n.id === 'admin' ? ' nav-pin nav-pin-admin' : '';
+  const pin = n.id === 'dashboard' ? ' nav-pin' : n.id === 'admin' ? ' nav-pin nav-pin-admin' : n.id === 'ecole' ? ' nav-pin nav-pin-comm' : '';
   return `<div class="nav-item${pin} ${navRouteOwner(state.route)===n.id?'active':''} ${n.hiddenForOthers?'nav-item-hidden':''}" data-nav="${n.id}" title="${title}">
     ${icon(n.icon)}<span class="nav-label">${n.label}</span>${n.hiddenForOthers?`<span class="nav-label badge badge-slate nav-hidden-badge">${icon('eyeOff')}</span>`:''}${newMsgBadge}${dmBadge}${riskBadge}${iaBadge}
   </div>`;
@@ -10691,7 +10695,7 @@ function renderNavGroups(){
     if(items.length===0) return;
     items.forEach(it=>usedIds.add(it.id));
     if(g.bottom && !bottomStarted){ bottomStarted = true; html += `<div class="nav-sep" role="separator"></div>`; }
-    if(g.flat){ html += `<div class="nav-flat">${items.map(navItemHtml).join('')}</div>`; return; }
+    if(g.flat){ html += items.map(navItemHtml).join(''); return; }
     if(g.alwaysOpen){
       const sup = g.support ? `<div class="nav-item" role="button" tabindex="0" id="nav-support" title="Contacter le support">${icon('mail')}<span class="nav-label">Contacter le support</span></div>` : '';
       html += `
