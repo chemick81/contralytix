@@ -3808,6 +3808,166 @@ html{overflow-x:clip;}
 @media (max-width:1000px){ .cx-page{grid-template-columns:1fr;} .cx-empty{grid-template-columns:1fr;} }
 @media (max-width:560px){ .cx-g2,.cx-picks{grid-template-columns:1fr;} }
 
+/* Analyse prop (12/12/2026) */
+.anp-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+.anp-sel{width:auto;min-width:200px;background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:7px 10px;font-size:12.5px;color:var(--text);}
+.anp-hero{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:14px;margin-bottom:18px;}
+.anp-k{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px 18px;min-width:0;}
+.anp-k .t{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-faint);}
+.anp-k .v{font-size:25px;font-weight:700;margin-top:8px;font-family:var(--font-display,inherit);}
+.anp-k .v span{font-size:14px;color:var(--text-faint);font-weight:600;}
+.anp-k .s{font-size:12px;color:var(--text-dim);margin-top:4px;line-height:1.45;}
+.anp-k .s b{color:var(--text);}
+.anp-k.next{background:linear-gradient(135deg,var(--accent-dim),transparent 65%),var(--surface);border-color:color-mix(in srgb,var(--accent) 40%,var(--border));}
+.anp-k.next .v{color:var(--accent);}
+.anp-tick{display:flex;gap:4px;margin-top:10px;}
+.anp-tick i{height:6px;flex:1;border-radius:3px;background:var(--surface-3);}
+.anp-tick i.on{background:var(--accent);}
+.anp-card{margin-bottom:18px;padding:0;overflow:hidden;}
+.anp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:16px 20px;border-bottom:1px solid var(--border);}
+.anp-head h3{font-size:15px;margin:0;display:flex;align-items:center;gap:9px;}
+.anp-head p{margin:4px 0 0;font-size:12px;color:var(--text-dim);line-height:1.45;max-width:820px;}
+.anp-dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex-shrink:0;}
+.anp-seg{display:flex;background:var(--surface-2);border:1px solid var(--border);border-radius:9px;padding:3px;flex-shrink:0;}
+.anp-seg button{border:0;background:none;padding:5px 10px;border-radius:6px;font-size:12px;color:var(--text-dim);font-weight:600;cursor:pointer;}
+.anp-seg button.on{background:var(--surface-3);color:var(--text);}
+.anp-prow{display:grid;grid-template-columns:minmax(190px,1.1fr) 1fr 1fr 1fr minmax(220px,1.25fr);gap:20px;align-items:center;padding:14px 20px;border:0;border-bottom:1px solid var(--border);background:none;color:inherit;text-align:left;width:100%;font:inherit;cursor:pointer;}
+.anp-prow:hover{background:var(--surface-2);}
+.anp-prow:last-of-type{border-bottom:0;}
+.anp-phead{cursor:default;padding:10px 20px;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-faint);}
+.anp-phead:hover{background:none;}
+.anp-acc{display:flex;gap:10px;align-items:center;min-width:0;}
+.anp-acc b{display:block;font-size:13px;}
+.anp-acc small{display:block;font-size:11px;color:var(--text-faint);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.anp-cond{min-width:0;}
+.anp-lbl{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--text-dim);margin-bottom:6px;}
+.anp-lbl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.anp-lbl b{color:var(--text);font-weight:600;white-space:nowrap;}
+.anp-lbl b.ok{color:var(--accent);} .anp-lbl b.warn{color:var(--dm-yellow);}
+.anp-bar{height:7px;border-radius:4px;background:var(--surface-3);position:relative;}
+.anp-bar.off{opacity:.4;}
+.anp-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--accent);}
+.anp-bar i.w{background:var(--dm-yellow);}
+.anp-bar u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--text-dim);border-radius:1px;}
+.anp-days{display:flex;gap:4px;flex-wrap:wrap;}
+.anp-days i{width:15px;height:15px;border-radius:4px;background:var(--surface-3);}
+.anp-days i.on{background:var(--accent);}
+.anp-verdict{font-size:12px;line-height:1.45;padding:9px 12px;border-radius:10px;color:var(--text-dim);}
+.anp-verdict b{display:block;font-size:12.5px;margin-bottom:2px;}
+.anp-verdict.vg{background:var(--accent-dim);} .anp-verdict.vg b{color:var(--accent);}
+.anp-verdict.vw{background:var(--dm-yellow-dim);} .anp-verdict.vw b{color:var(--dm-yellow);}
+.anp-verdict.vn{background:var(--surface-2);} .anp-verdict.vn b{color:var(--text);}
+.anp-empty{padding:22px 20px;color:var(--text-dim);font-size:13px;}
+.anp-foot{padding:11px 20px;border-top:1px solid var(--border);font-size:12px;color:var(--text-faint);}
+.anp-grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;}
+.anp-frow{display:grid;grid-template-columns:minmax(140px,1fr) 1.5fr 120px 90px 70px;gap:14px;align-items:center;padding:11px 20px;border-bottom:1px solid var(--border);}
+.anp-fhead{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-faint);padding:10px 20px;}
+.anp-fhead span:nth-child(n+3){text-align:right;}
+.anp-fb{display:block;position:relative;height:10px;border-radius:5px;background:var(--surface-3);overflow:hidden;}
+.anp-fb i{position:absolute;left:0;top:0;bottom:0;}
+.anp-fb i.p{background:rgba(111,168,255,.55);} .anp-fb i.f{background:color-mix(in srgb,var(--accent) 75%,transparent);}
+.anp-fbt{display:block;font-size:11px;color:var(--text-faint);margin-top:5px;}
+.anp-fbt b.p{color:var(--type-challenge);font-weight:600;} .anp-fbt b.f{color:var(--accent);font-weight:600;}
+.anp-num{font-family:var(--font-mono,monospace);font-size:12.5px;font-weight:600;text-align:right;}
+.anp-num small{display:block;font-family:Inter,system-ui,sans-serif;font-size:10.5px;font-weight:500;color:var(--text-faint);}
+.anp-num.pos,.anp-stats b.pos{color:var(--accent);} .anp-num.neg,.anp-stats b.neg{color:var(--danger);}
+.anp-legend{display:flex;gap:16px;font-size:11.5px;color:var(--text-dim);padding:12px 20px;}
+.anp-legend span{display:flex;align-items:center;gap:6px;}
+.anp-legend i{width:10px;height:10px;border-radius:3px;display:inline-block;}
+.anp-insight{margin:0 20px 18px;padding:11px 14px;border:1px dashed color-mix(in srgb,var(--accent) 45%,var(--border));border-radius:10px;font-size:12.5px;color:var(--text-dim);line-height:1.5;}
+.anp-insight b{color:var(--text);}
+.anp-stats{padding:6px 20px 12px;}
+.anp-stats > div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px solid var(--border);}
+.anp-stats > div:last-child{border-bottom:0;}
+.anp-stats span{color:var(--text-dim);font-size:12.5px;}
+.anp-stats b{font-size:17px;font-weight:700;white-space:nowrap;}
+.anp-stats em{font-style:normal;font-size:11px;color:var(--text-faint);margin-left:6px;font-weight:500;}
+.anp-dd{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:16px 20px 20px;}
+.anp-sub{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-faint);margin-bottom:8px;}
+.anp-sub span{text-transform:none;letter-spacing:0;font-weight:500;}
+.anp-ddrow{display:grid;grid-template-columns:minmax(120px,160px) 1fr 74px;gap:14px;align-items:center;padding:8px 0;}
+.anp-ddrow b{font-size:12.5px;} .anp-ddrow small{display:block;font-size:11px;color:var(--text-faint);}
+.anp-gauge{position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--accent-dim) 0 50%,var(--dm-yellow-dim) 50% 80%,var(--danger-dim) 80% 100%);}
+.anp-gauge i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;}
+.anp-gauge u{position:absolute;top:-5px;width:3px;height:20px;border-radius:2px;background:var(--text);}
+.anp-heat{display:grid;grid-template-columns:repeat(22,1fr);gap:4px;}
+.anp-heat i,.anp-hl i{aspect-ratio:1;border-radius:4px;background:var(--surface-3);display:block;}
+.anp-hl i{display:inline-block;width:9px;height:9px;margin:0 3px 0 8px;vertical-align:-1px;}
+.anp-heat .h1,.anp-hl .h1{background:color-mix(in srgb,var(--accent) 22%,transparent);} .anp-heat .h2,.anp-hl .h2{background:color-mix(in srgb,var(--accent) 55%,transparent);}
+.anp-heat .h3,.anp-hl .h3{background:color-mix(in srgb,var(--dm-yellow) 75%,transparent);} .anp-heat .h4,.anp-hl .h4{background:var(--danger);}
+.anp-hl{display:flex;justify-content:space-between;font-size:10.5px;color:var(--text-faint);margin-top:6px;gap:8px;}
+.anp-locked{position:relative;min-height:240px;overflow:hidden;}
+.anp-locked-blur{filter:blur(5px);opacity:.5;padding:18px;display:flex;flex-direction:column;gap:12px;}
+.anp-prow-fake{height:52px;border-radius:10px;background:var(--surface-2);}
+.anp-locked-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:20px;}
+.anp-locked-in p{margin:0;max-width:460px;color:var(--text-dim);font-size:13px;line-height:1.5;}
+@media (max-width:1100px){ .anp-hero{grid-template-columns:1fr 1fr;} .anp-grid2,.anp-dd{grid-template-columns:1fr;} .anp-prow{grid-template-columns:1fr 1fr;} .anp-phead{display:none;} .anp-verdict{grid-column:1/-1;} }
+@media (max-width:600px){ .anp-hero{grid-template-columns:1fr;} .anp-frow{grid-template-columns:1fr 1fr;} .anp-fhead{display:none;} }
+
+
+/* Dashboard : vues nommées et mode Modifier (12/12/2026) */
+.dash-grid:not(.is-editing) .dash-widget-toolbar{display:none;}
+.dash-grid.is-editing .dash-widget > .panel{outline:1px dashed color-mix(in srgb,var(--accent) 35%,var(--border));outline-offset:3px;}
+.dash-grid.is-editing .dash-widget-toolbar{padding-bottom:8px;}
+.dash-grid.is-editing .dash-widget-drag{background:var(--surface-2);border:1px solid var(--border);color:var(--text-dim);}
+.dash-grid.is-editing .dash-widget.dw-drag-over{outline:2px dashed var(--accent);outline-offset:6px;background:var(--accent-dim);border-radius:12px;}
+.dash-widget-off .dash-off-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 16px;opacity:.7;border-style:dashed;}
+.dash-widget-off .dash-off-card span{font-size:12px;color:var(--text-faint);}
+.dash-off-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+.dv-wrap{position:relative;}
+.dv-btn{gap:7px;}
+.dv-btn .dv-lab{color:var(--text-faint);font-weight:500;}
+.dv-btn b{color:var(--text);font-weight:600;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.dv-btn svg:last-child{width:13px;height:13px;}
+.dv-star{color:var(--gold);}
+.dv-menu{position:absolute;right:0;top:calc(100% + 6px);width:340px;max-height:70vh;overflow:auto;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);padding:6px;z-index:60;}
+.dv-h{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-faint);padding:8px 10px 5px;}
+.dv-item{display:flex;align-items:center;gap:9px;width:100%;padding:8px 10px;border-radius:8px;font:inherit;font-size:12.5px;color:var(--text);background:none;border:0;text-align:left;cursor:pointer;}
+.dv-item:hover{background:var(--surface-2);}
+.dv-item.on{background:var(--accent-dim);}
+.dv-ck{width:16px;display:inline-flex;justify-content:center;color:var(--accent);flex-shrink:0;}
+.dv-ck svg{width:14px;height:14px;}
+.dv-n{flex:1;min-width:0;}
+.dv-n small{display:block;font-size:11px;color:var(--text-faint);margin-top:1px;}
+.dv-def{font-size:10px;font-weight:600;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 50%,transparent);border-radius:999px;padding:1px 7px;white-space:nowrap;}
+.dv-act .dv-ck{color:var(--text-dim);}
+.dv-del,.dv-del .dv-ck{color:var(--danger);}
+.dv-sep{height:1px;background:var(--border);margin:5px 4px;}
+.dv-editbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-4px 0 16px;padding:10px 14px;border-radius:12px;background:linear-gradient(90deg,var(--accent-dim),transparent 80%);border:1px solid color-mix(in srgb,var(--accent) 40%,var(--border));}
+.dv-et{display:flex;align-items:center;gap:7px;font-weight:600;color:var(--accent);font-size:13px;}
+.dv-et svg{width:14px;height:14px;}
+.dv-ed{flex:1;min-width:220px;font-size:12px;color:var(--text-dim);}
+.dv-chk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-dim);margin-top:12px;cursor:pointer;}
+.dv-chk input{width:auto;}
+
+/* Annonces éco (12/12/2026) */
+.eco-w{padding:0;overflow:hidden;}
+.eco-w .panel-head{padding:14px 16px;border-bottom:1px solid var(--border);margin:0;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.eco-seg{display:flex;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:2px;}
+.eco-seg button{border:0;background:none;padding:4px 9px;border-radius:6px;font-size:11.5px;color:var(--text-dim);font-weight:600;cursor:pointer;}
+.eco-seg button.on{background:var(--surface-3);color:var(--text);}
+.eco-f{display:flex;gap:6px;padding:10px 16px;border-bottom:1px solid var(--border);flex-wrap:wrap;align-items:center;}
+.eco-cur{font:600 11px var(--font-mono,monospace);border:1px solid var(--border);border-radius:6px;padding:3px 7px;color:var(--text-faint);background:none;cursor:pointer;}
+.eco-cur.on{color:var(--text);border-color:color-mix(in srgb,var(--text-dim) 40%,var(--border));background:var(--surface-2);}
+.eco-day{padding:7px 16px;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-faint);background:var(--surface-2);border-bottom:1px solid var(--border);}
+.eco-list{max-height:360px;overflow:auto;}
+.eco-ev{display:grid;grid-template-columns:54px 38px 20px minmax(0,1fr) 58px 58px;gap:9px;align-items:center;padding:8px 16px;border-bottom:1px solid var(--border-soft);font-size:12.5px;}
+.eco-tm{font:600 12px var(--font-mono,monospace);color:var(--text-dim);}
+.eco-tm small{display:block;font:600 10px Inter,system-ui,sans-serif;color:var(--danger);margin-top:1px;}
+.eco-cc{font:600 11px var(--font-mono,monospace);color:var(--text-dim);}
+.eco-nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.eco-ev.hi .eco-nm{font-weight:600;}
+.eco-v{font:500 11.5px var(--font-mono,monospace);text-align:right;color:var(--text-dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.eco-v small{display:block;font:500 9.5px Inter,system-ui,sans-serif;color:var(--text-faint);text-transform:uppercase;letter-spacing:.05em;}
+.eco-ev.past{opacity:.42;}
+.eco-ev.next{background:linear-gradient(90deg,var(--danger-dim),transparent 75%);}
+.eco-ev.next .eco-tm{color:var(--danger);}
+.eco-imp{display:inline-flex;gap:2px;align-items:flex-end;height:12px;}
+.eco-imp i{width:4px;border-radius:1px;background:var(--surface-3);}
+.eco-imp i:nth-child(1){height:6px;} .eco-imp i:nth-child(2){height:9px;} .eco-imp i:nth-child(3){height:12px;}
+.eco-imp-low i.on{background:var(--text-faint);} .eco-imp-medium i.on{background:var(--dm-yellow);} .eco-imp-high i.on{background:var(--danger);}
+.eco-msg{padding:18px 16px;color:var(--text-dim);font-size:12.5px;}
+.eco-foot{display:flex;justify-content:space-between;gap:10px;padding:8px 16px;font-size:10.5px;color:var(--text-faint);border-top:1px solid var(--border);}
 /* Menu réduit en barre d'icônes (12/12/2026) */
 .topbar-left{display:flex;align-items:center;gap:12px;min-width:0;}
 .nav-rail-btn{width:34px;height:34px;flex-shrink:0;border-radius:9px;border:1px solid var(--border);background:var(--surface);color:var(--text-dim);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:color .15s,border-color .15s;}
@@ -4350,6 +4510,7 @@ const ICONS = {
   target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>',
   grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
   hourglass: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 21h12"/><path d="M7 3c0 4.5 5 6 5 9s-5 4.5-5 9"/><path d="M17 3c0 4.5-5 6-5 9s5 4.5 5 9"/></svg>',
+  route: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.2"/><path d="M8.2 18H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/><path d="M17 2l2 2-2 2"/></svg>',
   community: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="7.5" r="2.8"/><path d="M7 19.5c0-3 2.2-5.2 5-5.2s5 2.2 5 5.2"/><circle cx="5" cy="10" r="2.1"/><path d="M1.8 18.5c0-2.3 1.4-4 3.4-4.2"/><circle cx="19" cy="10" r="2.1"/><path d="M22.2 18.5c0-2.3-1.4-4-3.4-4.2"/></svg>',
   users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c0-3.5 2.9-6 6.5-6s6.5 2.5 6.5 6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.2c2.8.3 4.9 2.5 4.9 5.8"/></svg>',
   building: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 8h1M14 8h1M9 12h1M14 12h1M9 16h1M14 16h1"/></svg>',
@@ -4471,11 +4632,12 @@ const TABLES = ['traders','propfirms','accounts','payouts','account_notes','yt_s
 // via loadDashboardLayout() dès la construction de l'objet state (sinon TDZ sur ce const).
 // Modules de pilotage (22/11/2026) : déclarés ici car la disposition du Dashboard est chargée dès l'initialisation de state.
 const PILOT_WIDGET_IDS = ['pilotRisk','pilotPayout','pilotSession','pilotPlan','pilotProgress','pilotKpis'];
-const PILOT_DEFAULT_SIZES = { pilotRisk:'lg', pilotPayout:'md', pilotSession:'md', pilotPlan:'md', pilotProgress:'lg', pilotKpis:'lg', weekCard:'md' };
+const PILOT_DEFAULT_SIZES = { pilotRisk:'lg', pilotPayout:'md', pilotSession:'md', pilotPlan:'md', pilotProgress:'lg', pilotKpis:'lg', weekCard:'md', ecoCal:'md' };
 const DASHBOARD_WIDGETS = [
   { id:'pilotRisk',      label:'Alertes de risque', pilot:true },
   { id:'pilotPayout',    label:'Prochain payout', pilot:true },
   { id:'pilotSession',   label:'P&L du jour', pilot:true },
+  { id:'ecoCal',         label:'Annonces éco' },
   { id:'pilotPlan',      label:'Payouts du mois', pilot:true },
   { id:'pilotProgress',  label:'Courbe des payouts', pilot:true },
   { id:'pilotKpis',      label:'KPI du mois', pilot:true },
@@ -4497,6 +4659,15 @@ const DASHBOARD_WIDGETS = [
   { id:'lastSession',    label:'Dernière session de trading' },
 ];
 
+// Vues fournies du Dashboard (12/12/2026) — voir dashSwitchView().
+const DASH_PRESETS = [
+  { id:'preset:seance', name:'Ma séance', desc:'Risque, P&L du jour, annonces éco, prochain payout',
+    show:['pilotRisk','pilotSession','ecoCal','pilotPayout','pnlCal','lastSession'],
+    sizes:{ pilotRisk:'lg', pilotSession:'md', ecoCal:'md', pilotPayout:'md', pnlCal:'md', lastSession:'md' } },
+  { id:'preset:mois', name:'Mon mois', desc:'Payouts, KPI, récap du mois, calendrier, cash flow',
+    show:['pilotPlan','monthRecap','pilotKpis','weekCard','pnlCal','chart','recentPayouts','propfirmSplit'],
+    sizes:{ pilotPlan:'md', monthRecap:'md', pilotKpis:'lg', weekCard:'md', pnlCal:'md', chart:'lg', recentPayouts:'md', propfirmSplit:'md' } },
+];
 const DEFAULT_ACCOUNT_STATUS_FILTER = ['ACTIF'];
 const state = {
   route: 'dashboard',
@@ -4912,7 +5083,7 @@ async function saveAppSettings(successMessage){
 }
 // Pages qu'un admin peut masquer pour les autres utilisateurs (Dashboard et Admin restent
 // toujours accessibles, pour ne jamais se retrouver bloqué hors de l'application).
-const HIDEABLE_PAGE_IDS = ['traders','propfirms','accounts','radar','calendrier','accounting','bilan','fiscalite','frais-generaux','sessions','meteo','comparatif','changelog','subscription','aide-centre','manuel','confidentialite','mentions-legales','cgv'];
+const HIDEABLE_PAGE_IDS = ['traders','propfirms','accounts','radar','calendrier','accounting','bilan','fiscalite','frais-generaux','sessions','meteo','analyse','comparatif','changelog','subscription','aide-centre','manuel','confidentialite','mentions-legales','cgv'];
 // Coupe-circuit spécifique au module Fiscalité (ex: migration prod pas encore terminée/validée
 // sur la vraie base — voir claude/migration-prod.md et claude/module-fiscalite.md) : réutilise le
 // même mécanisme que "Gestion des pages" (Admin > Gestion des pages > Fiscalité), mais un admin
@@ -10325,6 +10496,7 @@ const BASE_NAV = [
   { id:'plan-seance', label:'Plan de session', icon:'sheet' },
   { id:'cockpit', label:'Cockpit live', icon:'play' },
   { id:'seance-methode', label:'Méthode de séance', icon:'gear' },
+  { id:'analyse', label:'Analyse prop', icon:'route' },
   { id:'comparatif', label:'Comparatif', icon:'barChart' },
   { id:'changelog', label:'Nouveautés', icon:'sparkles' },
   { id:'subscription', label:'Abonnement', icon:'wallet' },
@@ -10371,7 +10543,7 @@ function getNav(){
 const NAV_GROUPS = [
   // icon / color (26/11/2026, piste C de la maquette « Menu de gauche ») : tête de groupe en carte.
   { id:'comptes',    label:'Comptes',      items:['accounts','radar','calendrier','catalogue','traders','propfirms'], icon:'card', color:'#3ED6B5' },
-  { id:'perf',       label:'Performance',  items:['rentabilite','comparatif','bilan'], icon:'barChart', color:'#6FA8FF' },
+  { id:'perf',       label:'Performance',  items:['rentabilite','analyse','comparatif','bilan'], icon:'barChart', color:'#6FA8FF' },
   { id:'finance',    label:'Comptabilit\u00e9', items:['accounting','frais-generaux','fiscalite'], icon:'receipt', color:'#D9A65A' },
   { id:'trading',    label:'Trading',      items:['sessions','meteo','plan-seance','cockpit'], icon:'bolt', color:'#B6A6FF' },
   { id:'communaute', flat:true,            items:['ecole'] },
@@ -10467,6 +10639,8 @@ function normalizeDashboardLayout(parsed){
   if(!order.includes('pnlCal')){ const lastPilot = Math.max(-1, ...PILOT_WIDGET_IDS.map(id=>order.indexOf(id))); order.splice(lastPilot + 1, 0, 'pnlCal'); }
   // Ma semaine (08/12/2026) : juste après le calendrier P&L.
   if(!order.includes('weekCard')) order.splice(order.indexOf('pnlCal') + 1, 0, 'weekCard');
+  // Annonces éco (12/12/2026) : juste après le P&L du jour.
+  if(!order.includes('ecoCal')){ const i = order.indexOf('pilotSession'); order.splice(i >= 0 ? i + 1 : 0, 0, 'ecoCal'); }
   defaultOrder.forEach(id=>{ if(!order.includes(id)) order.push(id); });
   const hidden = Array.isArray(parsed.hidden) ? parsed.hidden.filter(id=>known.has(id)) : [];
   const rawSizes = (parsed.sizes && typeof parsed.sizes==='object') ? parsed.sizes : {};
@@ -10484,13 +10658,17 @@ function normalizeDashboardLayout(parsed){
     pay: rawChartSeries.pay !== false,
     net: rawChartSeries.net !== false,
   };
-  return { order, hidden, sizes, collapsed, chartSeries };
+  // Vues nommées (12/12/2026) : gardées telles quelles, chaque vue normalisée à son tour.
+  const views = Array.isArray(parsed.views) ? parsed.views.filter(v=>v && v.id && v.name && v.layout).map(v=>({ id:String(v.id), name:String(v.name).slice(0,40), layout: dashLayoutFields(normalizeDashboardLayout(v.layout) || defaultDashboardLayout()) })) : [];
+  const okId = id => id && (String(id).startsWith('preset:') ? DASH_PRESETS.some(p=>p.id === id) : views.some(v=>v.id === id));
+  const eco = (parsed.eco && typeof parsed.eco === 'object' && Array.isArray(parsed.eco.curs)) ? { curs: parsed.eco.curs.map(String).slice(0, 12), imp: ['all','mh','h'].includes(parsed.eco.imp) ? parsed.eco.imp : 'mh', tab: parsed.eco.tab === 'week' ? 'week' : 'today' } : undefined;
+  return { order, hidden, sizes, collapsed, chartSeries, eco, views, activeView: okId(parsed.activeView) ? parsed.activeView : null, defaultView: okId(parsed.defaultView) ? parsed.defaultView : null };
 }
 function defaultDashboardLayout(){
   const defaultOrder = DASHBOARD_WIDGETS.map(w=>w.id);
   const sizes = {}, collapsed = {};
   defaultOrder.forEach(id=>{ sizes[id]=PILOT_DEFAULT_SIZES[id] || 'lg'; collapsed[id]=false; });
-  return { order: defaultOrder, hidden: [], sizes, collapsed, chartSeries: { exp:true, pay:true, net:true } };
+  return { order: defaultOrder, hidden: [], sizes, collapsed, chartSeries: { exp:true, pay:true, net:true }, views: [], activeView: null, defaultView: null };
 }
 function loadDashboardLayout(){
   try{
@@ -10500,6 +10678,13 @@ function loadDashboardLayout(){
   return defaultDashboardLayout();
 }
 function saveDashboardLayout(){
+  // Mode Modifier : rien n'est enregistré avant « Enregistrer » (Annuler revient à l'état d'avant).
+  if(state.dashEdit) return;
+  // La vue en cours (si c'est une vue à soi) suit la disposition affichée.
+  const dl = state.dashboardLayout;
+  if(dl && Array.isArray(dl.views) && dl.activeView && !String(dl.activeView).startsWith('preset:')){
+    const v = dl.views.find(x=>x.id === dl.activeView); if(v) v.layout = dashLayoutFields(dl);
+  }
   try{ localStorage.setItem(DASHBOARD_LAYOUT_KEY, JSON.stringify(state.dashboardLayout)); }catch(e){}
   // Sauvegarde côté compte, best-effort : si la colonne "dashboard_layout" n'existe pas encore
   // dans Supabase (migration SQL non appliquée), l'erreur est journalisée sans bloquer l'app —
@@ -10523,7 +10708,157 @@ async function syncDashboardLayoutFromProfile(){
   } else {
     saveDashboardLayout();
   }
+  // Vues (12/12/2026) : création de « Ma disposition » à la première visite, puis vue par défaut à la connexion.
+  const created = dashEnsureViews();
+  const l = state.dashboardLayout;
+  if(l.defaultView && l.defaultView !== l.activeView && dashViewById(l.defaultView)) dashSwitchView(l.defaultView, true);
+  if(created || l.defaultView) saveDashboardLayout();
 }
+/* ============================================================
+   DASHBOARD — VUES NOMMÉES ET MODE MODIFIER (12/12/2026, demande de Mickael)
+   Les vues sont rangées dans profiles.dashboard_layout (même colonne qu'avant, pas de migration) :
+   { ...disposition en cours, views:[{id,name,layout}], activeView, defaultView }.
+   Deux vues fournies (preset:*) : on les applique telles quelles, on les copie pour les modifier.
+   Mode Modifier : glisser-déposer, tailles, masquer ; rien n'est enregistré avant « Enregistrer ».
+   Maquette : planche Dashboard.dc.html.
+============================================================ */
+function dashLayoutFields(l){
+  return JSON.parse(JSON.stringify({ order:l.order || [], hidden:l.hidden || [], sizes:l.sizes || {}, collapsed:l.collapsed || {}, chartSeries:l.chartSeries || { exp:true, pay:true, net:true } }));
+}
+function dashPresetLayout(p){
+  const all = DASHBOARD_WIDGETS.map(w=>w.id);
+  const order = [...p.show, ...all.filter(id=>!p.show.includes(id))];
+  const sizes = {}, collapsed = {};
+  order.forEach(id=>{ sizes[id] = p.sizes[id] || PILOT_DEFAULT_SIZES[id] || 'lg'; collapsed[id] = false; });
+  return { order, hidden: all.filter(id=>!p.show.includes(id)), sizes, collapsed, chartSeries:{ exp:true, pay:true, net:true } };
+}
+function dashViews(){ const l = state.dashboardLayout; if(!Array.isArray(l.views)) l.views = []; return l.views; }
+function dashIsPreset(id){ return String(id || '').startsWith('preset:'); }
+function dashViewById(id){ return dashIsPreset(id) ? DASH_PRESETS.find(p=>p.id === id) : dashViews().find(v=>v.id === id); }
+function dashActiveName(){ const v = dashViewById(state.dashboardLayout.activeView); return v ? v.name : 'Ma disposition'; }
+function dashNewId(){ return 'v' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+// Première visite avec cette version : la disposition actuelle devient la vue « Ma disposition ».
+function dashEnsureViews(){
+  const l = state.dashboardLayout;
+  if(dashViews().length) { if(!l.activeView || !dashViewById(l.activeView)) l.activeView = l.views[0].id; return false; }
+  const id = dashNewId();
+  l.views.push({ id, name:'Ma disposition', layout: dashLayoutFields(l) });
+  l.activeView = id; if(!l.defaultView) l.defaultView = id;
+  return true;
+}
+function dashSwitchView(id, silent){
+  const v = dashViewById(id); if(!v) return;
+  const l = state.dashboardLayout;
+  const fields = dashIsPreset(id) ? dashPresetLayout(v) : (normalizeDashboardLayout(v.layout) || defaultDashboardLayout());
+  Object.assign(l, dashLayoutFields(fields));
+  l.activeView = id;
+  state.dashViewMenu = false;
+  if(!silent){ saveDashboardLayout(); renderView(); }
+}
+function dashEditStart(){ state.dashViewMenu = false; state.dashEdit = { snap: JSON.parse(JSON.stringify(state.dashboardLayout)) }; renderView(); }
+function dashEditCancel(){ if(state.dashEdit) state.dashboardLayout = state.dashEdit.snap; state.dashEdit = null; renderView(); }
+function dashEditSave(){
+  if(dashIsPreset(state.dashboardLayout.activeView)){ dashSaveAsModal(); return; }
+  state.dashEdit = null; saveDashboardLayout(); renderView();
+  showToast(`Vue « ${dashActiveName()} » enregistrée.`);
+}
+function dashNameTaken(name, exceptId){ return dashViews().some(v=>v.id !== exceptId && v.name.trim().toLowerCase() === name.trim().toLowerCase()); }
+function dashSaveAsModal(){
+  state.dashViewMenu = false;
+  const base = dashActiveName();
+  openModal({
+    title:'Enregistrer sous une nouvelle vue',
+    bodyHtml:`<div class="field"><label for="dv-name">Nom de la vue</label><input id="dv-name" maxlength="40" value="${escapeHtml(dashIsPreset(state.dashboardLayout.activeView) ? base : base + ' (copie)')}"/></div>
+      <label class="dv-chk"><input type="checkbox" id="dv-default"/> L’ouvrir à la connexion</label>
+      <div class="field-hint" style="margin-top:10px;">La disposition affichée (ordre, tailles, widgets masqués) est copiée dans la nouvelle vue. Tu pourras la renommer ou la supprimer depuis le menu des vues.</div>`,
+    footHtml:`<button class="btn btn-outline" onclick="closeModal()">Annuler</button><button class="btn btn-primary" id="dv-ok">Créer la vue</button>`,
+    onMount(){
+      const inp = document.getElementById('dv-name'); inp.focus(); inp.select();
+      const go = ()=>{
+        const name = inp.value.trim();
+        if(!name){ showToast('Donne un nom à la vue.', 'danger'); return; }
+        if(dashNameTaken(name)){ showToast('Tu as déjà une vue avec ce nom.', 'danger'); return; }
+        const l = state.dashboardLayout, id = dashNewId();
+        dashViews().push({ id, name, layout: dashLayoutFields(l) });
+        l.activeView = id;
+        if(document.getElementById('dv-default').checked) l.defaultView = id;
+        state.dashEdit = null; closeModal(); saveDashboardLayout(); renderView();
+        showToast(`Vue « ${name} » créée.`);
+      };
+      document.getElementById('dv-ok').onclick = go;
+      inp.onkeydown = e=>{ if(e.key === 'Enter'){ e.preventDefault(); go(); } };
+    }
+  });
+}
+function dashRenameModal(){
+  state.dashViewMenu = false;
+  const v = dashViewById(state.dashboardLayout.activeView); if(!v || dashIsPreset(v.id)) return;
+  openModal({
+    title:'Renommer la vue',
+    bodyHtml:`<div class="field"><label for="dv-name">Nom de la vue</label><input id="dv-name" maxlength="40" value="${escapeHtml(v.name)}"/></div>`,
+    footHtml:`<button class="btn btn-outline" onclick="closeModal()">Annuler</button><button class="btn btn-primary" id="dv-ok">Renommer</button>`,
+    onMount(){
+      const inp = document.getElementById('dv-name'); inp.focus(); inp.select();
+      const go = ()=>{
+        const name = inp.value.trim();
+        if(!name){ showToast('Donne un nom à la vue.', 'danger'); return; }
+        if(dashNameTaken(name, v.id)){ showToast('Tu as déjà une vue avec ce nom.', 'danger'); return; }
+        v.name = name; closeModal(); saveDashboardLayout(); renderView();
+      };
+      document.getElementById('dv-ok').onclick = go;
+      inp.onkeydown = e=>{ if(e.key === 'Enter'){ e.preventDefault(); go(); } };
+    }
+  });
+}
+function dashDeleteView(){
+  state.dashViewMenu = false;
+  const l = state.dashboardLayout, v = dashViewById(l.activeView);
+  if(!v || dashIsPreset(v.id)) return;
+  if(dashViews().length < 2){ showToast('Garde au moins une vue à toi : crée-en une autre avant de supprimer celle-ci.', 'danger'); renderView(); return; }
+  confirmModal(`Supprimer la vue « ${escapeHtml(v.name)} » ? Les widgets eux-mêmes ne sont pas touchés.`, ()=>{
+    l.views = dashViews().filter(x=>x.id !== v.id);
+    const next = (l.defaultView && l.defaultView !== v.id && dashViewById(l.defaultView)) ? l.defaultView : l.views[0].id;
+    if(l.defaultView === v.id) l.defaultView = l.views[0].id;
+    dashSwitchView(next);
+  });
+}
+function dashSetDefault(){
+  state.dashViewMenu = false;
+  const l = state.dashboardLayout; l.defaultView = l.activeView;
+  saveDashboardLayout(); renderView();
+  showToast(`« ${dashActiveName()} » s’ouvrira à la connexion.`);
+}
+function dashToggleViewMenu(e){ if(e) e.stopPropagation(); state.dashViewMenu = !state.dashViewMenu; renderView(); }
+document.addEventListener('click', (e)=>{
+  if(state.dashViewMenu && !e.target.closest('.dv-wrap')){ state.dashViewMenu = false; if(state.route === 'dashboard') renderView(); }
+});
+document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape' && state.dashViewMenu){ state.dashViewMenu = false; if(state.route === 'dashboard') renderView(); } });
+function dashViewSwitcherHtml(){
+  const l = state.dashboardLayout, act = l.activeView, isPre = dashIsPreset(act);
+  const count = v => { const f = dashIsPreset(v.id) ? dashPresetLayout(v) : (v.layout || {}); return (f.order || []).filter(id=>!(f.hidden || []).includes(id)).length; };
+  const item = (v, extra) => `<button type="button" class="dv-item ${v.id === act ? 'on' : ''}" onclick="dashSwitchView('${escapeHtml(v.id)}')"><span class="dv-ck">${v.id === act ? icon('check') : ''}</span><span class="dv-n">${escapeHtml(v.name)}<small>${extra}</small></span>${l.defaultView === v.id ? '<span class="dv-def">Par défaut</span>' : ''}</button>`;
+  const menu = !state.dashViewMenu ? '' : `<div class="dv-menu" role="menu">
+    <div class="dv-h">Mes vues</div>
+    ${dashViews().map(v=>item(v, `${count(v)} widgets`)).join('')}
+    <div class="dv-sep"></div><div class="dv-h">Vues fournies</div>
+    ${DASH_PRESETS.map(p=>item(p, escapeHtml(p.desc))).join('')}
+    <div class="dv-sep"></div>
+    <button type="button" class="dv-item dv-act" onclick="dashSaveAsModal()"><span class="dv-ck">${icon('plus')}</span><span class="dv-n">${isPre ? 'Copier cette vue pour la modifier…' : 'Enregistrer sous une nouvelle vue…'}</span></button>
+    ${isPre ? '' : `<button type="button" class="dv-item dv-act" onclick="dashRenameModal()"><span class="dv-ck">${icon('edit')}</span><span class="dv-n">Renommer « ${escapeHtml(dashActiveName())} »</span></button>`}
+    ${l.defaultView === act ? '' : `<button type="button" class="dv-item dv-act" onclick="dashSetDefault()"><span class="dv-ck dv-star">★</span><span class="dv-n">Ouvrir cette vue à la connexion</span></button>`}
+    ${isPre ? '' : `<button type="button" class="dv-item dv-act dv-del" onclick="dashDeleteView()"><span class="dv-ck">${icon('trash')}</span><span class="dv-n">Supprimer « ${escapeHtml(dashActiveName())} »</span></button>`}
+  </div>`;
+  return `<div class="dv-wrap"><button type="button" class="filter-action-btn dv-btn" onclick="dashToggleViewMenu(event)" aria-haspopup="menu" aria-expanded="${!!state.dashViewMenu}" title="Changer de vue">${icon('layout')}<span class="dv-lab">Vue</span><b>${escapeHtml(dashActiveName())}</b>${l.defaultView === act ? '<span class="dv-star" title="Ouverte à la connexion">★</span>' : ''}${icon('chevDown')}</button>${menu}</div>`;
+}
+function dashEditBarHtml(){
+  const isPre = dashIsPreset(state.dashboardLayout.activeView);
+  return `<div class="dv-editbar"><span class="dv-et">${icon('edit')}Mode Modifier</span><span class="dv-ed">Attrape un widget par sa poignée ⋮⋮ pour le déplacer · S / M / L change sa taille · la croix le masque.${isPre ? ' Vue fournie : enregistre-la sous un nouveau nom.' : ''}</span>
+    <button type="button" class="btn btn-ghost btn-sm" onclick="openDashboardCustomizeModal()">${icon('plus')}Ajouter un widget</button>
+    <button type="button" class="btn btn-ghost btn-sm" onclick="dashEditCancel()">Annuler</button>
+    ${isPre ? '' : `<button type="button" class="btn btn-outline btn-sm" onclick="dashSaveAsModal()">Enregistrer sous…</button>`}
+    <button type="button" class="btn btn-primary btn-sm" onclick="dashEditSave()">${isPre ? 'Enregistrer sous…' : `Enregistrer « ${escapeHtml(dashActiveName())} »`}</button></div>`;
+}
+
 function openDashboardCustomizeModal(){
   const layout = state.dashboardLayout;
   if(!layout.sizes) layout.sizes = {};
@@ -10623,7 +10958,7 @@ function openDashboardCustomizeModal(){
       document.getElementById('dlw-reset').onclick = ()=>{
         const sizes = {}, collapsed = {};
         DASHBOARD_WIDGETS.forEach(w=>{ sizes[w.id]='lg'; collapsed[w.id]=false; });
-        state.dashboardLayout = { order: DASHBOARD_WIDGETS.map(w=>w.id), hidden: [], sizes, collapsed, chartSeries: { exp:true, pay:true, net:true } };
+        Object.assign(state.dashboardLayout, { order: DASHBOARD_WIDGETS.map(w=>w.id), hidden: [], sizes, collapsed, chartSeries: { exp:true, pay:true, net:true } });
         saveDashboardLayout();
         openDashboardCustomizeModal();
       };
@@ -10923,6 +11258,7 @@ function topbarSub(){
     accounting: 'Dépenses, mensualités et payouts',
     bilan: 'Cartes visuelles mensuelles, par trader et par propfirm',
     sessions: 'Journal de trading — replay, notes et performance de chaque session',
+    analyse: 'Est-ce que je vais être payé, et quand ? Tes comptes lus avec les règles de leur prop firm',
     comparatif: 'Performance comparée des PropFirms',
     rentabilite: 'Ce que tu as vraiment gagné, toutes dépenses comprises',
     coach: 'Où tu perds de l’argent et quoi changer ce mois-ci',
@@ -12059,6 +12395,7 @@ function renderView(){
   else if(state.route==='fiscalite') el.innerHTML = perms().canFiscalite ? viewFiscalite() : lockedFeatureView('Le module Fiscalité', 'fiscalite');
   else if(state.route==='frais-generaux') el.innerHTML = perms().canFraisGeneraux ? viewFraisGeneraux() : lockedFeatureView('Les frais généraux', 'frais-generaux');
   else if(state.route==='sessions') el.innerHTML = viewSessions();
+  else if(state.route==='analyse') el.innerHTML = viewAnalyse();
   else if(state.route==='comparatif') el.innerHTML = viewComparatif();
   else if(state.route==='rentabilite') el.innerHTML = viewRentabilite();
   else if(state.route==='coach') el.innerHTML = viewCoach();
@@ -15990,8 +16327,10 @@ function viewDashboard(){
       ${dateRangeFilterHtml('fd-date', f)}
       <div class="filter-bar-spacer"></div>
       ${(f.trader.length||f.propfirm||f.dateFrom||f.dateTo) ? `<button class="pill-reset" id="fd-clear">Réinitialiser</button>` : ''}
-      <button type="button" class="filter-action-btn" id="dash-customize-btn">${icon('layout')}Personnaliser</button>
-    </div>`;
+      ${dashViewSwitcherHtml()}
+      ${state.dashEdit ? '' : `<button type="button" class="filter-action-btn" id="dash-edit-btn">${icon('edit')}Modifier</button>`}
+    </div>
+    ${state.dashEdit ? dashEditBarHtml() : ''}`;
 
   // Assemblage des widgets selon la disposition personnalisée (state.dashboardLayout) — chaque widget
   // est un bloc HTML autonome ; l'ordre et la visibilité sont pilotés par la modale "Personnaliser".
@@ -16117,6 +16456,7 @@ function viewDashboard(){
     weekCard: dashboardWeekCardWidgetHtml(),
     calendar: perms().canCalendar ? dashboardCalendarWidgetHtml(f, accIds) : lockedWidgetInline('Le calendrier'),
     monthRecap: dashboardMonthRecapWidgetHtml(allExpensesUnfiltered, payoutsUnfiltered),
+    ecoCal: ecoWidgetHtml(),
     recentPayouts: dashboardRecentPayoutsWidgetHtml(payoutsUnfiltered),
     upcoming: dashboardUpcomingWidgetHtml(accountsF),
     lastSession: dashboardLastSessionWidgetHtml(f, dashRestricted ? new Set(myTraders.map(t=>t.id)) : null),
@@ -16124,7 +16464,10 @@ function viewDashboard(){
   const visibleOrder = state.dashboardLayout.order.filter(id=>!state.dashboardLayout.hidden.includes(id) && widgetHtml[id]!==undefined);
   const dlSizes = state.dashboardLayout.sizes || {};
   const DASH_SIZE_LABELS = { sm:'Petit', md:'Moyen', lg:'Pleine largeur' };
-  const widgetsOut = `<div class="dash-grid">${visibleOrder.map((id,i)=>{
+  const dashEditing = !!state.dashEdit;
+  const hiddenAvail = dashEditing ? state.dashboardLayout.order.filter(id=>state.dashboardLayout.hidden.includes(id) && widgetHtml[id]!==undefined) : [];
+  const hiddenOut = hiddenAvail.length ? `<div class="dash-widget dash-widget-off"><div class="panel dash-off-card"><b>Masqués dans cette vue</b><span>Clique sur un widget pour le réafficher à la fin du Dashboard.</span><div class="dash-off-list">${hiddenAvail.map(id=>{ const w = DASHBOARD_WIDGETS.find(x=>x.id===id); return `<button type="button" class="btn btn-outline btn-sm" data-dw-show="${id}">${icon('plus')}${escapeHtml(w ? w.label : id)}</button>`; }).join('')}</div></div></div>` : '';
+  const widgetsOut = `<div class="dash-grid${dashEditing ? ' is-editing' : ''}">${visibleOrder.map((id,i)=>{
     const size = ['sm','md'].includes(dlSizes[id]) ? dlSizes[id] : 'lg';
     const sizeBtns = ['sm','md','lg'].map(s=>`<button type="button" class="dlw-size-btn ${s===size?'active':''}" data-dw-size="${id}" data-dw-size-val="${s}" title="${DASH_SIZE_LABELS[s]}">${s.toUpperCase()}</button>`).join('');
     return `<div class="dash-widget${size!=='lg'?` dash-widget-${size}`:''}" data-dash-widget="${id}">
@@ -16135,11 +16478,11 @@ function viewDashboard(){
           <button type="button" class="btn btn-ghost btn-sm dash-widget-arrow" data-dw-down="${id}" ${i===visibleOrder.length-1?'disabled':''} title="Descendre">${icon('arrowDown')}</button>
         </div>
         <div class="dlw-size-select dash-widget-sizes">${sizeBtns}</div>
-        <button type="button" class="btn btn-ghost btn-sm dash-widget-close" data-dw-hide="${id}" title="Masquer ce module (réaffichable dans « Personnaliser »)" aria-label="Masquer ce module">${icon('x')}</button>
+        <button type="button" class="btn btn-ghost btn-sm dash-widget-close" data-dw-hide="${id}" title="Masquer ce module dans cette vue" aria-label="Masquer ce module">${icon('x')}</button>
       </div>
       ${widgetHtml[id]}
     </div>`;
-  }).join('')}</div>`;
+  }).join('')}${hiddenOut}</div>`;
 
   return `
     ${!perms().isPremium ? `
@@ -17144,6 +17487,340 @@ function sortComparatifRows(rows, sortKey, sortDir){
     return (va - vb) * mul;
   });
 }
+/* ============================================================
+   ANALYSE PROP (12/12/2026) — Performance › Analyse prop
+   « Est-ce que je vais être payé, et quand ? » : chaque compte lu avec les règles de sa prop firm
+   (payoutStatus, catalogue), le rendement des challenges par firme, et l'usage du drawdown.
+   Aperçu gratuit (bandeau), détail Premium. Maquette : planche Analyse.dc.html.
+============================================================ */
+function anpState(){ return state.anp || (state.anp = { firm:'', period:'90', tab:'todo', by:'firm', ddWin:30 }); }
+function anpSet(k, v){ anpState()[k] = v; renderView(); }
+function anpAccounts(){ const s = anpState(); return accountsInScope().filter(a=>!s.firm || String(a.propFirmId) === String(s.firm)); }
+function anpFrom(){ const s = anpState(); if(s.period === 'all') return ''; const d = new Date(); d.setDate(d.getDate() - Number(s.period)); return d.toISOString().slice(0,10); }
+function anpDaysBetween(a, b){ if(!a || !b) return null; return Math.round((new Date(b.slice(0,10)+'T00:00:00') - new Date(a.slice(0,10)+'T00:00:00')) / 86400000); }
+function anpAddSessions(n){ // n séances (jours ouvrés) à partir d'aujourd'hui
+  const d = new Date(); let k = 0;
+  while(k < n){ d.setDate(d.getDate() + 1); const w = d.getDay(); if(w !== 0 && w !== 6) k++; }
+  return d;
+}
+function anpDateLabel(d){ return d.toLocaleDateString('fr-FR', { weekday:'short', day:'numeric', month:'short' }); }
+// Rythme récent d'un compte : moyenne des 15 dernières séances avec P&L (positif seulement).
+function anpPace(accId){
+  const logs = (state.dormancyLogs || []).filter(l=>String(l.accountId) === String(accId) && l.pnl != null && l.pnl !== '' && (l.traded || Number(l.pnl) !== 0))
+    .sort((x,y)=>y.day.localeCompare(x.day)).slice(0, 15);
+  if(logs.length < 3) return null;
+  const m = logs.reduce((s,l)=>s + (Number(l.pnl) || 0), 0) / logs.length;
+  return m > 0 ? m : null;
+}
+// Chemin vers le payout d'un compte : chiffres de chaque condition + estimation du nombre de séances.
+function anpPath(s){
+  const R = s.R || {}, n = s.n, size = accSizeNum(s.a);
+  const buf = ruleBuffer(R, n, size);
+  const minPayout = Number(R.minPayout) || 0;
+  const need = Number(R.minRequestProfit) || (buf + minPayout);
+  const dCond = s.conds.find(c=>c.key === 'days');
+  const minDays = Number(R.minDays) || 0;
+  const q = dCond ? Number(String(dCond.v).split('/')[0]) || 0 : 0;
+  const best = s.days.reduce((m,d)=>Math.max(m, d.pnl), 0);
+  const coh = poAt(R.consistency, n);
+  const cyc = poAt(R.cycleProfit, n);
+  const profit = s.bal != null ? s.bal - s.start : null;
+  let money = 0;
+  if(buf && s.bal != null) money = Math.max(money, s.start + need - s.bal);
+  if(cyc && cyc > 1) money = Math.max(money, cyc - s.profitCycle);
+  if(coh && best > 0) money = Math.max(money, best * 100 / coh - s.profitCycle);
+  const daysLeft = dCond && !dCond.ok ? Math.max(1, minDays - q) : 0;
+  const pace = anpPace(s.a.id);
+  let sessions = null;
+  if(s.state === 'ready') sessions = 0;
+  else if(s.state !== 'input' && !s.maxed){
+    const byMoney = money > 0 ? (pace ? Math.ceil(money / pace) : null) : 0;
+    if(byMoney != null) sessions = Math.max(byMoney, daysLeft);
+  }
+  return { buf, need, minDays, q, best, coh, cyc, profit, money, daysLeft, pace, sessions };
+}
+function anpVerdict(s, p, cur){
+  if(s.state === 'ready') return { cls:'vg', t:`Payout possible : ${pilotMoney(s.amt, cur)}`, d: s.net != null ? `≈ ${pilotMoney(s.net, cur)} reçus après partage.` : 'Tu peux faire ta demande.' };
+  if(s.state === 'input') return { cls:'vn', t:'Solde à saisir', d:'Indique le solde du compte sur sa fiche pour calculer le reste.' };
+  if(s.maxed) return { cls:'vn', t:'Payouts au maximum', d:`La formule autorise ${s.R.maxPayouts} payouts : passage en Live ou fin du compte.` };
+  const cohKo = p.coh && s.profitCycle > 0 && s.conds.some(c=>c.key === 'coh' && c.ok === false);
+  const est = p.sessions != null && p.sessions > 0 ? `≈ ${p.sessions} séance${p.sessions>1?'s':''} au rythme récent (${pilotSigned(p.pace || 0, cur)}/séance), vers le ${anpDateLabel(anpAddSessions(p.sessions)).replace(/\.$/,'')}.` : (p.money > 0 && !p.pace ? 'Pas assez de séances récentes pour estimer une date.' : '');
+  if(cohKo) return { cls:'vw', t:`Cohérence : ${pilotMoney(p.best * 100 / p.coh - s.profitCycle, cur)} à étaler`, d:`Ne dépasse pas ${pilotMoney(p.best, cur)} sur une séance. ${est}` };
+  const first = s.miss.length ? s.miss.slice(0, 2).join(' et ') : 'presque prêt';
+  return { cls: s.state === 'soon' ? 'vg' : 'vn', t: first.charAt(0).toUpperCase() + first.slice(1), d: est || 'Reste à remplir les conditions de ta formule.' };
+}
+function anpBar(fill, cls, marker){ return `<div class="anp-bar"><i class="${cls||''}" style="width:${Math.max(0, Math.min(100, fill)).toFixed(0)}%"></i>${marker != null ? `<u style="left:${Math.max(0, Math.min(100, marker)).toFixed(0)}%"></u>` : ''}</div>`; }
+function anpPathRow(s, cur){
+  const p = anpPath(s), v = anpVerdict(s, p, cur), firm = getFirm(s.a.propFirmId);
+  const dCond = s.conds.find(c=>c.key === 'days');
+  const dayCell = p.minDays ? `<div class="anp-lbl"><span>${escapeHtml(dCond ? dCond.t : '')}</span><b class="${dCond && dCond.ok ? 'ok' : ''}">${p.q}/${p.minDays}</b></div><div class="anp-days">${Array.from({ length: Math.min(p.minDays, 12) }, (_, i)=>`<i class="${i < p.q ? 'on' : ''}"></i>`).join('')}</div>`
+    : `<div class="anp-lbl"><span>Pas de minimum</span><b>—</b></div>`;
+  let balCell;
+  if(s.bal == null) balCell = `<div class="anp-lbl"><span>Solde non synchronisé</span><b>?</b></div>${anpBar(0)}`;
+  else if(p.buf){ const f = p.need > 0 ? (s.bal - s.start) / p.need * 100 : 100; balCell = `<div class="anp-lbl"><span>${pilotMoney(Math.max(0, s.bal - s.start), cur)} sur ${pilotMoney(p.need, cur)}</span><b class="${f >= 100 ? 'ok' : ''}">${f >= 100 ? 'atteint' : Math.max(0, Math.round(f)) + ' %'}</b></div>${anpBar(f, f >= 100 ? '' : 'w')}`; }
+  else balCell = `<div class="anp-lbl"><span>Profit ${pilotSigned(p.profit, cur)} · pas de buffer</span><b class="${p.profit > 0 ? 'ok' : ''}">${p.profit > 0 ? 'ok' : '—'}</b></div>${anpBar(p.profit > 0 ? 100 : 0)}`;
+  let cohCell;
+  if(!p.coh) cohCell = `<div class="anp-lbl"><span>Pas de règle</span><b>—</b></div><div class="anp-bar off"></div>`;
+  else { const pct = s.profitCycle > 0 ? p.best / s.profitCycle * 100 : 0; const ko = s.profitCycle > 0 && pct > p.coh; const near = !ko && pct > p.coh * 0.85;
+    cohCell = `<div class="anp-lbl"><span>${s.profitCycle > 0 ? Math.round(pct) + ' %' : 'Pas de profit'} · max ${p.coh} %</span><b class="${ko ? 'warn' : near ? 'warn' : 'ok'}">${ko ? 'trop haut' : near ? 'limite' : s.profitCycle > 0 ? 'ok' : '—'}</b></div>${anpBar(pct, ko || near ? 'w' : '', p.coh)}`; }
+  return `<button type="button" class="anp-prow" onclick="poOpen('${s.a.id}')" title="Ouvrir la fiche Payout">
+    <span class="anp-acc">${firmLogoHtml(firm, 30)}<span><b>${escapeHtml(firm ? firm.name : '—')} ${acatSizeLabel(accSizeNum(s.a))}</b><small>${escapeHtml(s.a.accountNumber || s.row.program || '')}${s.lastPay ? ' · dernier payout ' + fmtDate(s.lastPay) : ''}</small></span></span>
+    <span class="anp-cond">${dayCell}</span><span class="anp-cond">${balCell}</span><span class="anp-cond">${cohCell}</span>
+    <span class="anp-verdict ${v.cls}"><b>${escapeHtml(v.t)}</b>${escapeHtml(v.d)}</span>
+  </button>`;
+}
+// Rendement des challenges par prop firm (ou par firme et taille) sur la période d'achat choisie.
+function anpYield(accounts, by){
+  const from = anpFrom();
+  const inP = a=>!from || (a.purchaseDate || a.activationDate || '') >= from;
+  const scoped = accounts.filter(inP);
+  const ids = new Set(scoped.map(a=>a.id));
+  const exps = computeAllExpenses().filter(e=>ids.has(e.accountId));
+  const pays = state.payouts.filter(p=>ids.has(p.accountId));
+  const { useEur, currency } = resolveDisplayCurrency([...exps, ...pays]);
+  const val = it=>useEur ? toEur(it.amount, it.fxRateToEur) : Number(it.amount || 0);
+  const payCount = new Map(), firstPay = new Map();
+  state.payouts.filter(p=>p.date).forEach(p=>{ payCount.set(p.accountId, (payCount.get(p.accountId) || 0) + 1); const f = firstPay.get(p.accountId); if(!f || p.date < f) firstPay.set(p.accountId, p.date); });
+  const groups = new Map();
+  scoped.forEach(a=>{ const k = by === 'size' ? a.propFirmId + '|' + accSizeNum(a) : String(a.propFirmId); if(!groups.has(k)) groups.set(k, []); groups.get(k).push(a); });
+  const rows = [...groups.entries()].map(([k, accs])=>{
+    const f = computeFunnelCounts(accs, payCount);
+    const aIds = new Set(accs.map(a=>a.id));
+    const cost = exps.filter(e=>aIds.has(e.accountId)).reduce((s,e)=>s + val(e), 0);
+    const paid = pays.filter(p=>aIds.has(p.accountId)).reduce((s,p)=>s + val(p), 0);
+    const delays = f.paid.map(a=>anpDaysBetween(a.activationDate || a.purchaseDate, firstPay.get(a.id))).filter(d=>d != null && d >= 0);
+    const bought = f.challenges.length + f.fundedDirect.length;
+    return { k, firm:getFirm(accs[0].propFirmId), size: by === 'size' ? accSizeNum(accs[0]) : null, bought, passed: f.passed.length + f.fundedDirect.length, funded: f.funded.length, paidN: f.paid.length,
+      cost, paid, perFunded: f.funded.length ? cost / f.funded.length : null, roi: cost > 0 ? (paid - cost) / cost * 100 : null,
+      delay: delays.length ? Math.round(delays.reduce((s,d)=>s + d, 0) / delays.length) : null, f };
+  }).filter(r=>r.bought > 0).sort((x,y)=>(y.roi == null ? -1e9 : y.roi) - (x.roi == null ? -1e9 : x.roi));
+  const all = computeFunnelCounts(scoped, payCount);
+  const totCost = exps.reduce((s,e)=>s + val(e), 0), totPaid = pays.reduce((s,p)=>s + val(p), 0);
+  const delays = all.paid.map(a=>anpDaysBetween(a.activationDate || a.purchaseDate, firstPay.get(a.id))).filter(d=>d != null && d >= 0);
+  const biggest = pays.reduce((m,p)=>Math.max(m, val(p)), 0);
+  return { rows, cur: currency, all, totCost, totPaid, perFunded: all.funded.length ? totCost / all.funded.length : null,
+    delay: delays.length ? Math.round(delays.reduce((s,d)=>s + d, 0) / delays.length) : null, fastest: delays.length ? Math.min(...delays) : null, biggest };
+}
+// Usage du drawdown : perte de chaque séance en part de la marge du compte (catalogue ou Deltalytix),
+// marge consommée aujourd'hui (Deltalytix), pire séance de la fenêtre.
+function anpDrawdown(accounts, win){
+  const from = (()=>{ const d = new Date(); d.setDate(d.getDate() - win); return d.toISOString().slice(0,10); })();
+  const funded = accounts.filter(a=>(a.type === 'PA' || a.type === 'LIVE') && a.status === 'ACTIF');
+  const rows = [], sessions = new Map();
+  funded.forEach(a=>{
+    const pg = accProgram(a), h = dlxHealthOf(a.id);
+    const dd = (h && h.drawdownTotal > 0 ? Number(h.drawdownTotal) : 0) || (pg && Number((pg.row.rules || {}).ddAmount)) || 0;
+    if(!dd) return;
+    const logs = (state.dormancyLogs || []).filter(l=>String(l.accountId) === String(a.id) && l.day >= from && l.pnl != null && l.pnl !== '' && (l.traded || Number(l.pnl) !== 0)).sort((x,y)=>x.day.localeCompare(y.day));
+    let worst = 0, worstDay = null;
+    logs.forEach((l, i)=>{
+      const loss = Math.max(0, -Number(l.pnl)) / dd * 100;
+      if(loss > worst){ worst = loss; worstDay = l.day; }
+      const prev = i > 0 ? Number(logs[i-1].pnl) : null;
+      const cur = sessions.get(l.day) || { day:l.day, pct:0, afterWin:false, acc:null };
+      if(loss > cur.pct){ cur.pct = loss; cur.afterWin = prev != null && prev > 0; cur.acc = a; }
+      sessions.set(l.day, cur);
+    });
+    const now = h && h.remainingLoss != null && h.drawdownTotal > 0 ? Math.max(0, Math.min(100, 100 - h.remainingLoss / h.drawdownTotal * 100)) : null;
+    rows.push({ a, dd, worst, worstDay, now, n: logs.length });
+  });
+  rows.sort((x,y)=>Math.max(y.worst, y.now || 0) - Math.max(x.worst, x.now || 0));
+  const days = [...sessions.values()].sort((x,y)=>x.day.localeCompare(y.day)).slice(-22);
+  return { rows, days };
+}
+function anpHeroHtml(statuses, y, cur){
+  const paths = statuses.map(s=>({ s, p: anpPath(s) }));
+  const ready = paths.filter(x=>x.s.state === 'ready');
+  const next = ready.sort((a,b)=>(b.s.amt || 0) - (a.s.amt || 0))[0] || paths.filter(x=>x.p.sessions != null && x.p.sessions > 0).sort((a,b)=>a.p.sessions - b.p.sessions)[0];
+  const blockers = { coh:0, bal:0, days:0 };
+  statuses.filter(s=>s.state !== 'ready').forEach(s=>s.conds.filter(c=>c.ok === false).forEach(c=>{ if(c.key === 'coh') blockers.coh++; else if(c.key === 'bal' || c.key === 'cycle') blockers.bal++; else if(c.key === 'days') blockers.days++; }));
+  const bl = [blockers.days ? `${blockers.days} par les jours` : '', blockers.bal ? `${blockers.bal} par le solde` : '', blockers.coh ? `${blockers.coh} par la cohérence` : ''].filter(Boolean).join(', ');
+  const nf = next ? getFirm(next.s.a.propFirmId) : null;
+  const nextV = !next ? '—' : next.s.state === 'ready' ? 'Maintenant' : anpDateLabel(anpAddSessions(next.p.sessions));
+  const nextS = !next ? (statuses.length ? 'Pas assez de séances récentes pour estimer.' : 'Aucun compte funded suivi par le catalogue.') : `<b>${escapeHtml(nf ? nf.name : '')} ${acatSizeLabel(accSizeNum(next.s.a))}</b>${next.s.a.accountNumber ? ' · ' + escapeHtml(next.s.a.accountNumber) : ''}${next.s.state === 'ready' ? ` · jusqu’à ${pilotMoney(next.s.amt, cur)}` : ` · ≈ ${next.p.sessions} séance${next.p.sessions>1?'s':''}`}`;
+  const tot = Math.max(1, Math.min(5, next && next.p.minDays ? next.p.minDays : 5)), on = next ? (next.s.state === 'ready' ? tot : Math.min(tot, next.p.q || Math.round(tot * (next.s.progress || 0)))) : 0;
+  return `<div class="anp-hero">
+    <div class="anp-k next"><div class="t">Prochain payout possible</div><div class="v">${nextV}</div><div class="s">${nextS}</div><div class="anp-tick">${Array.from({ length: tot }, (_, i)=>`<i class="${i < on ? 'on' : ''}"></i>`).join('')}</div></div>
+    <div class="anp-k"><div class="t">Comptes payables maintenant</div><div class="v">${ready.length} <span>/ ${statuses.length} funded</span></div><div class="s">${bl ? 'Bloqués ' + bl : statuses.length ? 'Rien ne bloque' : 'Choisis la formule de tes PA dans leur fiche'}</div></div>
+    <div class="anp-k"><div class="t">Coût d’un compte funded</div><div class="v">${y.perFunded != null ? pilotMoney(y.perFunded, y.cur) : '—'}</div><div class="s">Challenges, activations et frais payés, divisés par les ${y.all.funded.length} compte${y.all.funded.length>1?'s':''} passés funded</div></div>
+    <div class="anp-k"><div class="t">Du funded au 1er payout</div><div class="v">${y.delay != null ? y.delay + ' j' : '—'}</div><div class="s">${y.delay != null ? `En moyenne sur ${y.all.paid.length} compte${y.all.paid.length>1?'s':''}${y.fastest != null ? ' · le plus rapide : ' + y.fastest + ' j' : ''}` : 'Aucun payout encore sur la période'}</div></div>
+  </div>`;
+}
+function viewAnalyse(){
+  const s = anpState();
+  const prem = perms().isPremium;
+  const accounts = anpAccounts();
+  const firms = sortedFirms().filter(f=>accountsInScope().some(a=>String(a.propFirmId) === String(f.id)));
+  const statuses = accounts.map(a=>payoutStatus(a)).filter(x=>x && x.state !== 'norules');
+  const y = anpYield(accounts, s.by);
+  const cur = y.cur;
+  const seg = (key, opts) => `<div class="anp-seg">${opts.map(([v, l])=>`<button type="button" class="${String(s[key]) === String(v) ? 'on' : ''}" onclick="anpSet('${key}', ${typeof v === 'number' ? v : `'${v}'`})">${l}</button>`).join('')}</div>`;
+  const tools = `<div class="anp-tools"><select class="anp-sel" onchange="anpSet('firm', this.value)" aria-label="Prop firm"><option value="">Toutes les prop firms</option>${firms.map(f=>`<option value="${escapeHtml(String(f.id))}" ${String(s.firm) === String(f.id) ? 'selected' : ''}>${escapeHtml(f.name)}</option>`).join('')}</select>
+    <select class="anp-sel" onchange="anpSet('period', this.value)" aria-label="Période des achats"><option value="30" ${s.period==='30'?'selected':''}>Achats des 30 derniers jours</option><option value="90" ${s.period==='90'?'selected':''}>Achats des 90 derniers jours</option><option value="365" ${s.period==='365'?'selected':''}>Achats des 12 derniers mois</option><option value="all" ${s.period==='all'?'selected':''}>Tout l’historique</option></select></div>`;
+  if(!accounts.length) return `${tools}${emptyState('barChart', 'Rien à analyser pour l’instant', 'Ajoute tes comptes, tes achats et tes payouts : cette page te dira où en est chaque compte sur la route du payout.')}`;
+  const hero = anpHeroHtml(statuses, y, cur);
+  if(!prem){
+    return `${tools}${hero}
+      <div class="panel anp-locked"><div class="anp-locked-blur" aria-hidden="true"><div class="anp-prow-fake"></div><div class="anp-prow-fake"></div><div class="anp-prow-fake"></div></div>
+        <div class="anp-locked-in"><span class="badge badge-gold">Premium</span><p>Le détail par compte (ce qu’il te manque pour chaque payout, avec une date estimée), le rendement de tes challenges par prop firm et l’usage de ton drawdown sont inclus dans Premium.</p><button class="btn btn-primary upgrade-cta" onclick="openUpgradeModal('L’Analyse prop')">Essayer Premium</button></div></div>`;
+  }
+  // 1. Chemin vers le payout
+  const rank = x => x.state === 'ready' ? 0 : x.state === 'soon' ? 1 : x.state === 'wait' ? 2 : 3;
+  const ordered = statuses.slice().sort((a,b)=>rank(a) - rank(b) || ((anpPath(a).sessions ?? 999) - (anpPath(b).sessions ?? 999)));
+  const thisMonth = todayISO().slice(0,7);
+  const paidMonth = new Set(state.payouts.filter(p=>p.date && p.date.slice(0,7) === thisMonth).map(p=>String(p.accountId)));
+  const list = s.tab === 'paid' ? ordered.filter(x=>paidMonth.has(String(x.a.id))) : s.tab === 'todo' ? ordered.filter(x=>!x.maxed) : ordered;
+  const noRule = accounts.filter(a=>(a.type === 'PA' || a.type === 'LIVE') && a.status === 'ACTIF').length - statuses.length;
+  const path = `<div class="panel anp-card">
+    <div class="anp-head"><div><h3><span class="anp-dot" style="background:var(--accent)"></span>Chemin vers le payout</h3><p>Chaque compte funded face aux conditions de payout de sa formule (catalogue Contralytix), du plus proche au plus loin. Clique sur un compte pour ouvrir sa fiche.</p></div>${seg('tab', [['todo','À suivre'],['all','Tous'],['paid','Payés ce mois']])}</div>
+    ${list.length ? `<div class="anp-prow anp-phead"><span>Compte</span><span>Jours</span><span>Solde et buffer</span><span>Cohérence (meilleur jour)</span><span>Ce qu’il te manque</span></div>${list.map(x=>anpPathRow(x, 'USD')).join('')}`
+      : `<div class="anp-empty">${s.tab === 'paid' ? 'Aucun payout ce mois-ci sur ces comptes.' : 'Aucun compte funded actif avec une formule du catalogue.'}</div>`}
+    ${noRule > 0 ? `<div class="anp-foot">${noRule} compte${noRule>1?'s':''} funded sans formule du catalogue : choisis-la dans la fiche du compte (champ « Formule ») pour ${noRule>1?'les':'le'} suivre ici.</div>` : ''}
+  </div>`;
+  // 2. Rendement des challenges
+  const best = y.rows.filter(r=>r.roi != null && r.funded > 0)[0], worst = y.rows.filter(r=>r.roi != null && r.funded > 0).slice(-1)[0];
+  const rname = r => escapeHtml((r.firm ? r.firm.name : '—') + (r.size ? ' ' + acatSizeLabel(r.size) : ''));
+  const insight = best && worst && best !== worst
+    ? `Chez <b>${rname(best)}</b>, un compte funded te coûte <b>${pilotMoney(best.perFunded, cur)}</b>${best.roi != null ? ` et ton rendement est de <b>${best.roi > 0 ? '+' : ''}${Math.round(best.roi)} %</b>` : ''}. Chez ${rname(worst)}, il te coûte ${pilotMoney(worst.perFunded, cur)}${worst.paidN ? '' : ' et aucun n’a encore payé'}. <b>Sur cet historique, ta prochaine dépense a plus de chances de rapporter chez ${rname(best)}.</b>`
+    : best ? `Un compte funded chez <b>${rname(best)}</b> te coûte en moyenne <b>${pilotMoney(best.perFunded, cur)}</b>.` : '';
+  const yieldHtml = `<div class="anp-grid2">
+    <div class="panel anp-card">
+      <div class="anp-head"><div><h3><span class="anp-dot" style="background:#6FA8FF"></span>Rendement des challenges</h3><p>De l’achat au premier payout, sur les comptes achetés pendant la période choisie.</p></div>${seg('by', [['firm','Par firme'],['size','Par taille']])}</div>
+      ${y.rows.length ? `<div class="anp-frow anp-fhead"><span>${s.by === 'size' ? 'Firme et taille' : 'Prop firm'}</span><span>Achetés → funded → payés</span><span>Coût / funded</span><span>Rendement</span><span>1er payout</span></div>
+      ${y.rows.map(r=>`<div class="anp-frow"><span class="anp-acc">${firmLogoHtml(r.firm, 26)}<b>${rname(r)}</b></span>
+        <span><span class="anp-fb"><i class="p" style="width:${r.bought ? (r.funded / r.bought * 100).toFixed(0) : 0}%"></i><i class="f" style="width:${r.bought ? (r.paidN / r.bought * 100).toFixed(0) : 0}%"></i></span><span class="anp-fbt">${r.bought} acheté${r.bought>1?'s':''} · <b class="p">${r.funded} funded</b> · <b class="f">${r.paidN} payé${r.paidN>1?'s':''}</b></span></span>
+        <span class="anp-num">${r.perFunded != null ? pilotMoney(r.perFunded, cur) : '—'}<small>${r.funded ? '1 funded pour ' + (r.bought / r.funded).toLocaleString('fr-FR', { maximumFractionDigits:1 }) + ' achat' + (r.bought / r.funded >= 2 ? 's' : '') : 'aucun funded'}</small></span>
+        <span class="anp-num ${r.roi == null ? '' : r.roi >= 0 ? 'pos' : 'neg'}">${r.roi == null ? '—' : (r.roi > 0 ? '+' : '') + Math.round(r.roi) + ' %'}<small>${pilotSigned(r.paid - r.cost, cur)}</small></span>
+        <span class="anp-num">${r.delay != null ? r.delay + ' j' : '—'}</span></div>`).join('')}
+      <div class="anp-legend"><span><i style="background:var(--surface-3)"></i>Achetés</span><span><i style="background:rgba(111,168,255,.55)"></i>Passés funded</span><span><i style="background:rgba(62,214,181,.7)"></i>Au moins un payout</span></div>
+      ${insight ? `<div class="anp-insight">${insight}</div>` : ''}` : `<div class="anp-empty">Aucun achat sur la période. Élargis la période en haut de la page.</div>`}
+    </div>
+    <div class="panel anp-card">
+      <div class="anp-head"><div><h3><span class="anp-dot" style="background:var(--gold)"></span>Tes challenges en chiffres</h3><p>${s.firm ? escapeHtml((getFirm(s.firm) || {}).name || '') : 'Toutes prop firms'} · ${s.period === 'all' ? 'tout l’historique' : s.period === '365' ? '12 derniers mois' : s.period + ' derniers jours'}</p></div></div>
+      <div class="anp-stats">
+        <div><span>Taux de réussite des challenges</span><b>${(y.all.passed.length + y.all.failed.length) ? Math.round(y.all.passed.length / (y.all.passed.length + y.all.failed.length) * 100) + ' %' : '—'}<em>${y.all.passed.length} sur ${y.all.passed.length + y.all.failed.length} terminés</em></b></div>
+        <div><span>Comptes funded qui ont payé</span><b>${y.all.funded.length ? Math.round(y.all.paid.length / y.all.funded.length * 100) + ' %' : '—'}<em>${y.all.paid.length} sur ${y.all.funded.length}</em></b></div>
+        <div><span>Dépensé sur ces comptes</span><b class="neg">${pilotMoney(y.totCost, cur)}</b></div>
+        <div><span>Payouts encaissés sur ces comptes</span><b class="pos">${pilotMoney(y.totPaid, cur)}</b></div>
+        <div><span>Plus gros payout</span><b>${y.biggest ? pilotMoney(y.biggest, cur) : '—'}</b></div>
+        <div><span>Comptes perdus avant le 1er payout</span><b>${y.all.lostBeforePayout.length}</b></div>
+      </div>
+    </div>
+  </div>`;
+  // 3. Usage du drawdown
+  const dd = anpDrawdown(accounts, s.ddWin);
+  const lvl = p => p >= 80 ? 'h4' : p >= 50 ? 'h3' : p >= 25 ? 'h2' : 'h1';
+  const hot = dd.days.filter(d=>d.pct >= 50), hotAfterWin = hot.filter(d=>d.afterWin).length;
+  const worstSes = dd.days.slice().sort((a,b)=>b.pct - a.pct)[0];
+  const ddInsight = !dd.days.length ? '' : hot.length
+    ? `${hot.length} séance${hot.length>1?'s':''} sur ${dd.days.length} où tu as perdu plus de la moitié de ta marge${hotAfterWin ? `, dont <b>${hotAfterWin} juste après une journée gagnante</b>` : ''}. ${worstSes ? `Le ${fmtDate(worstSes.day)}, ${escapeHtml(pilotFirm(worstSes.acc))} a perdu ${Math.round(worstSes.pct)} % de sa marge en une séance.` : ''}`
+    : `Aucune séance n’a coûté plus de la moitié de ta marge sur ${dd.days.length} séances. ${worstSes && worstSes.pct > 0 ? `Ta pire : ${Math.round(worstSes.pct)} % le ${fmtDate(worstSes.day)}.` : ''}`;
+  const ddHtml = `<div class="panel anp-card">
+    <div class="anp-head"><div><h3><span class="anp-dot" style="background:var(--dm-yellow)"></span>Usage du drawdown</h3><p>La perte de chaque séance en part de la marge de drawdown du compte (formule du catalogue ou Deltalytix). Calcul sur le P&amp;L de fin de journée : une séance qui est descendue plus bas avant de remonter n’apparaît pas.</p></div>${seg('ddWin', [[30,'30 jours'],[90,'90 jours']])}</div>
+    ${dd.rows.length ? `<div class="anp-dd">
+      <div><div class="anp-sub">Chaque compte : marge consommée aujourd’hui <span>(Deltalytix)</span> et pire séance</div>
+        ${dd.rows.map(r=>{ const w = Math.max(r.worst, 0), n = r.now; const top = Math.max(w, n || 0); const col = top >= 80 ? 'var(--danger)' : top >= 50 ? 'var(--dm-yellow)' : 'var(--accent)';
+          return `<div class="anp-ddrow"><div><b>${pilotAccName(r.a)}</b><small>marge ${pilotMoney(r.dd, 'USD')}${r.worstDay ? ' · pire le ' + fmtDate(r.worstDay) : ''}</small></div>
+            <div class="anp-gauge"><i style="width:${(n != null ? n : w).toFixed(0)}%;background:${col}"></i>${w > 0 ? `<u style="left:${Math.min(100, w).toFixed(0)}%" title="Pire séance : ${Math.round(w)} %"></u>` : ''}</div>
+            <div class="anp-num" style="color:${col}">${n != null ? Math.round(n) + ' %' : Math.round(w) + ' %'}<small>${n != null ? 'aujourd’hui' : 'pire séance'}</small></div></div>`; }).join('')}</div>
+      <div><div class="anp-sub">Tes ${dd.days.length} dernières séances, tous comptes</div>
+        <div class="anp-heat">${dd.days.map(d=>`<i class="${lvl(d.pct)}" title="${fmtDate(d.day)} · ${Math.round(d.pct)} % de la marge${d.acc ? ' (' + escapeHtml(pilotFirm(d.acc)) + ')' : ''}"></i>`).join('')}</div>
+        <div class="anp-hl"><span>${dd.days.length ? fmtDate(dd.days[0].day) : ''}</span><span><i class="h1"></i>&lt; 25 % <i class="h2"></i>25-50 % <i class="h3"></i>50-80 % <i class="h4"></i>&gt; 80 %</span><span>${dd.days.length ? fmtDate(dd.days[dd.days.length-1].day) : ''}</span></div>
+        ${ddInsight ? `<div class="anp-insight" style="margin:14px 0 0;">${ddInsight}</div>` : ''}</div>
+    </div>` : `<div class="anp-empty">Pas de compte funded actif avec une marge de drawdown connue et des P&amp;L journaliers. La synchro Deltalytix, l’import de relevés ou la saisie du P&amp;L du jour remplissent ce bloc.</div>`}
+  </div>`;
+  return `${tools}${hero}${path}${yieldHtml}${ddHtml}`;
+}
+
+/* ============================================================
+   ANNONCES ÉCO (12/12/2026) — widget du Dashboard, à la place du cadre Investing.com
+   Données : netlify/functions/eco-calendar.js (calendrier ForexFactory de la semaine, mis en cache).
+   Réglages (devises, impact, jour / semaine) gardés sur le profil avec la disposition du Dashboard.
+============================================================ */
+const ECO_IMPACT = { high:{ n:3, l:'Fort' }, medium:{ n:2, l:'Moyen' }, low:{ n:1, l:'Faible' }, holiday:{ n:0, l:'Férié' } };
+function ecoPrefs(){
+  const l = state.dashboardLayout;
+  if(!l.eco || typeof l.eco !== 'object') l.eco = { curs:['USD','EUR'], imp:'mh', tab:'today' };
+  return l.eco;
+}
+function ecoSet(k, v){
+  const p = ecoPrefs();
+  if(k === 'cur'){ p.curs = p.curs.includes(v) ? p.curs.filter(x=>x !== v) : [...p.curs, v]; }
+  else p[k] = v;
+  saveDashboardLayout(); renderView();
+}
+async function ecoLoad(force){
+  const e = state.eco || (state.eco = { events:null, loading:false, error:'', at:0 });
+  if(e.loading) return;
+  if(!force && e.at && Date.now() - e.at < 30 * 60 * 1000) return;
+  e.loading = true;
+  try{
+    const r = await fetch('/.netlify/functions/eco-calendar');
+    const j = await r.json().catch(()=>({}));
+    if(!r.ok) throw new Error(j.error || ('erreur ' + r.status));
+    e.events = Array.isArray(j.events) ? j.events : []; e.error = '';
+  }catch(err){ e.error = 'Calendrier indisponible pour le moment.'; }
+  e.at = Date.now(); e.loading = false;
+  if(state.route === 'dashboard') renderView();
+}
+function ecoParisDay(d){ return d.toLocaleDateString('fr-CA', { timeZone:'Europe/Paris' }); }
+function ecoParisTime(d){ return d.toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit', timeZone:'Europe/Paris' }); }
+function ecoCountdown(at){
+  const m = Math.round((new Date(at) - Date.now()) / 60000);
+  if(m <= 0) return 'maintenant';
+  if(m < 60) return `dans ${m} min`;
+  const h = Math.floor(m / 60), r = m % 60;
+  return `dans ${h} h${r ? ' ' + String(r).padStart(2, '0') : ''}`;
+}
+setInterval(()=>{ document.querySelectorAll('[data-eco-at]').forEach(el=>{ el.textContent = ecoCountdown(el.dataset.ecoAt); }); }, 30000);
+function ecoImpactHtml(imp){ const n = (ECO_IMPACT[imp] || ECO_IMPACT.low).n; return `<span class="eco-imp eco-imp-${imp}" title="Impact ${(ECO_IMPACT[imp] || ECO_IMPACT.low).l.toLowerCase()}"><i class="${n >= 1 ? 'on' : ''}"></i><i class="${n >= 2 ? 'on' : ''}"></i><i class="${n >= 3 ? 'on' : ''}"></i></span>`; }
+function ecoWidgetHtml(){
+  const e = state.eco || {};
+  if(!e.at && !e.loading) setTimeout(()=>ecoLoad(), 0);
+  const p = ecoPrefs();
+  const head = `<div class="panel-head"><div class="section-title" style="display:flex;align-items:center;gap:7px;">${icon('calendar')}Annonces éco</div>
+    <div class="eco-seg"><button type="button" class="${p.tab === 'today' ? 'on' : ''}" onclick="ecoSet('tab','today')">Aujourd’hui</button><button type="button" class="${p.tab === 'week' ? 'on' : ''}" onclick="ecoSet('tab','week')">Semaine</button></div></div>`;
+  if(!e.events){
+    return `<div class="panel eco-w">${head}<div class="panel-body eco-msg">${e.error ? `${escapeHtml(e.error)} <button type="button" class="btn btn-ghost btn-sm" onclick="ecoLoad(true)">Réessayer</button>` : 'Chargement du calendrier…'}</div></div>`;
+  }
+  const curs = [...new Set(e.events.map(x=>x.cur).filter(Boolean))];
+  const order = ['USD','EUR','GBP','JPY','CNY','CAD','AUD','CHF','NZD'];
+  curs.sort((a,b)=>(order.indexOf(a) < 0 ? 99 : order.indexOf(a)) - (order.indexOf(b) < 0 ? 99 : order.indexOf(b)));
+  const minImp = p.imp === 'h' ? 3 : p.imp === 'mh' ? 2 : 0;
+  const today = ecoParisDay(new Date());
+  const now = Date.now();
+  const all = e.events.filter(x=>!p.curs.length || p.curs.includes(x.cur)).filter(x=>p.tab === 'week' || ecoParisDay(new Date(x.at)) === today);
+  const shown = all.filter(x=>(ECO_IMPACT[x.impact] || ECO_IMPACT.low).n >= minImp || (x.impact === 'holiday' && minImp < 3));
+  const hiddenN = all.length - shown.length;
+  const next = shown.find(x=>new Date(x.at).getTime() > now - 60000 && x.impact !== 'holiday');
+  const filters = `<div class="eco-f">${curs.map(c=>`<button type="button" class="eco-cur ${p.curs.includes(c) ? 'on' : ''}" onclick="ecoSet('cur','${escapeHtml(c)}')" aria-pressed="${p.curs.includes(c)}">${escapeHtml(c)}</button>`).join('')}<span style="flex:1"></span>
+    <div class="eco-seg"><button type="button" class="${p.imp === 'all' ? 'on' : ''}" onclick="ecoSet('imp','all')">Tout</button><button type="button" class="${p.imp === 'mh' ? 'on' : ''}" onclick="ecoSet('imp','mh')">Moyen et fort</button><button type="button" class="${p.imp === 'h' ? 'on' : ''}" onclick="ecoSet('imp','h')">Fort</button></div></div>`;
+  let rows = '', lastDay = '';
+  shown.forEach(x=>{
+    const d = new Date(x.at), day = ecoParisDay(d);
+    if(p.tab === 'week' && day !== lastDay){
+      lastDay = day;
+      rows += `<div class="eco-day">${d.toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long', timeZone:'Europe/Paris' })}${day === today ? ' · aujourd’hui' : ''}</div>`;
+    }
+    const past = d.getTime() < now - 60000;
+    const isNext = next === x;
+    const time = x.allDay || x.impact === 'holiday' ? 'Journée' : ecoParisTime(d);
+    rows += `<div class="eco-ev${past ? ' past' : ''}${isNext ? ' next' : ''}${x.impact === 'high' ? ' hi' : ''}">
+      <span class="eco-tm">${time}${isNext ? `<small data-eco-at="${x.at}">${ecoCountdown(x.at)}</small>` : ''}</span>
+      <span class="eco-cc">${escapeHtml(x.cur)}</span>${ecoImpactHtml(x.impact)}
+      <span class="eco-nm" title="${escapeHtml(x.title)}">${escapeHtml(x.title)}</span>
+      <span class="eco-v">${escapeHtml(x.forecast || '—')}<small>Prév.</small></span><span class="eco-v">${escapeHtml(x.previous || '—')}<small>Préc.</small></span>
+    </div>`;
+  });
+  const wd = new Date().toLocaleDateString('fr-FR', { weekday:'long', timeZone:'Europe/Paris' });
+  const empty = `<div class="eco-msg">${p.tab === 'today' && (wd === 'samedi' || wd === 'dimanche') ? 'Week-end : pas d’annonce aujourd’hui. Passe sur « Semaine » pour voir la suivante.' : 'Aucune annonce pour ces filtres.'}</div>`;
+  return `<div class="panel eco-w">${head}${filters}
+    ${p.tab === 'today' && shown.length ? `<div class="eco-day">${new Date().toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long', timeZone:'Europe/Paris' })} · heure de Paris</div>` : ''}
+    <div class="eco-list">${rows || empty}</div>
+    <div class="eco-foot"><span>Calendrier ForexFactory · heure de Paris${e.error ? ' · ' + escapeHtml(e.error) : ''}</span><span>${hiddenN ? `${hiddenN} annonce${hiddenN>1?'s':''} plus faible${hiddenN>1?'s':''} masquée${hiddenN>1?'s':''}` : ''}</span></div>
+  </div>`;
+}
+
 function viewComparatif(){
   if(state.propfirms.length===0){
     return emptyState('barChart','Aucune donnée','Ajoute des PropFirms et des comptes pour voir le comparatif.');
@@ -26450,11 +27127,12 @@ const GD_HELP = {
     actions:[{ icon:'target', label:'Voir le Coach rentabilité', run:"gdCloseHelp();gdGo('coach')" }] },
   dashboard: { manual:'m-dashboard', intro:'Ta vue d’ensemble : ce que tu as dépensé, encaissé et gagné, et ce qui demande ton attention.',
     points:['Les <b>filtres</b> (trader, PropFirm, période) s’appliquent à tous les modules.','<b>Personnaliser</b> : choisis les modules, leur ordre et leur taille (SM, MD, LG). Ta disposition suit ton compte.','Le <b>Net</b> = payouts − dépenses. Le <b>Net global</b> ajoute tes frais généraux.','Les petites flèches ▲▼ comparent à la période précédente.'],
-    actions:[{ icon:'target', label:'Écrire ou modifier mon trading plan', run:"gdCloseHelp();gdGo('mon-plan')", show:()=>pilotageEnabled() },{ icon:'layout', label:'Personnaliser le Dashboard', run:"document.getElementById('dash-customize-btn')&&document.getElementById('dash-customize-btn').click()" },{ icon:'check', label:'Afficher la checklist « Bien démarrer »', run:'gdShowStart()', show:()=>gdStartSteps().some(st=>!st.done) }],
+    actions:[{ icon:'target', label:'Écrire ou modifier mon trading plan', run:"gdCloseHelp();gdGo('mon-plan')", show:()=>pilotageEnabled() },{ icon:'layout', label:'Modifier le Dashboard', run:"gdCloseHelp();dashEditStart()" },{ icon:'check', label:'Afficher la checklist « Bien démarrer »', run:'gdShowStart()', show:()=>gdStartSteps().some(st=>!st.done) }],
     tour:[
       { sel:'.gd-start', title:'Bien démarrer', text:'Les étapes clés pour voir ton vrai résultat. Elles se cochent toutes seules.' },
       { sel:'.filter-bar', title:'Filtres', text:'Trader, PropFirm et période : tout le Dashboard suit ces filtres.' },
-      { sel:'#dash-customize-btn', title:'Personnaliser', text:'Affiche, masque, réordonne et redimensionne les modules. Ta disposition est enregistrée sur ton compte.' },
+      { sel:'.dv-btn', title:'Tes vues', text:'Passe d’une vue à l’autre, crée les tiennes et choisis celle qui s’ouvre à la connexion. Tout est enregistré sur ton compte.' },
+      { sel:'#dash-edit-btn', title:'Modifier', text:'Glisse les modules, change leur taille ou masque-les, puis enregistre ta vue.' },
       { sel:'.dash-grid > *', title:'Tes modules', text:'Chaque module se déplace avec les flèches et change de taille (SM, MD, LG) juste au-dessus.' },
     ] },
   accounts: { manual:'m-comptes', intro:'Le cœur de l’app : chaque compte Challenge, PA et Live, avec ses dépenses, ses payouts et son net.',
@@ -26500,6 +27178,7 @@ const GD_HELP = {
   sessions: { manual:'m-sessions', intro:'Ton journal de séances : replay, notes et évaluation, sans données financières.',
     points:['« Nouvelle session » crée une session et ouvre sa page.'] },
   meteo: { manual:'m-meteo', intro:'Une prépa de séance générée par IA, avec le calendrier économique du jour.', points:['« Nouvelle prépa » génère le brief du jour ; ajoute ton biais dans le champ prévu.'] },
+  analyse: { manual:'m-comparatif', intro:'Où en est chaque compte sur la route du payout, quels challenges te rapportent vraiment, et à quel point tu joues avec ton drawdown.', points:['Clique sur un compte pour ouvrir sa fiche Payout.','Les dates sont estimées au rythme de tes 15 dernières séances.'] },
   comparatif: { manual:'m-comparatif', intro:'Quelle PropFirm te rapporte vraiment ? Réussite, dépenses, payouts et net, côte à côte.', points:['Clique sur un en-tête de colonne pour trier.'] },
   ecole: { manual:'m-ecole', intro:'Le bilan réel d’une cohorte d’élèves, anonyme et consenti, calculé à partir de leurs comptes.', points:['Crée une cohorte, partage le lien d’invitation, publie le bilan.'] },
   fiscalite: { manual:'m-fiscalite', intro:'Tes seuils micro-BNC et tes échéances déclaratives, calculés depuis tes payouts.', points:['Ne remplace pas un expert-comptable : c’est un outil de suivi.'] },
@@ -26839,7 +27518,7 @@ function bindViewEvents(){
         const w = DASHBOARD_WIDGETS.find(x=>x.id===id);
         state.dashboardLayout.hidden = [...new Set([...(state.dashboardLayout.hidden || []), id])];
         saveDashboardLayout(); renderView();
-        showToast(`« ${w ? w.label : 'Module'} » masqué — clique ici pour annuler (ou réaffiche-le dans Personnaliser)`, '', ()=>{
+        showToast(`« ${w ? w.label : 'Module'} » masqué — clique ici pour annuler`, '', ()=>{
           state.dashboardLayout.hidden = (state.dashboardLayout.hidden || []).filter(x=>x!==id);
           saveDashboardLayout(); if(state.route === 'dashboard') renderView();
         });
@@ -26986,8 +27665,15 @@ function bindViewEvents(){
     state.filters.dashboard = {trader:[],propfirm:'',dateFrom:'',dateTo:'',calMonth:'',dateMenuOpen:false,traderMenuOpen:false,pfSplitStatus,pfSplitType};
     setTraderFilterEverywhere([]); renderView();
   };
-  const dashCustomizeBtn = document.getElementById('dash-customize-btn');
-  if(dashCustomizeBtn) dashCustomizeBtn.onclick = openDashboardCustomizeModal;
+  const dashEditBtn = document.getElementById('dash-edit-btn');
+  if(dashEditBtn) dashEditBtn.onclick = dashEditStart;
+  document.querySelectorAll('[data-dw-show]').forEach(b=>b.onclick = (e)=>{
+    e.stopPropagation();
+    const id = b.dataset.dwShow, L = state.dashboardLayout;
+    L.hidden = (L.hidden || []).filter(x=>x!==id);
+    L.order = [...L.order.filter(x=>x!==id && !L.hidden.includes(x)), id, ...L.order.filter(x=>x!==id && L.hidden.includes(x))];
+    renderView();
+  });
   const cashSettingsBtn = document.getElementById('cash-settings-edit');
   if(cashSettingsBtn) cashSettingsBtn.onclick = editCashSettingsModal;
   const cashSettingsBtn2 = document.getElementById('cash-settings-edit-2');
