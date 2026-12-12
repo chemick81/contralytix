@@ -3802,6 +3802,28 @@ html{overflow-x:clip;}
 .cx-tvbox b{color:var(--text);} .cx-tvbox ol{margin:8px 0 0;padding-left:18px;}
 @media (max-width:1000px){ .cx-page{grid-template-columns:1fr;} .cx-empty{grid-template-columns:1fr;} }
 @media (max-width:560px){ .cx-g2,.cx-picks{grid-template-columns:1fr;} }
+
+/* Menu réduit en barre d'icônes (12/12/2026) */
+.topbar-left{display:flex;align-items:center;gap:12px;min-width:0;}
+.nav-rail-btn{width:34px;height:34px;flex-shrink:0;border-radius:9px;border:1px solid var(--border);background:var(--surface);color:var(--text-dim);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:color .15s,border-color .15s;}
+.nav-rail-btn:hover,.nav-rail-btn:focus-visible{color:var(--accent);border-color:rgba(62,214,181,.5);outline:none;}
+.sidebar.is-rail{width:68px;padding:16px 10px 12px;}
+.sidebar.is-rail .brand{justify-content:center;}
+.sidebar.is-rail .brand > div,.sidebar.is-rail .nav-label,.sidebar.is-rail .nav-gc,.sidebar.is-rail .nav-group-chev,.sidebar.is-rail .nav-hidden-badge,.sidebar.is-rail .side-currency,.sidebar.is-rail .legal-foot-links,.sidebar.is-rail .side-meta{display:none !important;}
+.sidebar.is-rail .nav-group-items{display:none !important;}
+.sidebar.is-rail .nav-item{justify-content:center;padding-left:0;padding-right:0;}
+.sidebar.is-rail .nav-group-card{padding:0;}
+.sidebar.is-rail .nav-group-head{justify-content:center;padding:9px 0;}
+.sidebar.is-rail .nav-group-card.has-route .nav-group-head,.sidebar.is-rail .nav-group-head.fly-on{background:color-mix(in srgb,var(--gc) 16%,transparent);border-radius:10px;}
+.sidebar.is-rail .nav-group-card.has-route .nav-gi{color:var(--gc);}
+.sidebar.is-rail .nav-foot > div[data-nav="profil"]{display:none;}
+.sidebar.is-rail .side-tools{flex-direction:column;align-items:center;}
+.nav-flyout{position:fixed;z-index:400;min-width:220px;max-width:280px;background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--gc);border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.45);padding:8px;display:flex;flex-direction:column;gap:2px;}
+.nav-flyout-h{display:flex;align-items:center;gap:8px;padding:6px 8px 8px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gc);}
+.nav-flyout-h .nav-gi svg{width:15px;height:15px;}
+.nav-flyout .nav-item{justify-content:flex-start;}
+@media (max-width:880px){ .nav-rail-btn{display:none;} }
+@media (prefers-reduced-motion:reduce){ .nav-rail-btn{transition:none;} }
 .mp-k{display:flex;flex-direction:column;gap:3px;}
 .mp-detail{margin-top:8px;border:1px solid var(--border);border-radius:10px;background:var(--bg-elev,rgba(255,255,255,.02));}
 .mp-detail summary{cursor:pointer;padding:8px 10px;font-size:12px;font-weight:600;color:var(--text-dim);list-style:none;display:flex;align-items:center;gap:8px;}
@@ -10623,6 +10645,36 @@ function navItemHtml(n){
     ${icon(n.icon)}<span class="nav-label">${n.label}</span>${n.hiddenForOthers?`<span class="nav-label badge badge-slate nav-hidden-badge">${icon('eyeOff')}</span>`:''}${newMsgBadge}${dmBadge}${riskBadge}${iaBadge}
   </div>`;
 }
+// Menu de gauche réductible (12/12/2026) : barre d'icônes de 64 px, sous-menu en panneau flottant au clic,
+// bouton dans la barre du haut. Choix mémorisé dans le navigateur (cx_nav_rail).
+function navRail(){ if(state.navRail === undefined){ try{ state.navRail = localStorage.getItem('cx_nav_rail') === '1'; }catch(e){ state.navRail = false; } } return !!state.navRail; }
+function navRailToggle(){ state.navRail = !navRail(); try{ localStorage.setItem('cx_nav_rail', state.navRail ? '1' : '0'); }catch(e){} navFlyoutClose(); render(); }
+function navFlyoutClose(){ const f = document.getElementById('nav-flyout'); if(f) f.remove(); document.querySelectorAll('.nav-group-head.fly-on').forEach(h=>h.classList.remove('fly-on')); }
+function navFlyoutOpen(gid, head){
+  const g = NAV_GROUPS.find(x=>x.id === gid); if(!g) return;
+  const was = document.getElementById('nav-flyout'); const same = was && was.dataset.gid === gid;
+  navFlyoutClose(); if(same) return;
+  const byId = new Map(getNav().map(n=>[n.id,n]));
+  const items = g.items.map(id=>byId.get(id)).filter(Boolean);
+  const r = head.getBoundingClientRect();
+  const f = document.createElement('div');
+  f.id = 'nav-flyout'; f.className = 'nav-flyout'; f.dataset.gid = gid; f.setAttribute('role','menu');
+  f.style.setProperty('--gc', g.color || 'var(--text-faint)');
+  f.innerHTML = `<div class="nav-flyout-h">${g.icon ? `<span class="nav-gi">${icon(g.icon)}</span>` : ''}<span>${g.label}</span></div>${items.map(navItemHtml).join('')}${g.support ? `<div class="nav-item" role="button" tabindex="0" data-fly-support title="Contacter le support">${icon('mail')}<span class="nav-label">Contacter le support</span></div>` : ''}`;
+  document.body.appendChild(f);
+  const top = Math.max(8, Math.min(r.top - 6, window.innerHeight - f.offsetHeight - 8));
+  f.style.top = top + 'px'; f.style.left = (r.right + 10) + 'px';
+  head.classList.add('fly-on');
+  f.addEventListener('click', (e)=>{
+    const it = e.target.closest('[data-nav]');
+    if(it){ state.route = it.dataset.nav; navFlyoutClose(); render(); return; }
+    if(e.target.closest('[data-fly-support]')){ navFlyoutClose(); const sup = document.getElementById('nav-support'); if(sup) sup.click(); }
+  });
+  const first = f.querySelector('.nav-item'); if(first) first.focus({ preventScroll:true });
+}
+document.addEventListener('click', (e)=>{ const f = document.getElementById('nav-flyout'); if(f && !f.contains(e.target) && !e.target.closest('.nav-group-head')) navFlyoutClose(); });
+document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape' && document.getElementById('nav-flyout')) navFlyoutClose(); });
+window.addEventListener('resize', ()=>navFlyoutClose());
 function renderNavGroups(){
   const nav = getNav();
   const byId = new Map(nav.map(n=>[n.id,n]));
@@ -10644,7 +10696,7 @@ function renderNavGroups(){
       const sup = g.support ? `<div class="nav-item" role="button" tabindex="0" id="nav-support" title="Contacter le support">${icon('mail')}<span class="nav-label">Contacter le support</span></div>` : '';
       html += `
       <div class="nav-group nav-group-open nav-group-card" style="--gc:${g.color || 'var(--text-faint)'}">
-        <div class="nav-group-head nav-group-static">${g.icon ? `<span class="nav-gi">${icon(g.icon)}</span>` : ''}<span class="nav-label nav-gn">${g.label}</span></div>
+        <div class="nav-group-head nav-group-static" data-nav-group="${g.id}" title="${escapeHtml(g.label)}">${g.icon ? `<span class="nav-gi">${icon(g.icon)}</span>` : ''}<span class="nav-label nav-gn">${g.label}</span></div>
         <div class="nav-group-items" style="display:flex;">${items.map(navItemHtml).join('')}${sup}</div>
       </div>`;
       return;
@@ -10655,9 +10707,10 @@ function renderNavGroups(){
     const routeGroup = NAV_GROUPS.find(x=>!x.flat && !x.alwaysOpen && state.navOpenGroups.includes(x.id) && x.items.some(id=>id === state.route || NAV_TAB_PARENT[state.route] === id));
     const firstOpen = NAV_GROUPS.find(x=>!x.flat && !x.alwaysOpen && state.navOpenGroups.includes(x.id) && x.items.some(id=>byId.has(id)));
     const here = isOpen && (routeGroup ? routeGroup.id === g.id : firstOpen && firstOpen.id === g.id);
+    const hasRoute = items.some(it=>it.id === state.route || NAV_TAB_PARENT[state.route] === it.id);
     html += `
-      <div class="nav-group nav-group-card${isOpen ? ' is-open' : ''}${here ? ' is-here' : ''}" style="--gc:${g.color || 'var(--text-faint)'}">
-        <div class="nav-group-head" data-nav-group="${g.id}" role="button" tabindex="0" aria-expanded="${isOpen}">
+      <div class="nav-group nav-group-card${isOpen ? ' is-open' : ''}${here ? ' is-here' : ''}${hasRoute ? ' has-route' : ''}" style="--gc:${g.color || 'var(--text-faint)'}">
+        <div class="nav-group-head" data-nav-group="${g.id}" role="button" tabindex="0" aria-expanded="${isOpen}" title="${escapeHtml(g.label)}">
           ${g.icon ? `<span class="nav-gi">${icon(g.icon)}</span>` : ''}<span class="nav-label nav-gn">${g.label}</span>
           ${isOpen ? '' : `<span class="nav-label nav-gc">${items.length + (g.support ? 1 : 0)}</span>`}
           <span class="nav-group-chev" style="transform:rotate(${isOpen?90:0}deg);">${icon('chevRight')}</span>
@@ -10704,7 +10757,7 @@ function render(){
   const root = document.getElementById('app-root');
   const ann = state.appSettings && state.appSettings.announcement;
   root.innerHTML = `
-    <aside class="sidebar">
+    <aside class="sidebar${navRail() ? ' is-rail' : ''}">
       <div class="brand brand-home" data-nav="dashboard" role="link" tabindex="0" title="Retour à l'accueil" aria-label="Contralytix — retour à l'accueil">
         <img src="${LOGO_DATA_URI}" alt="Contralytix" style="width:34px;height:34px;border-radius:8px;flex-shrink:0;object-fit:cover;"/>
         <div>
@@ -10755,13 +10808,16 @@ function render(){
         </div>` : ''}
       ${dmBannerHtml()}
       <div class="topbar">
-        <div>
+        <div class="topbar-left">
+          <button type="button" class="nav-rail-btn" id="nav-rail-toggle" title="${navRail() ? 'Afficher le menu' : 'Réduire le menu'}" aria-label="${navRail() ? 'Afficher le menu' : 'Réduire le menu'}" aria-pressed="${navRail()}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/>${navRail() ? '<path d="M13 10l2 2-2 2"/>' : '<path d="M16 10l-2 2 2 2"/>'}</svg></button>
+          <div>
           ${(state.route==='sessions' && state.sessionDetailId && sessionsInScope().find(x=>x.id===state.sessionDetailId)) ? `
             <button class="btn btn-ghost btn-sm" id="session-back-btn" style="padding-left:2px;">${icon('chevLeft')}Retour aux sessions</button>
           ` : `
             <h1>${(getNav().find(n=>n.id===navRouteOwner(state.route))||getNav().find(n=>n.id===state.route)||{label:''}).label}</h1>
             <div class="topbar-sub">${topbarSub()}</div>
           `}
+          </div>
         </div>
         <div class="topbar-actions">
           ${(state.route==='sessions' && state.sessionDetailId) ? '' : `<button class="btn btn-ghost btn-sm" id="global-search-btn" title="Rechercher : comptes, traders, prop firms et manuel" aria-label="Rechercher dans les comptes, traders, prop firms et le manuel">${icon('search')}</button>${gdHelpBtnHtml()}`}
@@ -10788,9 +10844,12 @@ function render(){
       render();
     };
   });
+  if(document.getElementById('nav-rail-toggle')) document.getElementById('nav-rail-toggle').onclick = navRailToggle;
   document.querySelectorAll('[data-nav-group]').forEach(el=>{
     el.onclick = ()=>{
       const gid = el.dataset.navGroup;
+      if(navRail() && window.innerWidth > 880){ navFlyoutOpen(gid, el); return; }
+      if(el.classList.contains('nav-group-static')) return;
       const idx = state.navOpenGroups.indexOf(gid);
       if(idx>=0) state.navOpenGroups.splice(idx,1); else state.navOpenGroups.push(gid);
       saveNavOpenGroups();
