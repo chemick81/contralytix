@@ -3759,6 +3759,8 @@ html{overflow-x:clip;}
 .cx-load{color:var(--text-dim);text-align:center;padding:22px !important;}
 .cx-plat{display:flex;align-items:center;gap:10px;}
 .cx-lg{width:28px;height:28px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font:800 11px 'Space Grotesk',Inter,sans-serif;flex-shrink:0;}
+.cx-lg.img{background:#fff;border:1px solid var(--border);overflow:hidden;}
+.cx-lg.img img{display:block;border-radius:4px;}
 .cx-lg.tv{background:#0E2A4F;color:#5EA2FF;} .cx-lg.rt{background:#3A1717;color:#FF7A6B;} .cx-lg.ot{background:var(--surface-2);color:var(--text-dim);}
 .cx-plat b{display:block;font-weight:600;} .cx-plat small{color:var(--text-faint);font:500 11px 'JetBrains Mono',ui-monospace,monospace;}
 .cx-chips{display:flex;flex-wrap:wrap;gap:5px;max-width:300px;}
@@ -25180,7 +25182,7 @@ function connRowHtml(c){
     : c.lastSyncedAt ? `<span class="cx-st ok"><i></i>À jour</span>` : `<span class="cx-st off"><i></i>Jamais</span>`;
   const canSync = !sv.legacy && !sv.other;
   return `<tr>
-    <td><div class="cx-plat"><span class="cx-lg ${sv.k}">${escapeHtml(sv.lg)}</span><div><b>${escapeHtml(sv.n)}</b><small>${escapeHtml([c.externalId, c.environment].filter(Boolean).join(' · ') || '—')}</small></div></div></td>
+    <td><div class="cx-plat">${sv.k === 'tv' || sv.k === 'rt' ? `<span class="cx-lg img">${platLogoHtml(sv.k === 'tv' ? 'tradovate' : 'rithmic', 22)}</span>` : `<span class="cx-lg ${sv.k}">${escapeHtml(sv.lg)}</span>`}<div><b>${escapeHtml(sv.n)}</b><small>${escapeHtml([c.externalId, c.environment].filter(Boolean).join(' · ') || '—')}</small></div></div></td>
     <td><div class="cx-chips">${chips}</div></td>
     <td class="cx-when"><b>${c.lastSyncedAt ? dlxAgo(c.lastSyncedAt) : '—'}</b>${c.lastSyncedAt ? `<small>${fmtDate(c.lastSyncedAt.slice(0,10))} ${c.lastSyncedAt.slice(11,16)}</small>` : ''}</td>
     <td>${st}</td>
@@ -25243,8 +25245,8 @@ function connAddModal(pre){
     title: 'Ajouter une plateforme',
     bodyHtml: `
       <div class="cx-picks">
-        <button type="button" class="cx-pick" data-cx-pick="tradovate"><span class="cx-lg tv">TV</span><span><b>Tradovate</b><small>Apex, Lucid, Tradeify, TPT, FFN…</small></span></button>
-        <button type="button" class="cx-pick" data-cx-pick="rithmic"><span class="cx-lg rt">R</span><span><b>Rithmic</b><small>Bulenox, FFF, MyFundedFutures, TopStep…</small></span></button>
+        <button type="button" class="cx-pick" data-cx-pick="tradovate"><span class="cx-lg img">${platLogoHtml('tradovate', 22)}</span><span><b>Tradovate</b><small>Apex, Lucid, Tradeify, TPT, FFN…</small></span></button>
+        <button type="button" class="cx-pick" data-cx-pick="rithmic"><span class="cx-lg img">${platLogoHtml('rithmic', 22)}</span><span><b>Rithmic</b><small>Bulenox, FFF, MyFundedFutures, TopStep…</small></span></button>
       </div>
       <div id="cx-form"></div>`,
     footHtml: `<button class="btn btn-outline" id="cx-cancel">Annuler</button><button class="btn btn-primary" id="cx-ok" disabled>Continuer</button>`,
