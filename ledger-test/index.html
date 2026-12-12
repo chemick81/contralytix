@@ -3977,6 +3977,8 @@ html{overflow-x:clip;}
 .eco-alert-tg svg{width:12px;height:12px;}
 .eco-alert-tg.on{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 45%,var(--border));background:var(--danger-dim);}
 .eco-act{color:var(--accent);font-weight:600;}
+.eco-wknote{display:flex;gap:8px;align-items:flex-start;border-bottom:1px solid var(--border);padding:11px 16px;font-size:12px;}
+.eco-wknote svg{width:14px;height:14px;flex-shrink:0;margin-top:1px;color:var(--text-faint);}
 .eco-msg{padding:18px 16px;color:var(--text-dim);font-size:12.5px;}
 .eco-foot{display:flex;justify-content:space-between;gap:10px;padding:8px 16px;font-size:10.5px;color:var(--text-faint);border-top:1px solid var(--border);}
 /* Menu réduit en barre d'icônes (12/12/2026) */
@@ -10672,7 +10674,7 @@ function normalizeDashboardLayout(parsed){
   // Vues nommées (12/12/2026) : gardées telles quelles, chaque vue normalisée à son tour.
   const views = Array.isArray(parsed.views) ? parsed.views.filter(v=>v && v.id && v.name && v.layout).map(v=>({ id:String(v.id), name:String(v.name).slice(0,40), layout: dashLayoutFields(normalizeDashboardLayout(v.layout) || defaultDashboardLayout()) })) : [];
   const okId = id => id && (String(id).startsWith('preset:') ? DASH_PRESETS.some(p=>p.id === id) : views.some(v=>v.id === id));
-  const eco = (parsed.eco && typeof parsed.eco === 'object' && Array.isArray(parsed.eco.curs)) ? { curs: parsed.eco.curs.map(String).slice(0, 12), imp: ['all','mh','h'].includes(parsed.eco.imp) ? parsed.eco.imp : 'mh', tab: ['week','next'].includes(parsed.eco.tab) ? parsed.eco.tab : 'today', alert: parsed.eco.alert !== false } : undefined;
+  const eco = (parsed.eco && typeof parsed.eco === 'object' && Array.isArray(parsed.eco.curs)) ? { curs: parsed.eco.curs.map(String).slice(0, 12), imp: ['all','mh','h'].includes(parsed.eco.imp) ? parsed.eco.imp : 'mh', tab: ['week','next'].includes(parsed.eco.tab) ? 'week' : 'today', alert: parsed.eco.alert !== false } : undefined;
   return { order, hidden, sizes, collapsed, chartSeries, eco, views, activeView: okId(parsed.activeView) ? parsed.activeView : null, defaultView: okId(parsed.defaultView) ? parsed.defaultView : null };
 }
 function defaultDashboardLayout(){
@@ -17815,17 +17817,20 @@ setInterval(()=>{
 }, 30000);
 function ecoWidgetHtml(){
   const p = ecoPrefs();
-  const isNext = p.tab === 'next';
+  // Une seule source (ForexFactory, semaine en cours) : plus d'onglet « Semaine prochaine » (12/12/2026).
+  if(p.tab === 'next') p.tab = 'week';
+  const isNext = false;
   const e = (isNext ? state.ecoNext : state.eco) || {};
   if(!e.at && !e.loading) setTimeout(()=>ecoLoad(false, isNext), 0);
   const head = `<div class="panel-head"><div class="section-title" style="display:flex;align-items:center;gap:7px;">${icon('calendar')}Annonces éco</div>
-    <div class="eco-seg"><button type="button" class="${p.tab === 'today' ? 'on' : ''}" onclick="ecoSet('tab','today')">Aujourd’hui</button><button type="button" class="${p.tab === 'week' ? 'on' : ''}" onclick="ecoSet('tab','week')">Semaine</button><button type="button" class="${isNext ? 'on' : ''}" onclick="ecoSet('tab','next')">Semaine prochaine</button></div></div>`;
+    <div class="eco-seg"><button type="button" class="${p.tab === 'today' ? 'on' : ''}" onclick="ecoSet('tab','today')">Aujourd’hui</button><button type="button" class="${p.tab === 'week' ? 'on' : ''}" onclick="ecoSet('tab','week')">Semaine</button></div></div>`;
   if(!e.events){
     return `<div class="panel eco-w">${head}<div class="panel-body eco-msg">${e.error ? `${escapeHtml(e.error)} <button type="button" class="btn btn-ghost btn-sm" onclick="ecoLoad(true, ${isNext})">Réessayer</button>` : 'Chargement du calendrier…'}</div></div>`;
   }
   const curs = [...new Set(e.events.map(x=>x.cur).filter(Boolean))];
   const order = ['USD','EUR','GBP','JPY','CNY','CAD','AUD','CHF','NZD'];
   curs.sort((a,b)=>(order.indexOf(a) < 0 ? 99 : order.indexOf(a)) - (order.indexOf(b) < 0 ? 99 : order.indexOf(b)));
+  const wdNow = new Date().toLocaleDateString('fr-FR', { weekday:'long', timeZone:'Europe/Paris' });
   const minImp = p.imp === 'h' ? 3 : p.imp === 'mh' ? 2 : 0;
   const today = ecoParisDay(new Date());
   const now = Date.now();
@@ -17834,6 +17839,7 @@ function ecoWidgetHtml(){
   const hiddenN = all.length - shown.length;
   const next = isNext ? null : shown.find(x=>new Date(x.at).getTime() > now - 60000 && x.impact !== 'holiday');
   const alertOn = p.alert !== false;
+  const weekDone = p.tab === 'week' && (wdNow === 'samedi' || wdNow === 'dimanche') && shown.length && shown.every(x=>new Date(x.at).getTime() < now);
   const filters = `<div class="eco-f">${curs.map(c=>`<button type="button" class="eco-cur ${p.curs.includes(c) ? 'on' : ''}" onclick="ecoSet('cur','${escapeHtml(c)}')" aria-pressed="${p.curs.includes(c)}">${escapeHtml(c)}</button>`).join('')}<span style="flex:1"></span>
     <button type="button" class="eco-alert-tg ${alertOn ? 'on' : ''}" onclick="ecoSet('alert', ${!alertOn})" title="Bandeau d’alerte 15 min avant une annonce à fort impact sur ces devises, sur toutes les pages" aria-pressed="${alertOn}">${icon('bell')}Alerte 15 min</button>
     <div class="eco-seg"><button type="button" class="${p.imp === 'all' ? 'on' : ''}" onclick="ecoSet('imp','all')">Tout</button><button type="button" class="${p.imp === 'mh' ? 'on' : ''}" onclick="ecoSet('imp','mh')">Moyen et fort</button><button type="button" class="${p.imp === 'h' ? 'on' : ''}" onclick="ecoSet('imp','h')">Fort</button></div></div>`;
@@ -17855,11 +17861,12 @@ function ecoWidgetHtml(){
     </div>`;
   });
   const wd = new Date().toLocaleDateString('fr-FR', { weekday:'long', timeZone:'Europe/Paris' });
-  const empty = `<div class="eco-msg">${p.tab === 'today' && (wd === 'samedi' || wd === 'dimanche') ? 'Week-end : pas d’annonce aujourd’hui. Passe sur « Semaine prochaine » pour préparer la suite.' : 'Aucune annonce pour ces filtres.'}</div>`;
+  const empty = `<div class="eco-msg">${p.tab === 'today' && (wd === 'samedi' || wd === 'dimanche') ? 'Week-end : pas d’annonce aujourd’hui. Les annonces de la semaine prochaine arrivent quand le calendrier passe à la nouvelle semaine, le dimanche.' : 'Aucune annonce pour ces filtres.'}</div>`;
   return `<div class="panel eco-w">${head}${filters}
     ${p.tab === 'today' && shown.length ? `<div class="eco-day">${new Date().toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long', timeZone:'Europe/Paris' })} · heure de Paris</div>` : ''}
+    ${weekDone ? `<div class="eco-msg eco-wknote">${icon('info')}Semaine terminée. Les annonces de la semaine prochaine s’afficheront ici dès que le calendrier passera à la nouvelle semaine, le dimanche.</div>` : ''}
     <div class="eco-list">${rows || empty}</div>
-    <div class="eco-foot"><span>${isNext ? 'Données <a href="https://www.financecalendar.com" target="_blank" rel="noopener">financecalendar.com</a>' : 'Calendrier ForexFactory'} · heure de Paris${e.error ? ' · ' + escapeHtml(e.error) : ''}</span><span>${hiddenN ? `${hiddenN} annonce${hiddenN>1?'s':''} plus faible${hiddenN>1?'s':''} masquée${hiddenN>1?'s':''}` : ''}</span></div>
+    <div class="eco-foot"><span>Calendrier ForexFactory · heure de Paris${e.error ? ' · ' + escapeHtml(e.error) : ''}</span><span>${hiddenN ? `${hiddenN} annonce${hiddenN>1?'s':''} plus faible${hiddenN>1?'s':''} masquée${hiddenN>1?'s':''}` : ''}</span></div>
   </div>`;
 }
 
