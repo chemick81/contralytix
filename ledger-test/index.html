@@ -3966,6 +3966,17 @@ html{overflow-x:clip;}
 .eco-imp i{width:4px;border-radius:1px;background:var(--surface-3);}
 .eco-imp i:nth-child(1){height:6px;} .eco-imp i:nth-child(2){height:9px;} .eco-imp i:nth-child(3){height:12px;}
 .eco-imp-low i.on{background:var(--text-faint);} .eco-imp-medium i.on{background:var(--dm-yellow);} .eco-imp-high i.on{background:var(--danger);}
+.eco-alert{display:flex;align-items:center;gap:10px;margin:10px 24px 0;padding:9px 12px 9px 14px;border-radius:10px;background:var(--danger-dim);border:1px solid color-mix(in srgb,var(--danger) 40%,transparent);font-size:12.5px;color:var(--text);}
+.eco-alert > svg{width:16px;height:16px;color:var(--danger);flex-shrink:0;}
+.eco-alert > span{flex:1;}
+.eco-alert b{color:var(--danger);}
+.eco-alert-x{border:0;background:none;color:var(--text-dim);cursor:pointer;padding:3px;border-radius:6px;display:inline-flex;}
+.eco-alert-x:hover{background:var(--surface-2);color:var(--text);}
+.eco-alert-x svg{width:14px;height:14px;}
+.eco-alert-tg{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--border);background:none;border-radius:6px;padding:3px 8px;font-size:11px;font-weight:600;color:var(--text-faint);cursor:pointer;}
+.eco-alert-tg svg{width:12px;height:12px;}
+.eco-alert-tg.on{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 45%,var(--border));background:var(--danger-dim);}
+.eco-act{color:var(--accent);font-weight:600;}
 .eco-msg{padding:18px 16px;color:var(--text-dim);font-size:12.5px;}
 .eco-foot{display:flex;justify-content:space-between;gap:10px;padding:8px 16px;font-size:10.5px;color:var(--text-faint);border-top:1px solid var(--border);}
 /* Menu réduit en barre d'icônes (12/12/2026) */
@@ -10661,7 +10672,7 @@ function normalizeDashboardLayout(parsed){
   // Vues nommées (12/12/2026) : gardées telles quelles, chaque vue normalisée à son tour.
   const views = Array.isArray(parsed.views) ? parsed.views.filter(v=>v && v.id && v.name && v.layout).map(v=>({ id:String(v.id), name:String(v.name).slice(0,40), layout: dashLayoutFields(normalizeDashboardLayout(v.layout) || defaultDashboardLayout()) })) : [];
   const okId = id => id && (String(id).startsWith('preset:') ? DASH_PRESETS.some(p=>p.id === id) : views.some(v=>v.id === id));
-  const eco = (parsed.eco && typeof parsed.eco === 'object' && Array.isArray(parsed.eco.curs)) ? { curs: parsed.eco.curs.map(String).slice(0, 12), imp: ['all','mh','h'].includes(parsed.eco.imp) ? parsed.eco.imp : 'mh', tab: parsed.eco.tab === 'week' ? 'week' : 'today' } : undefined;
+  const eco = (parsed.eco && typeof parsed.eco === 'object' && Array.isArray(parsed.eco.curs)) ? { curs: parsed.eco.curs.map(String).slice(0, 12), imp: ['all','mh','h'].includes(parsed.eco.imp) ? parsed.eco.imp : 'mh', tab: ['week','next'].includes(parsed.eco.tab) ? parsed.eco.tab : 'today', alert: parsed.eco.alert !== false } : undefined;
   return { order, hidden, sizes, collapsed, chartSeries, eco, views, activeView: okId(parsed.activeView) ? parsed.activeView : null, defaultView: okId(parsed.defaultView) ? parsed.defaultView : null };
 }
 function defaultDashboardLayout(){
@@ -11161,6 +11172,7 @@ function render(){
           ${icon('shield')}<span><strong>Mode maintenance actif</strong> — tous les utilisateurs non-admin sont bloqués et déconnectés${state.appSettings.maintenance.message ? ` (« ${escapeHtml(state.appSettings.maintenance.message)} »)` : ''}. Pense à le désactiver depuis Admin &gt; Réglages une fois la mise à jour terminée.</span>
         </div>` : ''}
       ${dmBannerHtml()}
+      <div id="eco-alert-slot">${ecoAlertHtml()}</div>
       <div class="topbar">
         <div class="topbar-left">
           <button type="button" class="nav-rail-btn" id="nav-rail-toggle" title="${navRail() ? 'Afficher le menu' : 'Réduire le menu'}" aria-label="${navRail() ? 'Afficher le menu' : 'Réduire le menu'}" aria-pressed="${navRail()}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/>${navRail() ? '<path d="M13 10l2 2-2 2"/>' : '<path d="M16 10l-2 2 2 2"/>'}</svg></button>
@@ -17747,21 +17759,23 @@ function ecoSet(k, v){
   const p = ecoPrefs();
   if(k === 'cur'){ p.curs = p.curs.includes(v) ? p.curs.filter(x=>x !== v) : [...p.curs, v]; }
   else p[k] = v;
-  saveDashboardLayout(); renderView();
+  saveDashboardLayout(); renderView(); ecoAlertRefresh();
 }
-async function ecoLoad(force){
-  const e = state.eco || (state.eco = { events:null, loading:false, error:'', at:0 });
+async function ecoLoad(force, next){
+  const k = next ? 'ecoNext' : 'eco';
+  const e = state[k] || (state[k] = { events:null, loading:false, error:'', at:0 });
   if(e.loading) return;
   if(!force && e.at && Date.now() - e.at < 30 * 60 * 1000) return;
   e.loading = true;
   try{
-    const r = await fetch('/.netlify/functions/eco-calendar');
+    const r = await fetch('/.netlify/functions/eco-calendar' + (next ? '?week=next' : ''));
     const j = await r.json().catch(()=>({}));
     if(!r.ok) throw new Error(j.error || ('erreur ' + r.status));
-    e.events = Array.isArray(j.events) ? j.events : []; e.error = '';
-  }catch(err){ e.error = 'Calendrier indisponible pour le moment.'; }
+    e.events = (Array.isArray(j.events) ? j.events : []).slice().sort((x,y)=>String(x.at).localeCompare(String(y.at))); e.error = '';
+  }catch(err){ e.error = next ? 'Semaine prochaine indisponible pour le moment.' : 'Calendrier indisponible pour le moment.'; }
   e.at = Date.now(); e.loading = false;
   if(state.route === 'dashboard') renderView();
+  if(!next) ecoAlertRefresh();
 }
 function ecoParisDay(d){ return d.toLocaleDateString('fr-CA', { timeZone:'Europe/Paris' }); }
 function ecoParisTime(d){ return d.toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit', timeZone:'Europe/Paris' }); }
@@ -17774,14 +17788,40 @@ function ecoCountdown(at){
 }
 setInterval(()=>{ document.querySelectorAll('[data-eco-at]').forEach(el=>{ el.textContent = ecoCountdown(el.dataset.ecoAt); }); }, 30000);
 function ecoImpactHtml(imp){ const n = (ECO_IMPACT[imp] || ECO_IMPACT.low).n; return `<span class="eco-imp eco-imp-${imp}" title="Impact ${(ECO_IMPACT[imp] || ECO_IMPACT.low).l.toLowerCase()}"><i class="${n >= 1 ? 'on' : ''}"></i><i class="${n >= 2 ? 'on' : ''}"></i><i class="${n >= 3 ? 'on' : ''}"></i></span>`; }
+
+// Alerte annonce (12/12/2026) : bandeau sur toutes les pages dans les 15 min avant une annonce à fort impact
+// sur les devises suivies dans le widget, jusqu'à une minute après. Masquable (× : cette annonce seulement).
+function ecoAlertKey(x){ return x.at + '|' + x.title; }
+function ecoAlertDismissed(){ if(!state.ecoDismissed){ try{ state.ecoDismissed = new Set(JSON.parse(sessionStorage.getItem('cx_eco_dismissed') || '[]')); }catch(e){ state.ecoDismissed = new Set(); } } return state.ecoDismissed; }
+function ecoAlertDismiss(key){ const d = ecoAlertDismissed(); d.add(key); try{ sessionStorage.setItem('cx_eco_dismissed', JSON.stringify([...d].slice(-50))); }catch(e){} ecoAlertRefresh(); }
+function ecoAlertHtml(){
+  if(!state.session || !state.dashboardLayout) return '';
+  const p = ecoPrefs(); if(p.alert === false) return '';
+  const e = state.eco; if(!e){ setTimeout(()=>ecoLoad(), 0); return ''; } if(!e.events) return '';
+  const now = Date.now(), d = ecoAlertDismissed();
+  const soon = e.events.filter(x=>x.impact === 'high' && (!p.curs.length || p.curs.includes(x.cur))).filter(x=>{ const t = new Date(x.at).getTime(); return t - now <= 15 * 60000 && t - now > -60000; }).filter(x=>!d.has(ecoAlertKey(x)));
+  if(!soon.length) return '';
+  const first = soon[0], same = soon.filter(x=>x.at === first.at);
+  const names = same.map(x=>`${escapeHtml(x.title)} (${escapeHtml(x.cur)})`).join(', ');
+  const t = ecoParisTime(new Date(first.at));
+  return `<div class="eco-alert" role="alert">${icon('alertTriangle')}<span><b>${names} <span data-eco-at="${first.at}">${ecoCountdown(first.at)}</span>.</b> Annonce à fort impact : attention au spread et aux mèches à ${t}.</span><button type="button" class="eco-alert-x" onclick="${same.map(x=>`ecoAlertDismiss('${escapeHtml(ecoAlertKey(x)).replace(/'/g, "\\'")}')`).join(';')}" aria-label="Masquer cette alerte" title="Masquer cette alerte">${icon('x')}</button></div>`;
+}
+function ecoAlertRefresh(){ const slot = document.getElementById('eco-alert-slot'); if(slot){ const h = ecoAlertHtml(); if(slot.innerHTML !== h) slot.innerHTML = h; } }
+setInterval(()=>{
+  if(!state.session) return;
+  const e = state.eco;
+  if(!e || (!e.loading && Date.now() - (e.at || 0) > 30 * 60 * 1000)) ecoLoad();
+  ecoAlertRefresh();
+}, 30000);
 function ecoWidgetHtml(){
-  const e = state.eco || {};
-  if(!e.at && !e.loading) setTimeout(()=>ecoLoad(), 0);
   const p = ecoPrefs();
+  const isNext = p.tab === 'next';
+  const e = (isNext ? state.ecoNext : state.eco) || {};
+  if(!e.at && !e.loading) setTimeout(()=>ecoLoad(false, isNext), 0);
   const head = `<div class="panel-head"><div class="section-title" style="display:flex;align-items:center;gap:7px;">${icon('calendar')}Annonces éco</div>
-    <div class="eco-seg"><button type="button" class="${p.tab === 'today' ? 'on' : ''}" onclick="ecoSet('tab','today')">Aujourd’hui</button><button type="button" class="${p.tab === 'week' ? 'on' : ''}" onclick="ecoSet('tab','week')">Semaine</button></div></div>`;
+    <div class="eco-seg"><button type="button" class="${p.tab === 'today' ? 'on' : ''}" onclick="ecoSet('tab','today')">Aujourd’hui</button><button type="button" class="${p.tab === 'week' ? 'on' : ''}" onclick="ecoSet('tab','week')">Semaine</button><button type="button" class="${isNext ? 'on' : ''}" onclick="ecoSet('tab','next')">Semaine prochaine</button></div></div>`;
   if(!e.events){
-    return `<div class="panel eco-w">${head}<div class="panel-body eco-msg">${e.error ? `${escapeHtml(e.error)} <button type="button" class="btn btn-ghost btn-sm" onclick="ecoLoad(true)">Réessayer</button>` : 'Chargement du calendrier…'}</div></div>`;
+    return `<div class="panel eco-w">${head}<div class="panel-body eco-msg">${e.error ? `${escapeHtml(e.error)} <button type="button" class="btn btn-ghost btn-sm" onclick="ecoLoad(true, ${isNext})">Réessayer</button>` : 'Chargement du calendrier…'}</div></div>`;
   }
   const curs = [...new Set(e.events.map(x=>x.cur).filter(Boolean))];
   const order = ['USD','EUR','GBP','JPY','CNY','CAD','AUD','CHF','NZD'];
@@ -17789,16 +17829,18 @@ function ecoWidgetHtml(){
   const minImp = p.imp === 'h' ? 3 : p.imp === 'mh' ? 2 : 0;
   const today = ecoParisDay(new Date());
   const now = Date.now();
-  const all = e.events.filter(x=>!p.curs.length || p.curs.includes(x.cur)).filter(x=>p.tab === 'week' || ecoParisDay(new Date(x.at)) === today);
+  const all = e.events.filter(x=>!p.curs.length || p.curs.includes(x.cur)).filter(x=>p.tab !== 'today' || ecoParisDay(new Date(x.at)) === today);
   const shown = all.filter(x=>(ECO_IMPACT[x.impact] || ECO_IMPACT.low).n >= minImp || (x.impact === 'holiday' && minImp < 3));
   const hiddenN = all.length - shown.length;
-  const next = shown.find(x=>new Date(x.at).getTime() > now - 60000 && x.impact !== 'holiday');
+  const next = isNext ? null : shown.find(x=>new Date(x.at).getTime() > now - 60000 && x.impact !== 'holiday');
+  const alertOn = p.alert !== false;
   const filters = `<div class="eco-f">${curs.map(c=>`<button type="button" class="eco-cur ${p.curs.includes(c) ? 'on' : ''}" onclick="ecoSet('cur','${escapeHtml(c)}')" aria-pressed="${p.curs.includes(c)}">${escapeHtml(c)}</button>`).join('')}<span style="flex:1"></span>
+    <button type="button" class="eco-alert-tg ${alertOn ? 'on' : ''}" onclick="ecoSet('alert', ${!alertOn})" title="Bandeau d’alerte 15 min avant une annonce à fort impact sur ces devises, sur toutes les pages" aria-pressed="${alertOn}">${icon('bell')}Alerte 15 min</button>
     <div class="eco-seg"><button type="button" class="${p.imp === 'all' ? 'on' : ''}" onclick="ecoSet('imp','all')">Tout</button><button type="button" class="${p.imp === 'mh' ? 'on' : ''}" onclick="ecoSet('imp','mh')">Moyen et fort</button><button type="button" class="${p.imp === 'h' ? 'on' : ''}" onclick="ecoSet('imp','h')">Fort</button></div></div>`;
   let rows = '', lastDay = '';
   shown.forEach(x=>{
     const d = new Date(x.at), day = ecoParisDay(d);
-    if(p.tab === 'week' && day !== lastDay){
+    if(p.tab !== 'today' && day !== lastDay){
       lastDay = day;
       rows += `<div class="eco-day">${d.toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long', timeZone:'Europe/Paris' })}${day === today ? ' · aujourd’hui' : ''}</div>`;
     }
@@ -17809,15 +17851,15 @@ function ecoWidgetHtml(){
       <span class="eco-tm">${time}${isNext ? `<small data-eco-at="${x.at}">${ecoCountdown(x.at)}</small>` : ''}</span>
       <span class="eco-cc">${escapeHtml(x.cur)}</span>${ecoImpactHtml(x.impact)}
       <span class="eco-nm" title="${escapeHtml(x.title)}">${escapeHtml(x.title)}</span>
-      <span class="eco-v">${escapeHtml(x.forecast || '—')}<small>Prév.</small></span><span class="eco-v">${escapeHtml(x.previous || '—')}<small>Préc.</small></span>
+      <span class="eco-v">${escapeHtml(x.forecast || '—')}<small>Prév.</small></span><span class="eco-v">${x.actual ? `<b class="eco-act">${escapeHtml(x.actual)}</b><small>Réel</small>` : `${escapeHtml(x.previous || '—')}<small>Préc.</small>`}</span>
     </div>`;
   });
   const wd = new Date().toLocaleDateString('fr-FR', { weekday:'long', timeZone:'Europe/Paris' });
-  const empty = `<div class="eco-msg">${p.tab === 'today' && (wd === 'samedi' || wd === 'dimanche') ? 'Week-end : pas d’annonce aujourd’hui. Passe sur « Semaine » pour voir la suivante.' : 'Aucune annonce pour ces filtres.'}</div>`;
+  const empty = `<div class="eco-msg">${p.tab === 'today' && (wd === 'samedi' || wd === 'dimanche') ? 'Week-end : pas d’annonce aujourd’hui. Passe sur « Semaine prochaine » pour préparer la suite.' : 'Aucune annonce pour ces filtres.'}</div>`;
   return `<div class="panel eco-w">${head}${filters}
     ${p.tab === 'today' && shown.length ? `<div class="eco-day">${new Date().toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long', timeZone:'Europe/Paris' })} · heure de Paris</div>` : ''}
     <div class="eco-list">${rows || empty}</div>
-    <div class="eco-foot"><span>Calendrier ForexFactory · heure de Paris${e.error ? ' · ' + escapeHtml(e.error) : ''}</span><span>${hiddenN ? `${hiddenN} annonce${hiddenN>1?'s':''} plus faible${hiddenN>1?'s':''} masquée${hiddenN>1?'s':''}` : ''}</span></div>
+    <div class="eco-foot"><span>${isNext ? 'Données <a href="https://www.financecalendar.com" target="_blank" rel="noopener">financecalendar.com</a>' : 'Calendrier ForexFactory'} · heure de Paris${e.error ? ' · ' + escapeHtml(e.error) : ''}</span><span>${hiddenN ? `${hiddenN} annonce${hiddenN>1?'s':''} plus faible${hiddenN>1?'s':''} masquée${hiddenN>1?'s':''}` : ''}</span></div>
   </div>`;
 }
 
