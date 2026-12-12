@@ -4349,6 +4349,7 @@ const ICONS = {
   target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>',
   grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
   hourglass: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 21h12"/><path d="M7 3c0 4.5 5 6 5 9s-5 4.5-5 9"/><path d="M17 3c0 4.5-5 6-5 9s5 4.5 5 9"/></svg>',
+  community: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="7.5" r="2.8"/><path d="M7 19.5c0-3 2.2-5.2 5-5.2s5 2.2 5 5.2"/><circle cx="5" cy="10" r="2.1"/><path d="M1.8 18.5c0-2.3 1.4-4 3.4-4.2"/><circle cx="19" cy="10" r="2.1"/><path d="M22.2 18.5c0-2.3-1.4-4-3.4-4.2"/></svg>',
   users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c0-3.5 2.9-6 6.5-6s6.5 2.5 6.5 6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.2c2.8.3 4.9 2.5 4.9 5.8"/></svg>',
   building: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 8h1M14 8h1M9 12h1M14 12h1M9 16h1M14 16h1"/></svg>',
   card: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h5"/></svg>',
@@ -10307,7 +10308,7 @@ const BASE_NAV = [
   { id:'dashboard', label:'Dashboard', icon:'grid' },
   { id:'rentabilite', label:'Rentabilité réelle', icon:'trophy' },
   { id:'coach', label:'Coach rentabilité', icon:'target' },
-  { id:'ecole', label:'Communauté', icon:'users' },
+  { id:'ecole', label:'Communauté', icon:'community' },
   { id:'traders', label:'Traders', icon:'users' },
   { id:'propfirms', label:'PropFirms', icon:'building' },
   { id:'catalogue', label:'Catalogue prop firm', icon:'book' },
@@ -10368,7 +10369,7 @@ function getNav(){
 // « Mon compte ». « flat » = page affichée seule, sans en-tête de groupe ; « bottom » = bloc du bas.
 const NAV_GROUPS = [
   // icon / color (26/11/2026, piste C de la maquette « Menu de gauche ») : tête de groupe en carte.
-  { id:'comptes',    label:'Comptes',      items:['accounts','radar','calendrier','catalogue'], icon:'card', color:'#3ED6B5' },
+  { id:'comptes',    label:'Comptes',      items:['accounts','radar','calendrier','catalogue','traders','propfirms'], icon:'card', color:'#3ED6B5' },
   { id:'perf',       label:'Performance',  items:['rentabilite','comparatif','bilan'], icon:'barChart', color:'#6FA8FF' },
   { id:'finance',    label:'Comptabilit\u00e9', items:['accounting','frais-generaux','fiscalite'], icon:'receipt', color:'#D9A65A' },
   { id:'trading',    label:'Trading',      items:['sessions','meteo','plan-seance','cockpit'], icon:'bolt', color:'#B6A6FF' },
@@ -10376,11 +10377,12 @@ const NAV_GROUPS = [
   // Aide (24/11/2026) : toujours ouverte et placée avant « Mon compte », avec le support dedans,
   // pour que l'aide se trouve sans avoir à déplier un groupe en bas du menu.
   { id:'aide',       label:'Aide',         items:['aide-centre','manuel','changelog'], bottom:true, support:true, icon:'help', color:'#8B98A5' },
-  { id:'compte',     label:'Mon compte',    items:['profil','parametres','traders','propfirms','subscription'], bottom:true, icon:'userCircle', color:'#8B98A5' },
+  { id:'compte',     label:'Mon compte',    items:['profil','mon-plan','connexions','parametres','subscription'], bottom:true, icon:'userCircle', color:'#8B98A5' },
 ];
 // Pages affichées comme un onglet d'une autre page : elles n'ont pas d'entrée propre dans le menu,
 // mais allument celle de leur page parente (18/10/2026 : le Coach est un onglet de Rentabilité réelle).
-const NAV_TAB_PARENT = { coach:'rentabilite', 'seance-methode':'plan-seance', 'mon-plan':'profil', connexions:'profil' };
+// 12/12/2026 : Trading plan et Connexions ont leur entrée dans « Mon compte » (menu = onglets du Profil).
+const NAV_TAB_PARENT = { coach:'rentabilite', 'seance-methode':'plan-seance' };
 function navRouteOwner(route){ return NAV_TAB_PARENT[route] || route; }
 // Les pages légales (confidentialité, mentions légales, CGV/CGU) ne sont plus un groupe du menu
 // principal — elles sont rarement consultées au quotidien et vivent désormais en pied de page
