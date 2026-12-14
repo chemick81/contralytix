@@ -3755,6 +3755,155 @@ html{overflow-x:clip;}
 .bpw2-body .bp-rc b{font-size:19px;} .bpw2-body .bp-rc b small{font-size:13px;} .bpw2-body .bp-rc span{display:none;}
 .bpw2-cv{position:relative;height:84px;margin-top:0;padding:0;box-sizing:border-box;}
 .bpw2-cv svg{position:absolute;inset:0;width:100%;height:100%;}
+/* ============ LANDING v2 (14/12/2026) — « Ton vrai net » ============ */
+.marketing-landing.lp-v2{max-width:1240px;}
+.lp-nav{gap:20px;}
+.lp-links{display:flex;gap:26px;font-size:13.5px;}
+.lp-links a{color:var(--text-dim);text-decoration:none;}
+.lp-links a:hover{color:var(--text);}
+.lp-navr{display:flex;gap:8px;align-items:center;}
+.lp-eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0;}
+.lp-eyebrow.lp-blue{color:#6FA8FF;}
+.lp-hero{display:grid;grid-template-columns:1fr 1.02fr;gap:44px;align-items:center;padding:64px 0 56px;background:radial-gradient(800px 460px at 80% 30%,rgba(62,214,181,.10),transparent 60%),radial-gradient(600px 380px at 5% 95%,rgba(111,168,255,.06),transparent 60%);}
+.lp-hero h1{font-family:'Space Grotesk',Inter,sans-serif;font-size:54px;line-height:1.05;letter-spacing:-.02em;margin:14px 0 0;}
+.lp-h1-a{color:var(--text-dim);}
+.lp-hero h1 em{font-style:normal;background:linear-gradient(90deg,#3ED6B5,#9AF3DE);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.lp-sub{font-size:18px;line-height:1.55;color:var(--text-dim);margin:22px 0 28px;max-width:540px;}
+.lp-sub b{color:var(--text);font-weight:600;}
+.lp-ctas{display:flex;gap:12px;align-items:center;flex-wrap:wrap;}
+.lp-cta{padding:14px 22px!important;font-size:15.5px!important;border-radius:12px!important;box-shadow:0 10px 32px rgba(62,214,181,.25);}
+.lp-reass{display:flex;gap:16px;flex-wrap:wrap;list-style:none;padding:0;margin:16px 0 0;font-size:12.5px;color:var(--text-faint);}
+.lp-reass li::before{content:"✓ ";color:var(--accent);font-weight:700;}
+.lp-demo{position:relative;height:440px;}
+.lp-card{position:absolute;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.5);}
+.lp-net{left:0;top:30px;width:330px;padding:22px 24px;z-index:2;}
+.lp-t{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-faint);}
+.lp-big{font:700 42px 'JetBrains Mono',ui-monospace,monospace;color:#6FF0CF;margin:8px 0 2px;}
+.lp-roi{font-size:12.5px;color:var(--text-dim);} .lp-roi b{color:var(--accent);}
+.lp-rows{margin-top:16px;display:flex;flex-direction:column;gap:9px;}
+.lp-rows div{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--text-dim);}
+.lp-rows b{font:600 13px 'JetBrains Mono',ui-monospace,monospace;}
+.lp-v2 .pos{color:#6FF0CF;} .lp-v2 .neg{color:#FF8E7E;}
+.lp-split{height:8px;border-radius:4px;background:var(--surface-3);display:flex;overflow:hidden;margin-top:14px;}
+.lp-split i{display:block;height:100%;}
+.lp-alert{right:0;top:36px;padding:9px 12px;font-size:12px;display:flex;gap:8px;align-items:center;border-color:rgba(232,92,74,.45);color:#F4C4BC;}
+.lp-alert i{width:8px;height:8px;border-radius:50%;background:var(--danger);display:inline-block;box-shadow:0 0 0 4px var(--danger-dim);animation:lpPulse 1.8s ease-in-out infinite;}
+.lp-curve{right:0;top:100px;width:235px;padding:14px 16px;}
+.lp-ct{display:flex;justify-content:space-between;font-size:12px;color:var(--text-dim);}
+.lp-ct b{font:600 12px 'JetBrains Mono',ui-monospace,monospace;color:#6FF0CF;}
+.lp-curve svg{display:block;width:100%;height:82px;margin-top:8px;}
+.lp-line{stroke-dasharray:1;stroke-dashoffset:1;animation:lpDraw 1.6s .3s ease-out forwards;}
+.lp-area{opacity:0;animation:lpFade .8s 1.4s ease-out forwards;}
+.lp-toast{left:70px;top:322px;width:390px;padding:13px 15px;display:flex;gap:12px;align-items:center;border-color:rgba(62,214,181,.45);z-index:3;opacity:0;transform:translateY(16px);animation:lpIn .6s 2s ease-out forwards;}
+.lp-ic{width:34px;height:34px;border-radius:10px;background:var(--accent-dim);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;}
+.lp-toast b{display:block;font-size:13px;} .lp-toast small{color:var(--text-dim);font-size:12px;}
+@keyframes lpDraw{to{stroke-dashoffset:0;}}
+@keyframes lpFade{to{opacity:1;}}
+@keyframes lpIn{to{opacity:1;transform:none;}}
+@keyframes lpPulse{0%,100%{box-shadow:0 0 0 3px var(--danger-dim);}50%{box-shadow:0 0 0 8px rgba(232,92,74,.05);}}
+.lp-proof{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:24px 0;display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center;}
+.lp-stats{display:flex;gap:34px;}
+.lp-stats:empty{display:none;}
+.lp-stat b{display:block;font:700 26px 'Space Grotesk',Inter,sans-serif;}
+.lp-stat span{font-size:12px;color:var(--text-dim);}
+.lp-logos{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;}
+.lp-proof:has(.lp-stats:empty){grid-template-columns:1fr;} .lp-proof:has(.lp-stats:empty) .lp-logos{justify-content:center;}
+.lp-logo{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border:1px solid var(--border);border-radius:999px;font-size:12.5px;color:var(--text-dim);background:var(--surface);}
+.lp-logo img,.lp-logo .firm-logo{width:18px!important;height:18px!important;border-radius:5px;}
+.lp-sec{padding:76px 0 10px;}
+.lp-sec-h{text-align:center;max-width:760px;margin:0 auto 46px;}
+.lp-sec-h h2,.lp-pricing h2,.lp-faq h2{font-family:'Space Grotesk',Inter,sans-serif;font-size:36px;letter-spacing:-.01em;line-height:1.12;margin:10px 0 0;}
+.lp-sec-h p{color:var(--text-dim);font-size:16px;line-height:1.55;margin:14px 0 0;}
+.lp-sec-h p.lp-eyebrow,.lp-v2 p.lp-eyebrow{color:var(--accent);font-size:11.5px;margin:0;line-height:1.4;}
+.lp-v2 p.lp-eyebrow.lp-blue{color:#6FA8FF;}
+.lp-ben{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center;margin-bottom:70px;}
+.lp-ben.rev{grid-template-columns:1.1fr 1fr;} .lp-ben.rev .lp-btxt{order:2;}
+.lp-num{font:700 13px 'JetBrains Mono',ui-monospace,monospace;color:var(--accent);}
+.lp-btxt h3{font-family:'Space Grotesk',Inter,sans-serif;font-size:29px;line-height:1.15;margin:10px 0 14px;}
+.lp-btxt p{color:var(--text-dim);font-size:16px;line-height:1.6;margin:0 0 16px;}
+.lp-btxt ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px;}
+.lp-btxt li{font-size:14px;display:flex;gap:9px;}
+.lp-btxt li::before{content:"";width:18px;height:18px;border-radius:6px;background:var(--accent-dim) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233ED6B5' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat;flex-shrink:0;margin-top:1px;}
+.lp-vis{background:linear-gradient(160deg,var(--surface),var(--bg));border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:0 30px 70px rgba(0,0,0,.35);}
+.lp-lab{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-faint);margin-bottom:6px;}
+.lp-flex{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--text-faint);}
+.lp-flex b{color:var(--text);font-size:14px;}
+.lp-fr{display:grid;grid-template-columns:150px 1fr 90px 90px;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--border);font-size:13px;}
+.lp-fr.three{grid-template-columns:130px 1fr 70px;}
+.lp-fr:last-of-type{border-bottom:0;}
+.lp-bar{display:block;height:9px;border-radius:5px;background:var(--surface-3);position:relative;overflow:hidden;}
+.lp-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;}
+.lp-v{font:600 13px 'JetBrains Mono',ui-monospace,monospace;text-align:right;}
+.lp-pill{font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;text-align:center;white-space:nowrap;}
+.lp-pill.r{background:var(--danger-dim);color:#FF8E7E;} .lp-pill.y{background:var(--dm-yellow-dim);color:var(--dm-yellow);} .lp-pill.g{background:var(--accent-dim);color:var(--accent);}
+.lp-pth{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px;}
+.lp-pth > div{background:var(--surface-2);border-radius:12px;padding:12px;}
+.lp-pth span{font-size:11.5px;color:var(--text-faint);display:block;}
+.lp-pth b{font:600 14px 'JetBrains Mono',ui-monospace,monospace;display:block;margin:4px 0 8px;}
+.lp-dots{display:flex!important;gap:4px;}
+.lp-dots i{width:14px;height:14px;border-radius:4px;background:var(--surface-3);display:block;}
+.lp-dots i.on{background:var(--accent);} .lp-dots i.x{background:var(--danger);}
+.lp-verdict{margin-top:14px;background:var(--accent-dim);border-radius:12px;padding:12px 14px;font-size:13.5px;color:var(--text-dim);}
+.lp-verdict b{color:var(--accent);}
+.lp-verdict.danger{background:var(--danger-dim);} .lp-verdict.danger b{color:#FF8E7E;}
+.lp-radar{display:flex;flex-direction:column;gap:10px;}
+.lp-rr{display:grid;grid-template-columns:1fr auto 86px;gap:14px;align-items:center;background:var(--surface-2);border-radius:12px;padding:12px 14px;font-size:13px;}
+.lp-rr small{display:block;font-size:11.5px;color:var(--text-faint);}
+.lp-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.lp-step{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;}
+.lp-sn{width:34px;height:34px;border-radius:10px;background:var(--accent-dim);color:var(--accent);font:700 15px 'Space Grotesk',Inter,sans-serif;display:flex;align-items:center;justify-content:center;}
+.lp-step h3{font-family:'Space Grotesk',Inter,sans-serif;font-size:18px;margin:14px 0 8px;}
+.lp-step p{color:var(--text-dim);font-size:14px;line-height:1.55;margin:0;}
+.lp-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;}
+.lp-chips span{font-size:11.5px;color:var(--text-dim);border:1px solid var(--border);border-radius:999px;padding:3px 9px;}
+.lp-allf{margin:28px 0 0;}
+.lp-allf > summary,.lp-faq-more > summary{list-style:none;cursor:pointer;text-align:center;color:var(--accent);font-weight:600;font-size:14px;padding:8px;}
+.lp-allf > summary::-webkit-details-marker,.lp-faq-more > summary::-webkit-details-marker{display:none;}
+.lp-allf > summary::after,.lp-faq-more > summary::after{content:" ▾";}
+.lp-allf[open] > summary::after,.lp-faq-more[open] > summary::after{content:" ▴";}
+.lp-allf .ml-features{border-top:none;padding-top:20px;}
+.lp-pricing{padding-top:76px;}
+.lp-v2 .lp-pricing h2{margin:10px 0 16px;}
+.lp-price-cta{text-align:center;margin-top:22px;}
+.lp-faq{border-top:none;padding-top:60px;}
+.lp-faq-more{margin-top:4px;}
+.lp-faq-more .ml-faq-list{margin-top:10px;}
+.lp-school{margin:40px 0 0;border-radius:20px;padding:30px 34px;display:grid;grid-template-columns:1.2fr 1fr;gap:34px;align-items:center;background:linear-gradient(120deg,rgba(111,168,255,.10),rgba(62,214,181,.06) 60%,transparent),var(--surface);border:1px solid rgba(111,168,255,.30);scroll-margin-top:20px;}
+.lp-school h2{font-family:'Space Grotesk',Inter,sans-serif;font-size:26px;line-height:1.2;margin:10px 0;}
+.lp-school p{color:var(--text-dim);font-size:15px;line-height:1.55;margin:0 0 16px;}
+.lp-school p b{color:var(--text);}
+.lp-btn-blue{border:1px solid rgba(111,168,255,.5)!important;color:#6FA8FF!important;background:none!important;}
+.lp-sbil{background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:18px;}
+.lp-kp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;}
+.lp-kp div{background:var(--surface-2);border-radius:10px;padding:10px;}
+.lp-kp span{display:block;font-size:11px;color:var(--text-faint);}
+.lp-kp b{display:block;font:700 18px 'JetBrains Mono',ui-monospace,monospace;margin-top:3px;}
+.lp-sft{margin-top:12px;font-size:11.5px;color:var(--text-faint);display:flex;gap:14px;flex-wrap:wrap;}
+.lp-sft span::before{content:"✓ ";color:var(--accent);}
+.lp-final{margin:50px 0 50px;border-radius:22px;padding:46px 24px;text-align:center;background:radial-gradient(600px 240px at 50% 0%,rgba(62,214,181,.18),transparent 70%),var(--surface);border:1px solid rgba(62,214,181,.35);}
+.lp-final h2{font-family:'Space Grotesk',Inter,sans-serif;font-size:34px;margin:0;}
+.lp-final p{color:var(--text-dim);font-size:16px;margin:12px 0 24px;}
+#lp-why,#lp-how,#lp-pricing,#lp-faq{scroll-margin-top:20px;}
+.lp-school-modal ol{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:10px;color:var(--text-dim);font-size:13.5px;line-height:1.55;}
+.lp-school-modal ol b{color:var(--text);}
+@media (prefers-reduced-motion:reduce){ .lp-line{animation:none;stroke-dashoffset:0;} .lp-area,.lp-toast{animation:none;opacity:1;transform:none;} .lp-alert i{animation:none;} }
+@media (max-width:1000px){
+  .lp-links{display:none;}
+  .lp-hero{grid-template-columns:1fr;padding:36px 0 30px;gap:24px;}
+  .lp-hero h1{font-size:38px;}
+  .lp-sub{font-size:15.5px;margin:16px 0 20px;}
+  .lp-demo{height:330px;}
+  .lp-net{width:min(350px,92%);top:0;} .lp-curve,.lp-alert{display:none;}
+  .lp-toast{left:6%;top:auto;bottom:0;width:min(390px,88%);}
+  .lp-proof{grid-template-columns:1fr;gap:18px;} .lp-logos{justify-content:flex-start;} .lp-stats{gap:22px;flex-wrap:wrap;}
+  .lp-ben,.lp-ben.rev{grid-template-columns:1fr;gap:26px;margin-bottom:50px;} .lp-ben.rev .lp-btxt{order:0;}
+  .lp-steps,.lp-school{grid-template-columns:1fr;}
+  .lp-sec{padding-top:50px;} .lp-sec-h h2,.lp-pricing h2,.lp-faq h2{font-size:28px;}
+  .lp-fr{grid-template-columns:110px 1fr 76px;} .lp-fr .lp-pill{display:none;}
+  .lp-pth{grid-template-columns:1fr;}
+  .lp-nav-cta{display:none;}
+}
+
 /* Profil › Connexions (12/12/2026) */
 .cx-page{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start;}
 .cx-intro h2{font-family:'Space Grotesk',Inter,sans-serif;font-size:20px;margin:0;}
@@ -4047,145 +4196,132 @@ html{overflow-x:clip;}
 </head>
 <body>
 
-<div id="marketing-landing" class="marketing-landing">
+<div id="marketing-landing" class="marketing-landing lp-v2">
   <div id="aff-ticker-landing"></div>
-  <header class="ml-topbar">
+  <!-- LANDING v2 (14/12/2026) : « Ton vrai net ». Ancienne version archivée dans
+       archive/index-landing-v1-20261214.html (et dans l'historique GitHub). -->
+  <header class="ml-topbar lp-nav">
     <div class="ml-brand ml-brand-home" role="link" tabindex="0" title="Retour en haut de la page" aria-label="Contralytix — retour en haut de la page" onclick="window.scrollTo({top:0,behavior:'smooth'})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
       <img src="/favicon.png" alt="Contralytix" width="28" height="28" style="border-radius:6px;" onerror="this.style.display='none'"/>
       <span>Contralyti<span class="brand-x">x</span></span>
     </div>
-    <a href="#loading" data-ml-auth="login" class="btn btn-outline btn-sm">Se connecter</a>
+    <nav class="lp-links" aria-label="Sections de la page">
+      <a href="#lp-how">Comment ça marche</a><a href="#lp-pricing">Tarifs</a><a href="#lp-faq">FAQ</a><a href="#ecoles">Écoles de trading</a>
+    </nav>
+    <div class="lp-navr">
+      <a href="#loading" data-ml-auth="login" class="btn btn-ghost btn-sm">Se connecter</a>
+      <a href="#loading" data-ml-auth="signup" class="btn btn-primary btn-sm lp-nav-cta">Commencer gratuitement</a>
+    </div>
   </header>
 
   <div id="ml-maintenance-banner" class="announce-banner announce-warning" style="display:none;justify-content:center;text-align:center;"></div>
 
   <main>
-    <section class="ml-hero">
-      <h1>Contralytix — la gestion financière de tes comptes Prop Firm, enfin centralisée</h1>
-      <p class="ml-sub">
-        Contralytix est l'outil de gestion financière propfirm pensé pour les traders financés (funded traders) :
-        suivez tous vos comptes Challenge, PA (compte financé) et Live, toutes PropFirms confondues, avec vos
-        dépenses, vos payouts et votre comptabilité de trading réunis dans un seul tableau de bord clair.
-      </p>
-      <div class="ml-hero-ctas">
-        <a href="#loading" data-ml-auth="signup" class="btn btn-primary">Créer un compte gratuit</a>
-        <a href="#loading" data-ml-auth="login" class="btn btn-outline">Se connecter</a>
+    <section class="lp-hero">
+      <div class="lp-hero-txt">
+        <p class="lp-eyebrow">Gestion financière de tes comptes prop firm</p>
+        <h1><span class="lp-h1-a">Tes payouts, c’est bien.</span><br><em>Ton vrai net,</em> c’est mieux.</h1>
+        <p class="lp-sub">Challenges, activations, resets, abonnements : Contralytix fait <b>le compte que les captures de payouts ne montrent jamais</b>. Et son radar te prévient <b>avant qu’un compte funded ne soit fermé pour inactivité</b>.</p>
+        <div class="lp-ctas">
+          <a href="#loading" data-ml-auth="signup" class="btn btn-primary lp-cta">Calculer mon vrai net — gratuit</a>
+          <a href="#lp-why" class="btn btn-ghost lp-cta2">Voir ce que ça donne ↓</a>
+        </div>
+        <ul class="lp-reass"><li>Gratuit pour démarrer</li><li>Sans carte bancaire</li><li>1 mois Premium offert</li></ul>
       </div>
-      <div class="ml-hero-visual">
-        <div class="ml-browser-frame">
-          <div class="ml-browser-dots"><span></span><span></span><span></span></div>
-          <img src="assets/manuel/03-dashboard.jpg" alt="Tableau de bord Contralytix : indicateurs clés, alertes et délais moyens de gestion propfirm" loading="lazy" onerror="this.closest('.ml-hero-visual').style.display='none'"/>
+      <div class="lp-demo" aria-label="Aperçu du tableau de bord Contralytix, avec des données d’exemple" role="img">
+        <div class="lp-card lp-net">
+          <div class="lp-t">Ton vrai net · exemple</div>
+          <div class="lp-big" data-lp-count="12330">+12 330 $</div>
+          <div class="lp-roi">ROI <b>+201 %</b> sur ce que tu as dépensé</div>
+          <div class="lp-rows">
+            <div><span>Payouts encaissés</span><b class="pos">+18 450 $</b></div>
+            <div><span>Challenges et activations</span><b class="neg">−4 980 $</b></div>
+            <div><span>Resets et abonnements</span><b class="neg">−1 140 $</b></div>
+          </div>
+          <div class="lp-split"><i style="width:75%;background:var(--accent)"></i><i style="width:20%;background:var(--danger)"></i><i style="width:5%;background:#FF8E7E"></i></div>
+        </div>
+        <div class="lp-card lp-alert"><i></i>Apex 100K : 2 jours avant inactivité</div>
+        <div class="lp-card lp-curve">
+          <div class="lp-ct"><span>Net cumulé</span><b>+12 330 $</b></div>
+          <svg viewBox="0 0 294 110" aria-hidden="true"><defs><linearGradient id="lpg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3ED6B5" stop-opacity=".35"/><stop offset="1" stop-color="#3ED6B5" stop-opacity="0"/></linearGradient></defs>
+            <line x1="0" x2="294" y1="78" y2="78" stroke="#232D38" stroke-dasharray="3 4"/>
+            <path class="lp-area" d="M0,78 L30,86 L60,92 L90,70 L120,74 L150,52 L180,58 L210,36 L240,40 L270,18 L294,10 L294,110 L0,110Z" fill="url(#lpg1)"/>
+            <path class="lp-line" d="M0,78 L30,86 L60,92 L90,70 L120,74 L150,52 L180,58 L210,36 L240,40 L270,18 L294,10" fill="none" stroke="#3ED6B5" stroke-width="2.5" stroke-linejoin="round" pathLength="1"/></svg>
+        </div>
+        <div class="lp-card lp-toast"><div class="lp-ic">$</div><div><b>Lucid 50K : payout possible vendredi</b><small>Encore 1 journée à +150 $ · jusqu’à 1 850 $</small></div></div>
+      </div>
+    </section>
+
+    <section class="lp-proof" aria-label="Contralytix en chiffres">
+      <div class="lp-stats" id="lp-stats"></div>
+      <div class="lp-logos" id="lp-logos">
+        <span class="lp-logo">Lucid</span><span class="lp-logo">Apex</span><span class="lp-logo">Bulenox</span><span class="lp-logo">Funded Futures Family</span><span class="lp-logo">TradeDay</span><span class="lp-logo">Take Profit Trader</span><span class="lp-logo">Funded Next</span><span class="lp-logo">Topstep</span>
+      </div>
+    </section>
+
+    <section class="lp-sec" id="lp-why">
+      <div class="lp-sec-h"><p class="lp-eyebrow">Pourquoi Contralytix</p><h2>Ce que ton journal de trading ne te dit pas</h2><p>Ton journal compte tes trades. Contralytix compte ton argent, ce qu’il te manque pour être payé, et les jours qu’il te reste avant de perdre un compte.</p></div>
+
+      <div class="lp-ben">
+        <div class="lp-btxt"><div class="lp-num">01</div><h3>Ton vrai net, prop firm par prop firm</h3><p>Chaque challenge, activation, reset et abonnement face à chaque payout. Tu vois enfin quelle prop firm te rapporte et laquelle te coûte.</p>
+          <ul><li>Rentabilité réelle et ROI par prop firm</li><li>Frais généraux (TradingView, données) inclus</li><li id="ml-why-fiscalite">Prêt pour la déclaration (micro-BNC)</li></ul></div>
+        <div class="lp-vis" aria-hidden="true">
+          <div class="lp-lab">Net réel par prop firm · exemple</div>
+          <div class="lp-fr"><b>Lucid</b><span class="lp-bar"><i style="width:82%;background:var(--accent)"></i></span><span class="lp-v pos">+8 410 $</span><span class="lp-pill g">ROI +412 %</span></div>
+          <div class="lp-fr"><b>Take Profit Trader</b><span class="lp-bar"><i style="width:46%;background:var(--accent)"></i></span><span class="lp-v pos">+3 920 $</span><span class="lp-pill g">+168 %</span></div>
+          <div class="lp-fr"><b>Funded Futures Family</b><span class="lp-bar"><i style="width:22%;background:var(--accent)"></i></span><span class="lp-v pos">+1 240 $</span><span class="lp-pill g">+61 %</span></div>
+          <div class="lp-fr"><b>Apex</b><span class="lp-bar"><i style="width:30%;background:var(--danger)"></i></span><span class="lp-v neg">−1 240 $</span><span class="lp-pill r">−38 %</span></div>
+        </div>
+      </div>
+
+      <div class="lp-ben rev">
+        <div class="lp-btxt"><div class="lp-num">02</div><h3>Sache quand tu seras payé</h3><p>Chaque compte funded lu avec les règles de sa prop firm : jours, buffer, cohérence. Contralytix te dit ce qu’il te manque et quand demander ton payout.</p>
+          <ul><li>Catalogue des règles de payout officielles</li><li>Date de payout estimée à ton rythme</li><li>Trading plan avec la target du jour</li></ul></div>
+        <div class="lp-vis" aria-hidden="true">
+          <div class="lp-flex"><b>Lucid 50K · exemple</b><span class="lp-pill g">Payout vendredi</span></div>
+          <div class="lp-pth">
+            <div><span>Jours qualifiants</span><b>4 / 5</b><span class="lp-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+            <div><span>Buffer</span><b>2 340 / 2 100 $</b><span class="lp-bar"><i style="width:100%;background:var(--accent)"></i></span></div>
+            <div><span>Cohérence</span><b>31 % / 40 %</b><span class="lp-bar"><i style="width:62%;background:var(--accent)"></i></span></div>
+          </div>
+          <div class="lp-verdict"><b>Il te manque 1 journée à +150 $</b> pour demander jusqu’à 1 850 $.</div>
+        </div>
+      </div>
+
+      <div class="lp-ben">
+        <div class="lp-btxt"><div class="lp-num">03 · Radar d’inactivité</div><h3>Ne perds plus un compte funded pour inactivité</h3><p>Chaque prop firm a sa règle : 7 jours chez l’une, 30 chez l’autre, parfois un trade minimum. Le radar connaît la règle officielle de chaque compte et te prévient avant la fermeture, pas après.</p>
+          <ul><li>Règles d’inactivité officielles de chaque prop firm, déjà au catalogue</li><li>Jours restants compte par compte, du plus urgent au plus tranquille</li><li>Alerte dans l’app et rappel dans ton résumé hebdo par email</li><li>Tes propres règles si ta formule est particulière</li></ul></div>
+        <div class="lp-vis lp-radar" aria-hidden="true">
+          <div class="lp-flex"><b>Radar d’inactivité · exemple</b><span class="lp-pill r">1 compte en danger</span></div>
+          <div class="lp-rr"><div><b>Apex 100K</b><small>dernier trade il y a 8 jours · règle : 10 jours</small></div><span class="lp-dots"><i class="on"></i><i class="on"></i><i class="x"></i><i class="x"></i><i class="x"></i></span><span class="lp-pill r">2 j restants</span></div>
+          <div class="lp-rr"><div><b>TPT 50K PRO</b><small>dernier trade il y a 4 jours · règle : 10 jours</small></div><span class="lp-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="x"></i><i></i></span><span class="lp-pill y">6 j</span></div>
+          <div class="lp-rr"><div><b>Lucid 50K</b><small>tradé hier · règle : 30 jours</small></div><span class="lp-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="lp-pill g">29 j</span></div>
+          <div class="lp-verdict danger"><b>Apex 100K : passe un trade avant jeudi</b> pour garder ton compte et ses 2 340 $ de profit.</div>
+        </div>
+      </div>
+
+      <div class="lp-ben rev">
+        <div class="lp-btxt"><div class="lp-num">04</div><h3>Garde la main sur ton risque</h3><p>Marge de drawdown consommée, target du jour, annonces économiques : tu sais où tu en es avant de cliquer.</p>
+          <ul><li>Alertes de risque et marge de drawdown</li><li>Trading plan et target du jour</li><li>Alerte 15 min avant les annonces fortes</li></ul></div>
+        <div class="lp-vis" aria-hidden="true">
+          <div class="lp-lab">Marge de drawdown consommée · exemple</div>
+          <div class="lp-fr three"><b>Apex 100K</b><span class="lp-bar"><i style="width:84%;background:var(--danger)"></i></span><span class="lp-v neg">84 %</span></div>
+          <div class="lp-fr three"><b>FFF 50K</b><span class="lp-bar"><i style="width:41%;background:var(--dm-yellow)"></i></span><span class="lp-v" style="color:var(--dm-yellow)">41 %</span></div>
+          <div class="lp-fr three"><b>Lucid 50K</b><span class="lp-bar"><i style="width:18%;background:var(--accent)"></i></span><span class="lp-v pos">18 %</span></div>
+          <div class="lp-verdict danger"><b>CPI (USD) dans 12 min</b> · annonce à fort impact.</div>
         </div>
       </div>
     </section>
 
-    <section class="ml-features" style="padding:0 0 40px;border-top:none;">
-      <div class="ml-feature-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));">
-        <article class="ml-feature-card">
-          <div class="ml-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5Z"/><path d="M3 13l9 5 9-5"/></svg></div>
-          <h3>Pensé pour le multi-comptes prop firm</h3>
-          <p>Pas un journal de trading généraliste : chaque écran est construit autour de la réalité d'un trader funded — Challenge, PA, Live, plusieurs PropFirms, plusieurs traders.</p>
-        </article>
-        <article class="ml-feature-card" id="ml-why-fiscalite">
-          <div class="ml-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4.5c0-.8.7-1.5 2-1.5h6.5v17H6c-1.3 0-2 .5-2 1.5V4.5Z"/><path d="M20 4.5c0-.8-.7-1.5-2-1.5h-6.5v17H18c1.3 0 2 .5 2 1.5V4.5Z"/></svg></div>
-          <h3>Un module Fiscalité micro-BNC dédié</h3>
-          <p>Seuils, franchise de TVA et échéances URSSAF suivis automatiquement à partir de tes payouts réels — une fonctionnalité que nous n'avons trouvée chez aucun concurrent équivalent.</p>
-        </article>
-        <article class="ml-feature-card">
-          <div class="ml-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg></div>
-          <h3>Tes données ne sont jamais revendues</h3>
-          <p>Hébergement et paiement confiés à des prestataires reconnus (Supabase, Stripe), jamais à des courtiers de données. Suppression de compte en un clic si tu changes d'avis. Détail complet dans notre politique de confidentialité.</p>
-        </article>
+    <section class="lp-sec" id="lp-how">
+      <div class="lp-sec-h"><p class="lp-eyebrow">Comment ça marche</p><h2>Ton vrai net en 5 minutes</h2></div>
+      <div class="lp-steps">
+        <div class="lp-step"><div class="lp-sn">1</div><h3>Ajoute tes comptes</h3><p>Une capture d’écran, un export CSV ou la synchro automatique : tes comptes arrivent tout seuls.</p><div class="lp-chips"><span>Capture d’écran</span><span>CSV Tradovate / Rithmic</span><span>Synchro Deltalytix</span></div></div>
+        <div class="lp-step"><div class="lp-sn">2</div><h3>Tes dépenses et payouts se rangent</h3><p>Prix des challenges et des activations pré-remplis depuis le catalogue. Tu ajoutes tes payouts en deux clics.</p></div>
+        <div class="lp-step"><div class="lp-sn">3</div><h3>Tu pilotes</h3><p>Ton vrai net, ton prochain payout, tes alertes. Et chaque semaine, un bilan prêt à partager.</p></div>
       </div>
-    </section>
-
-    <section class="ml-tour">
-      <div class="ml-tour-row">
-        <div class="ml-tour-text">
-          <h2>Tous vos comptes, un seul écran</h2>
-          <p>Challenge, PA (compte financé) et Live : chaque compte de chaque trader et de chaque PropFirm apparaît sous forme de carte claire, avec statut, taille, dépenses et payouts cumulés. Filtrez et regroupez par PropFirm, type, taille ou statut en un clic.</p>
-        </div>
-        <div class="ml-tour-visual">
-          <div class="ml-browser-frame">
-            <div class="ml-browser-dots"><span></span><span></span><span></span></div>
-            <img src="assets/manuel/06c-comptes-inactivite.jpg" alt="Liste des comptes prop firm avec totaux, net réel et suivi d'inactivité" loading="lazy" onerror="this.closest('.ml-tour-visual').style.display='none'"/>
-          </div>
-        </div>
-      </div>
-      <div class="ml-tour-row ml-tour-row-reverse">
-        <div class="ml-tour-text">
-          <h2>Un bilan visuel prêt à partager</h2>
-          <p>Générez chaque mois des cartes de résultats par trader et par PropFirm, exportables en image, pour vos vidéos YouTube ou vos réseaux sociaux — sans retoucher quoi que ce soit dans un logiciel de design.</p>
-        </div>
-        <div class="ml-tour-visual">
-          <div class="ml-browser-frame">
-            <div class="ml-browser-dots"><span></span><span></span><span></span></div>
-            <img src="assets/manuel/09-bilan.jpg" alt="Cartes de bilan visuel mensuelles exportables en image" loading="lazy" onerror="this.closest('.ml-tour-visual').style.display='none'"/>
-          </div>
-        </div>
-      </div>
-      <div class="ml-tour-row">
-        <div class="ml-tour-text">
-          <h2>Comparez vos PropFirms entre elles</h2>
-          <p>Taux de réussite, dépenses, payouts, résultat net : un comparatif trié et exportable pour savoir quelles PropFirms sont réellement rentables pour vous.</p>
-        </div>
-        <div class="ml-tour-visual">
-          <div class="ml-browser-frame">
-            <div class="ml-browser-dots"><span></span><span></span><span></span></div>
-            <img src="assets/manuel/12-comparatif.jpg" alt="Comparatif des PropFirms : taux de réussite, dépenses, payouts et résultat net" loading="lazy" onerror="this.closest('.ml-tour-visual').style.display='none'"/>
-          </div>
-        </div>
-      </div>
-      <div class="ml-tour-row ml-tour-row-reverse">
-        <div class="ml-tour-text">
-          <h2>Ton net réel, pas tes captures de payouts</h2>
-          <p>Un payout ne dit rien des challenges achetés pour l'obtenir. Contralytix calcule ton résultat réel — payouts moins achats, mensualités, activations, resets et frais généraux — avec la courbe de ton net cumulé, ton entonnoir challenge → payout, ton coût par payout et la rentabilité de chaque PropFirm.</p>
-        </div>
-        <div class="ml-tour-visual">
-          <div class="ml-browser-frame">
-            <div class="ml-browser-dots"><span></span><span></span><span></span></div>
-            <img src="assets/manuel/17-rentabilite.jpg" alt="Page Rentabilité réelle : net réel, courbe du net cumulé et entonnoir challenge vers payout" loading="lazy" onerror="this.closest('.ml-tour-visual').style.display='none'"/>
-          </div>
-        </div>
-      </div>
-      <div class="ml-tour-row">
-        <div class="ml-tour-text">
-          <h2>Écoles de trading : publiez un bilan que personne ne peut contester</h2>
-          <p>Avec l'espace Communauté, vos élèves rejoignent une cohorte et Contralytix calcule le bilan du groupe à partir de leurs vrais comptes : net total, % d'élèves rentables, médiane, répartition, entonnoir. Anonyme, consenti, calculé côté serveur — et partageable en un lien public.</p>
-        </div>
-        <div class="ml-tour-visual">
-          <div class="ml-browser-frame">
-            <div class="ml-browser-dots"><span></span><span></span><span></span></div>
-            <img src="assets/manuel/18b-bilan-public.jpg" alt="Bilan public d'une cohorte d'élèves : résultat net, pourcentage de membres rentables, médiane" loading="lazy" onerror="this.closest('.ml-tour-visual').style.display='none'"/>
-          </div>
-        </div>
-      </div>
-      <div class="ml-tour-row ml-tour-row-reverse">
-        <div class="ml-tour-text">
-          <h2>Tes comptes importés en une capture d'écran</h2>
-          <p>Fini de recopier des numéros à rallonge. Fais une capture de la liste de tes comptes — Rithmic, ATAS, Tradovate ou le tableau de bord de ta prop firm — et colle-la : Contralytix lit les numéros, reconnaît la PropFirm, la taille et le type quand ils sont affichés, et ignore les comptes de démo. Tu vérifies, tu valides, c'est créé. La capture n'est jamais enregistrée.</p>
-        </div>
-        <div class="ml-tour-visual">
-          <div class="ml-browser-frame">
-            <div class="ml-browser-dots"><span></span><span></span><span></span></div>
-            <img src="assets/manuel/06d-import-capture.jpg" alt="Import de comptes prop firm depuis une capture d'écran Rithmic, ATAS, Tradovate ou dashboard de prop firm" loading="lazy" onerror="this.closest('.ml-tour-visual').style.display='none'"/>
-          </div>
-        </div>
-      </div>
-      <div class="ml-tour-row">
-        <div class="ml-tour-text">
-          <h2>Ne perds plus un compte financé pour inactivité</h2>
-          <p>Un PA fermé parce que tu n'as pas tradé à temps, c'est un payout qui s'envole. Le Radar inactivité suit chaque compte financé selon la règle officielle de sa PropFirm — catalogue vérifié et sourcé de 14 PropFirms de futures — ou ta propre règle, classe tes comptes par urgence et te prévient dès qu'il ne reste que 3 jours. Tu l'actives si tu veux, tu le coupes quand tu veux.</p>
-        </div>
-        <div class="ml-tour-visual">
-          <div class="ml-browser-frame">
-            <div class="ml-browser-dots"><span></span><span></span><span></span></div>
-            <img src="assets/manuel/19-radar.jpg" alt="Radar inactivité : comptes prop firm financés triés par urgence avant fermeture pour inactivité" loading="lazy" onerror="this.closest('.ml-tour-visual').style.display='none'"/>
-          </div>
-        </div>
-      </div>
-    </section>
-
+      <details class="lp-allf" id="lp-allf">
+        <summary>Toutes les fonctionnalités</summary>
     <section class="ml-features">
       <h2>Tout ce qu'il faut pour piloter tes comptes Prop Firm</h2>
       <p class="ml-features-sub">Une seule application pour remplacer le tableur Excel, le carnet de notes et les captures d'écran éparpillées.</p>
@@ -4291,8 +4427,12 @@ html{overflow-x:clip;}
       </div>
     </section>
 
-    <section class="ml-pricing">
-      <h2>Des formules simples, à commencer gratuitement</h2>
+      </details>
+    </section>
+
+    <section class="ml-pricing lp-pricing" id="lp-pricing">
+      <p class="lp-eyebrow" style="text-align:center;">Tarifs</p>
+      <h2>Commence gratuitement</h2>
       <p class="ml-trial-pill"><span>1 mois de Premium offert, sans carte bancaire, à activer quand tu veux</span></p>
       <div class="ml-pricing-grid" id="ml-pricing-grid">
         <div class="ml-pricing-card">
@@ -4352,11 +4492,35 @@ html{overflow-x:clip;}
         </div>
       </div>
       <p class="ml-pricing-note">Code promo disponible une fois connecté. Sans engagement, résiliable à tout moment depuis ton espace. À la fin de l’essai, tu repasses en Free si tu ne t’abonnes pas : tes données restent.</p>
+      <div class="lp-price-cta"><a href="#loading" data-ml-auth="signup" class="btn btn-primary lp-cta">Commencer gratuitement</a></div>
     </section>
 
-    <section class="ml-faq">
+
+    <section class="ml-faq lp-faq" id="lp-faq">
       <h2>Questions fréquentes</h2>
       <div class="ml-faq-list">
+        <details class="ml-faq-item">
+          <summary>Qu'est-ce que Contralytix ?</summary>
+          <p>Contralytix est un outil de gestion financière pour traders prop firm : il centralise le suivi de tes comptes Challenge, PA (compte financé) et Live, toutes PropFirms confondues, avec tes dépenses, tes payouts et ta comptabilité de trading dans un seul tableau de bord.</p>
+        </details>
+        <details class="ml-faq-item">
+          <summary>Comment Contralytix calcule-t-il mon net réel ?</summary>
+          <p>Payouts reçus moins toutes tes dépenses : achats de challenges, mensualités, frais d'activation, resets et, si tu le souhaites, frais généraux (abonnements, données de marché, VPS…). Tout est converti au taux BCE du jour de chaque opération quand tes comptes sont dans plusieurs devises.</p>
+        </details>
+        <details class="ml-faq-item">
+          <summary>Contralytix peut-il m'éviter une fermeture de compte pour inactivité ?</summary>
+          <p>Oui, avec le Radar inactivité (formules Premium et Lifetime) : chaque compte financé suit la règle d'inactivité officielle de sa PropFirm (catalogue vérifié et sourcé de 14 PropFirms de futures) ou ta propre règle, et Contralytix classe tes comptes financés par urgence et t'alerte dès qu'il reste 3 jours. Tes journées tradées se pointent en un clic pour plusieurs comptes, ou <b>automatiquement si tu connectes Deltalytix</b> (beta), qui transmet ton P&amp;L de chaque journée. Le Radar ne s'active que si tu le choisis.</p>
+        </details>
+        <details class="ml-faq-item">
+          <summary>Mes données sont-elles en sécurité ?</summary>
+          <p>Oui : la connexion se fait sans mot de passe (code à usage unique par e-mail, ou Google), chaque donnée est protégée par des règles d'accès appliquées enregistrement par enregistrement, et le paiement est géré par Stripe — Contralytix ne stocke jamais tes coordonnées bancaires. Le détail complet (sous-traitants, durées de conservation, tes droits RGPD) est dans notre <a href="#" id="ml-faq-confidentialite-link">politique de confidentialité</a>.</p>
+        </details>
+        <details class="ml-faq-item">
+          <summary>Contralytix est-il gratuit ?</summary>
+          <p>Oui, une formule Free permet de démarrer sans engagement avec jusqu'à 2 traders et un suivi de base des payouts. Des formules Premium (mensuelle/annuelle) et Lifetime débloquent les comptes illimités, les exports et le bilan visuel.</p>
+        </details>
+        <details class="lp-faq-more"><summary>Voir les 10 autres questions</summary>
+          <div class="ml-faq-list">
         <details class="ml-faq-item">
           <summary>Comment savoir quand demander un payout sur mon compte financé prop firm ?</summary>
           <p>La fiche « Prochain payout » de Contralytix applique les règles de payout de ta prop firm (jours minimum, cohérence, buffer, retrait minimum, plafond) à ton compte PA : elle indique si tu peux demander ton payout, le montant possible, le montant reçu estimé selon le split, et ce qu'il te manque sinon.</p>
@@ -4368,10 +4532,6 @@ html{overflow-x:clip;}
         <details class="ml-faq-item">
           <summary>Où trouver les règles des comptes financés Apex, Lucid, Bulenox ou TradeDay ?</summary>
           <p>Dans le catalogue prop firm de Contralytix : drawdown EOD ou intraday, buffer, jours minimum, cohérence, retrait minimum, plafonds, split et DLL de chaque formule financée, relevés sur les sites officiels et contrôlés avec deux sources indépendantes.</p>
-        </details>
-        <details class="ml-faq-item">
-          <summary>Qu'est-ce que Contralytix ?</summary>
-          <p>Contralytix est un outil de gestion financière pour traders prop firm : il centralise le suivi de tes comptes Challenge, PA (compte financé) et Live, toutes PropFirms confondues, avec tes dépenses, tes payouts et ta comptabilité de trading dans un seul tableau de bord.</p>
         </details>
         <details class="ml-faq-item">
           <summary>Contralytix convient-il à un trader funded sur plusieurs PropFirms ?</summary>
@@ -4386,10 +4546,6 @@ html{overflow-x:clip;}
           <p>Oui : la page « Frais généraux » suit tout ce qui n'est pas rattaché à un compte prop firm précis — abonnement à Contralytix lui-même, flux de données de marché (CME, CBOT...), hébergement, logiciels, formation... Ponctuels ou récurrents (mensuel/annuel), avec génération automatique des échéances.</p>
         </details>
         <details class="ml-faq-item">
-          <summary>Comment Contralytix calcule-t-il mon net réel ?</summary>
-          <p>Payouts reçus moins toutes tes dépenses : achats de challenges, mensualités, frais d'activation, resets et, si tu le souhaites, frais généraux (abonnements, données de marché, VPS…). Tout est converti au taux BCE du jour de chaque opération quand tes comptes sont dans plusieurs devises.</p>
-        </details>
-        <details class="ml-faq-item">
           <summary>Je dirige une école de trading : comment publier le bilan réel de mes élèves ?</summary>
           <p>Avec l'espace Communauté : tu crées une cohorte, tes élèves la rejoignent avec un code et donnent leur accord. Contralytix calcule le bilan du groupe à partir de leurs vrais comptes — net total, % d'élèves rentables, médiane, entonnoir — sans jamais te montrer leurs chiffres individuels (rien n'est affiché sous 5 membres actifs). Le bilan peut être partagé en un lien public.</p>
         </details>
@@ -4397,33 +4553,34 @@ html{overflow-x:clip;}
           <summary>Puis-je importer mes comptes prop firm sans tout ressaisir ?</summary>
           <p>Oui, de deux façons, depuis « Importer mes comptes » sur la page Comptes. <b>Avec Deltalytix</b> (beta) : si tu utilises déjà Deltalytix, connecte-le et tes comptes arrivent avec leur numéro, leur taille, leur plateforme (Tradovate, Rithmic…) et leur date de début. <b>Par capture d'écran</b> : Contralytix lit la liste de tes comptes (Rithmic, ATAS, Tradovate, tableau de bord de ta prop firm…), plusieurs captures d'un coup si besoin. Tu peux aussi combiner les deux : Deltalytix ramène tout, et une capture de tes comptes actifs ne coche que ceux-là. Les comptes de démo sont ignorés, tu vérifies la liste avant de valider, et la capture n'est jamais enregistrée.</p>
         </details>
-        <details class="ml-faq-item">
-          <summary>Contralytix peut-il m'éviter une fermeture de compte pour inactivité ?</summary>
-          <p>Oui, avec le Radar inactivité (formules Premium et Lifetime) : chaque compte financé suit la règle d'inactivité officielle de sa PropFirm (catalogue vérifié et sourcé de 14 PropFirms de futures) ou ta propre règle, et Contralytix classe tes comptes financés par urgence et t'alerte dès qu'il reste 3 jours. Tes journées tradées se pointent en un clic pour plusieurs comptes, ou <b>automatiquement si tu connectes Deltalytix</b> (beta), qui transmet ton P&amp;L de chaque journée. Le Radar ne s'active que si tu le choisis.</p>
-        </details>
         <details class="ml-faq-item" id="ml-faq-deltalytix">
           <summary>Contralytix fonctionne-t-il avec Deltalytix ?</summary>
           <p>Oui, en beta. Si tu utilises Deltalytix pour suivre tes trades, tu peux le connecter à Contralytix en quelques secondes (Profil → Connexions, ou « Importer mes comptes »), sans recopier de mot de passe : tu autorises simplement Contralytix à <b>lire</b> tes comptes dans Deltalytix. Tu récupères alors tes comptes, leur plateforme et leur dernier trade, le pointage automatique du Radar inactivité, et une alerte quand un compte a atteint sa limite de perte. Les deux outils se complètent : Deltalytix analyse ton trading, Contralytix gère tes comptes, tes dépenses et tes payouts. Deltalytix est un service indépendant, non affilié à Contralytix ; tu te déconnectes à tout moment.</p>
         </details>
         <details class="ml-faq-item">
-          <summary>Contralytix est-il gratuit ?</summary>
-          <p>Oui, une formule Free permet de démarrer sans engagement avec jusqu'à 2 traders et un suivi de base des payouts. Des formules Premium (mensuelle/annuelle) et Lifetime débloquent les comptes illimités, les exports et le bilan visuel.</p>
-        </details>
-        <details class="ml-faq-item">
-          <summary>Mes données sont-elles en sécurité ?</summary>
-          <p>Oui : la connexion se fait sans mot de passe (code à usage unique par e-mail, ou Google), chaque donnée est protégée par des règles d'accès appliquées enregistrement par enregistrement, et le paiement est géré par Stripe — Contralytix ne stocke jamais tes coordonnées bancaires. Le détail complet (sous-traitants, durées de conservation, tes droits RGPD) est dans notre <a href="#" id="ml-faq-confidentialite-link">politique de confidentialité</a>.</p>
-        </details>
-        <details class="ml-faq-item">
           <summary>Puis-je annuler mon abonnement à tout moment ?</summary>
           <p>Oui, sans engagement : les formules mensuelle et annuelle se résilient à tout moment depuis ton espace d'abonnement, avant la prochaine échéance. La résiliation prend effet à la fin de la période déjà payée.</p>
+        </details>
+          </div>
         </details>
       </div>
     </section>
 
-    <section class="ml-final-cta">
-      <a href="#loading" data-ml-auth="signup" class="btn btn-primary">Rejoindre Contralytix gratuitement</a>
-      <div class="ml-community">Rejoins la communauté : questions, nouveautés, bilans en vidéo.</div>
-      <div class="ml-social"><a href="https://discord.gg/mCtStKZUJj" target="_blank" rel="noopener" aria-label="Contralytix sur Discord"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.873-1.295 1.226-1.994a.076.076 0 0 0-.042-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.927 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .079.009c.12.099.246.198.373.292a.077.077 0 0 1-.007.128 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.041.107c.36.698.772 1.363 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.055c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.029ZM8.02 15.331c-1.182 0-2.157-1.086-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.332-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.332-.946 2.418-2.157 2.418Z"/></svg>Discord</a><a href="https://www.youtube.com/@Contralytix" target="_blank" rel="noopener" aria-label="Contralytix sur YouTube"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814ZM9.545 15.568V8.432L15.818 12l-6.273 3.568Z"/></svg>YouTube</a><a href="https://www.tiktok.com/@contralytix" target="_blank" rel="noopener" aria-label="Contralytix sur TikTok"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07Z"/></svg>TikTok</a></div>
+    <section class="lp-school" id="ecoles">
+      <div><p class="lp-eyebrow lp-blue">Écoles de trading</p><h2>Tu diriges une école ? Publie le bilan réel de tes élèves.</h2>
+        <p>Le mode École réunit les comptes de tes élèves dans un bilan <b>anonymisé et impossible à truquer</b> : taux de réussite, payouts, médianes. De quoi prouver tes résultats sans captures d’écran.</p>
+        <div class="lp-ctas"><button type="button" class="btn lp-btn-blue" onclick="lpSchoolModal()">Découvrir le mode École →</button><a class="btn btn-ghost" href="https://discord.gg/mCtStKZUJj" target="_blank" rel="noopener">Nous contacter</a></div></div>
+      <div class="lp-sbil" aria-hidden="true">
+        <div class="lp-flex"><b>Bilan de l’école · exemple</b><span>42 élèves · données anonymisées</span></div>
+        <div class="lp-kp"><div><span>Challenges réussis</span><b class="pos">41 %</b></div><div><span>Élèves payés</span><b>18</b></div><div><span>Payout médian</span><b class="pos">1 650 $</b></div></div>
+        <div class="lp-sft"><span>Médianes, pas de moyennes gonflées</span><span>Petits groupes regroupés</span></div>
+      </div>
+    </section>
+
+    <section class="lp-final">
+      <h2>Combien tes prop firms te rapportent vraiment ?</h2>
+      <p>Réponse en 5 minutes. Gratuit, sans carte bancaire.</p>
+      <a href="#loading" data-ml-auth="signup" class="btn btn-primary lp-cta">Calculer mon vrai net</a>
     </section>
   </main>
 
@@ -4460,6 +4617,44 @@ html{overflow-x:clip;}
 // chargent et allongent la page, la cible se décale. On vise donc le bloc lui-même (centré),
 // puis on corrige la position tant que la mise en page bouge — sauf si le visiteur reprend la
 // main (molette, toucher, clavier). Le champ e-mail reçoit ensuite le focus.
+// LANDING v2 (14/12/2026) : chiffres réels (public-stats), logos des prop firms du catalogue,
+// compteur animé de la démo, fenêtre « mode École », ouverture des blocs repliés sur ancre.
+function lpInit(){
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const big = document.querySelector('[data-lp-count]');
+  if(big && !reduce){
+    const target = Number(big.dataset.lpCount) || 0, t0 = performance.now(), dur = 1200;
+    const fmt = v => '+' + Math.round(v).toLocaleString('fr-FR').replace(/ | /g, ' ') + ' $';
+    const step = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3); big.textContent = fmt(target * e); if(k < 1) requestAnimationFrame(step); };
+    big.textContent = fmt(0); requestAnimationFrame(step);
+  }
+  fetch('/.netlify/functions/public-stats').then(r=>r.ok ? r.json() : null).then(j=>{
+    if(!j) return;
+    const S = j.stats || {}, fmtN = x => x.value.toLocaleString('fr-FR').replace(/ | /g, ' ') + (x.plus ? '+' : '');
+    const items = [['accounts','comptes prop suivis'],['traders','traders'],['payouts','$ de payouts enregistrés'],['formulas','formules au catalogue'],['firms','prop firms au catalogue']]
+      .filter(([k])=>S[k]).slice(0, 3).map(([k, l])=>`<div class="lp-stat"><b>${fmtN(S[k])}</b><span>${l}</span></div>`).join('');
+    const st = document.getElementById('lp-stats'); if(st) st.innerHTML = items;
+    const lg = document.getElementById('lp-logos');
+    if(lg && Array.isArray(j.firms) && j.firms.length){
+      const nice = n => String(n || '').toLowerCase().replace(/(^|\s)\S/g, c=>c.toUpperCase());
+      lg.innerHTML = j.firms.slice(0, 10).map(f=>{ const firm = { name: nice(f.name), website: f.website, logoUrl: f.logoUrl }; return `<span class="lp-logo">${typeof firmLogoHtml === 'function' ? firmLogoHtml(firm, 18) : ''}${escapeHtml(firm.name)}</span>`; }).join('');
+    }
+  }).catch(()=>{});
+  // Lien du pied de page « compatible » : ouvre « Toutes les fonctionnalités » avant d'y descendre.
+  document.querySelectorAll('a[href="#ml-integrations"]').forEach(a=>a.addEventListener('click', ()=>{ const d = document.getElementById('lp-allf'); if(d) d.open = true; }));
+}
+function lpSchoolModal(){
+  openModal({
+    title:'Le mode École',
+    bodyHtml:`<div class="lp-school-modal"><ol>
+      <li><b>Tes élèves gardent leur compte Contralytix</b> et rejoignent ta communauté en un clic.</li>
+      <li><b>Le bilan se calcule tout seul</b> sur leurs vrais comptes : taux de réussite des challenges, élèves payés, payouts, médianes plutôt que moyennes.</li>
+      <li><b>Tout est anonymisé</b> : les petits groupes sont regroupés, aucun élève n’est identifiable. Tu publies un bilan que personne ne peut contester.</li>
+    </ol><p class="text-dim" style="margin:16px 0 0;font-size:13px;">Tu veux le mettre en place pour ton école ? Écris-nous sur Discord, on t’accompagne.</p></div>`,
+    footHtml:`<button class="btn btn-outline" onclick="closeModal()">Fermer</button><a class="btn btn-primary" href="https://discord.gg/mCtStKZUJj" target="_blank" rel="noopener">Nous contacter</a>`
+  });
+}
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lpInit); else lpInit();
 function mlScrollToAuth(){
   const target = ()=> document.getElementById('auth-card') || document.getElementById('loading');
   const destY = ()=>{
