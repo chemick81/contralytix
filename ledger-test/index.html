@@ -14,6 +14,9 @@
 <meta name="description" content="Contralytix, la gestion financière des traders prop firm : comptes Challenge, PA et Live, dépenses, payouts et net réel, prochain payout calculé selon les règles de ta prop firm, Radar inactivité et import Tradovate / R|Trader Pro." />
 <meta name="keywords" content="gestion propfirm, gestion financière prop firm, suivi comptes prop firm, logiciel prop firm, tracker trading, comptabilité trader, suivi payout, compte financé, funded trader, challenge prop firm, PA prop firm, prochain payout prop firm, règles payout prop firm, buffer prop firm, catalogue prop firm, import Tradovate, R|Trader Pro, Rithmic, Apex Trader Funding, Lucid Trading, Bulenox, TradeDay" />
 <link rel="canonical" href="https://contralytix.fr/" />
+<link rel="alternate" hreflang="fr" href="https://contralytix.fr/" />
+<link rel="alternate" hreflang="en" href="https://contralytix.fr/?lang=en" />
+<link rel="alternate" hreflang="x-default" href="https://contralytix.fr/" />
 <meta name="theme-color" content="#0B0F14" />
 
 <meta property="og:type" content="website" />
@@ -3762,6 +3765,9 @@ html{overflow-x:clip;}
 .lp-links a{color:var(--text-dim);text-decoration:none;}
 .lp-links a:hover{color:var(--text);}
 .lp-navr{display:flex;gap:8px;align-items:center;}
+.lp-lang{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--surface);color:var(--text-dim);border-radius:8px;padding:5px 9px;font:600 12px Inter,system-ui,sans-serif;cursor:pointer;}
+.lp-lang:hover{color:var(--text);border-color:color-mix(in srgb,var(--text-dim) 40%,var(--border));}
+.lp-lang svg{width:18px;height:12px;border-radius:2px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.12);}
 .lp-eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0;}
 .lp-eyebrow.lp-blue{color:#6FA8FF;}
 .lp-hero{display:grid;grid-template-columns:1fr 1.02fr;gap:44px;align-items:center;padding:64px 0 56px;background:radial-gradient(800px 460px at 80% 30%,rgba(62,214,181,.10),transparent 60%),radial-gradient(600px 380px at 5% 95%,rgba(111,168,255,.06),transparent 60%);}
@@ -4203,6 +4209,7 @@ html{overflow-x:clip;}
   <div id="aff-ticker-landing"></div>
   <!-- LANDING v2 (14/12/2026) : « Ton vrai net ». Ancienne version archivée dans
        archive/index-landing-v1-20261214.html (et dans l'historique GitHub). -->
+<div id="lp-content">
   <header class="ml-topbar lp-nav">
     <div class="ml-brand ml-brand-home" role="link" tabindex="0" title="Retour en haut de la page" aria-label="Contralytix — retour en haut de la page" onclick="window.scrollTo({top:0,behavior:'smooth'})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
       <img src="/favicon.png" alt="Contralytix" width="28" height="28" style="border-radius:6px;" onerror="this.style.display='none'"/>
@@ -4212,6 +4219,7 @@ html{overflow-x:clip;}
       <a href="#lp-how">Comment ça marche</a><a href="#lp-pricing">Tarifs</a><a href="#lp-faq">FAQ</a><a href="#ecoles">Écoles de trading</a>
     </nav>
     <div class="lp-navr">
+      <button type="button" class="lp-lang" onclick="lpSetLang('en')" title="English version" aria-label="Switch to English" lang="en"><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="lpuk-s"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="lpuk-t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#lpuk-s)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#lpuk-t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg><span>EN</span></button>
       <a href="#loading" data-ml-auth="login" class="btn btn-ghost btn-sm">Se connecter</a>
       <a href="#loading" data-ml-auth="signup" class="btn btn-primary btn-sm lp-nav-cta">Commencer gratuitement</a>
     </div>
@@ -4599,7 +4607,409 @@ html{overflow-x:clip;}
     <div class="ml-foot-compat"><a href="#ml-integrations"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAYAAAByDd+UAAABr0lEQVR42r2WsUorQRSGv90xC4tprIIk5AG8kKyNXWobH+LqE6h94BaBtBbpAlmbPEGEYBtS2Sl4HyCFQooV5FhkCZlbOJsb7sXgTNj94TQzzPz8Z84583unl2dkuL+5awBXwAlwCOwDAXZIgQ/gBXgAbk4vz56yTX+DbAA8Aj+BI+DAgQxz5gD4AZwDj+buTxiFA0DnHIMsm40CyLJoKKALHFMMQt8UiBWiKHIlPAFIbNISRZFOksQ1pQnAwubQeDzWIqLb7bYL4QJbdSKikyTRs9nMSaUCfn33AeI4plqtorWmXC6jlGIymVg9om9TKK1Wi9VqtV6rVCrWVfNtwm63y3K53LkvfFt1IpI/YaYuCAL6/f7OKq0rU0S0iOher2ddpX7R6nDpu9wU5qEOl6mSi8JNdZ1O57991570zEAN/u276XRKmqbWF4oI9Xr9S7+jgGsg3FwdDofUajW01nietzVKpRJKqXWEYbhtxr7vAa/G9Kwxn88ZjUbORbFlxr4AxAV6mkHhJqpwm+gbb3phUpsXYsPx97cwC01D/Ay8Gdtui9Sc/Q3cAs2MDOAPQSLitYMNBdkAAAAASUVORK5CYII=" alt="" width="16" height="16"/>Compatible Deltalytix <span class="ml-integ-badge">Beta</span></a></div>
     <div class="social-links" style="margin-top:6px;"><a href="https://discord.gg/mCtStKZUJj" target="_blank" rel="noopener" aria-label="Contralytix sur Discord" title="Contralytix sur Discord"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.873-1.295 1.226-1.994a.076.076 0 0 0-.042-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.927 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .079.009c.12.099.246.198.373.292a.077.077 0 0 1-.007.128 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.041.107c.36.698.772 1.363 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.055c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.029ZM8.02 15.331c-1.182 0-2.157-1.086-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.332-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.332-.946 2.418-2.157 2.418Z"/></svg></a><a href="https://www.youtube.com/@Contralytix" target="_blank" rel="noopener" aria-label="Contralytix sur YouTube" title="Contralytix sur YouTube"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814ZM9.545 15.568V8.432L15.818 12l-6.273 3.568Z"/></svg></a><a href="https://www.tiktok.com/@contralytix" target="_blank" rel="noopener" aria-label="Contralytix sur TikTok" title="Contralytix sur TikTok"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07Z"/></svg></a></div>
   </footer>
+
 </div>
+<!-- Version anglaise de la landing (14/12/2026) : échangée avec #lp-content par lpSetLang(). -->
+<template id="lp-en">
+  <header class="ml-topbar lp-nav">
+    <div class="ml-brand ml-brand-home" role="link" tabindex="0" title="Back to top" aria-label="Contralytix — back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+      <img src="/favicon.png" alt="Contralytix" width="28" height="28" style="border-radius:6px;" onerror="this.style.display='none'"/>
+      <span>Contralyti<span class="brand-x">x</span></span>
+    </div>
+    <nav class="lp-links" aria-label="Page sections">
+      <a href="#lp-how">How it works</a><a href="#lp-pricing">Pricing</a><a href="#lp-faq">FAQ</a><a href="#ecoles">Trading schools</a>
+    </nav>
+    <div class="lp-navr">
+      <button type="button" class="lp-lang" onclick="lpSetLang('fr')" title="Version française" aria-label="Passer en français" lang="fr"><svg viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg><span>FR</span></button>
+      <a href="#loading" data-ml-auth="login" class="btn btn-ghost btn-sm">Log in</a>
+      <a href="#loading" data-ml-auth="signup" class="btn btn-primary btn-sm lp-nav-cta">Start for free</a>
+    </div>
+  </header>
+
+  <div id="ml-maintenance-banner" class="announce-banner announce-warning" style="display:none;justify-content:center;text-align:center;"></div>
+
+  <main>
+    <section class="lp-hero">
+      <div class="lp-hero-txt">
+        <p class="lp-eyebrow">Money management for your prop firm accounts</p>
+        <h1><span class="lp-h1-a">Payouts are nice.</span><br><em>Your real net</em> is better.</h1>
+        <p class="lp-sub">Challenges, activations, resets, subscriptions: Contralytix does <b>the math your payout screenshots never show</b>. And its radar warns you <b>before a funded account gets closed for inactivity</b>.</p>
+        <div class="lp-ctas">
+          <a href="#loading" data-ml-auth="signup" class="btn btn-primary lp-cta">Calculate my real net — free</a>
+          <a href="#lp-why" class="btn btn-ghost lp-cta2">See it in action ↓</a>
+        </div>
+        <ul class="lp-reass"><li>Free to start</li><li>No credit card</li><li>1 month of Premium free</li></ul>
+      </div>
+      <div class="lp-demo" aria-label="Preview of the Contralytix dashboard, with sample data" role="img">
+        <div class="lp-card lp-net">
+          <div class="lp-t">Your real net · sample</div>
+          <div class="lp-big" data-lp-count="12330">+$12,330</div>
+          <div class="lp-roi">ROI <b>+201%</b> on what you spent</div>
+          <div class="lp-rows">
+            <div><span>Payouts received</span><b class="pos">+$18,450</b></div>
+            <div><span>Challenges and activations</span><b class="neg">−$4,980</b></div>
+            <div><span>Resets and subscriptions</span><b class="neg">−$1,140</b></div>
+          </div>
+          <div class="lp-split"><i style="width:75%;background:var(--accent)"></i><i style="width:20%;background:var(--danger)"></i><i style="width:5%;background:#FF8E7E"></i></div>
+        </div>
+        <div class="lp-card lp-alert"><i></i>Apex 100K: 2 days before inactivity</div>
+        <div class="lp-card lp-curve">
+          <div class="lp-ct"><span>Cumulative net</span><b>+$12,330</b></div>
+          <svg viewBox="0 0 294 110" aria-hidden="true"><defs><linearGradient id="lpg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3ED6B5" stop-opacity=".35"/><stop offset="1" stop-color="#3ED6B5" stop-opacity="0"/></linearGradient></defs>
+            <line x1="0" x2="294" y1="78" y2="78" stroke="#232D38" stroke-dasharray="3 4"/>
+            <path class="lp-area" d="M0,78 L30,86 L60,92 L90,70 L120,74 L150,52 L180,58 L210,36 L240,40 L270,18 L294,10 L294,110 L0,110Z" fill="url(#lpg1)"/>
+            <path class="lp-line" d="M0,78 L30,86 L60,92 L90,70 L120,74 L150,52 L180,58 L210,36 L240,40 L270,18 L294,10" fill="none" stroke="#3ED6B5" stroke-width="2.5" stroke-linejoin="round" pathLength="1"/></svg>
+        </div>
+        <div class="lp-card lp-toast"><div class="lp-ic">$</div><div><b>Lucid 50K: payout possible on Friday</b><small>1 more day at +$150 · up to $1,850</small></div></div>
+      </div>
+    </section>
+
+    <section class="lp-proof" aria-label="Contralytix in numbers">
+      <div class="lp-stats" id="lp-stats"></div>
+      <div class="lp-logos" id="lp-logos">
+        <span class="lp-logo">Lucid</span><span class="lp-logo">Apex</span><span class="lp-logo">Bulenox</span><span class="lp-logo">Funded Futures Family</span><span class="lp-logo">TradeDay</span><span class="lp-logo">Take Profit Trader</span><span class="lp-logo">Funded Next</span><span class="lp-logo">Topstep</span>
+      </div>
+    </section>
+
+    <section class="lp-sec" id="lp-why">
+      <div class="lp-sec-h"><p class="lp-eyebrow">Why Contralytix</p><h2>What your trading journal doesn’t tell you</h2><p>Your journal counts your trades. Contralytix counts your money, what you still need to get paid, and the days left before you lose an account.</p></div>
+
+      <div class="lp-ben">
+        <div class="lp-btxt"><div class="lp-num">01</div><h3>Your real net, prop firm by prop firm</h3><p>Every challenge, activation, reset and subscription against every payout. At last you see which prop firm pays you and which one costs you.</p>
+          <ul><li>Real profitability and ROI per prop firm</li><li>Overheads (TradingView, data feeds) included</li><li id="ml-why-fiscalite">Ready for your French tax return (micro-BNC)</li></ul></div>
+        <div class="lp-vis" aria-hidden="true">
+          <div class="lp-lab">Real net per prop firm · sample</div>
+          <div class="lp-fr"><b>Lucid</b><span class="lp-bar"><i style="width:82%;background:var(--accent)"></i></span><span class="lp-v pos">+$8,410</span><span class="lp-pill g">ROI +412%</span></div>
+          <div class="lp-fr"><b>Take Profit Trader</b><span class="lp-bar"><i style="width:46%;background:var(--accent)"></i></span><span class="lp-v pos">+$3,920</span><span class="lp-pill g">+168%</span></div>
+          <div class="lp-fr"><b>Funded Futures Family</b><span class="lp-bar"><i style="width:22%;background:var(--accent)"></i></span><span class="lp-v pos">+$1,240</span><span class="lp-pill g">+61%</span></div>
+          <div class="lp-fr"><b>Apex</b><span class="lp-bar"><i style="width:30%;background:var(--danger)"></i></span><span class="lp-v neg">−$1,240</span><span class="lp-pill r">−38%</span></div>
+        </div>
+      </div>
+
+      <div class="lp-ben rev">
+        <div class="lp-btxt"><div class="lp-num">02</div><h3>Know when you’ll get paid</h3><p>Every funded account read against its prop firm’s rules: days, buffer, consistency. Contralytix tells you what’s missing and when to request your payout.</p>
+          <ul><li>Catalogue of official payout rules</li><li>Payout date estimated at your pace</li><li>Trading plan with today’s target</li></ul></div>
+        <div class="lp-vis" aria-hidden="true">
+          <div class="lp-flex"><b>Lucid 50K · sample</b><span class="lp-pill g">Payout Friday</span></div>
+          <div class="lp-pth">
+            <div><span>Qualifying days</span><b>4 / 5</b><span class="lp-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+            <div><span>Buffer</span><b>$2,340 / $2,100</b><span class="lp-bar"><i style="width:100%;background:var(--accent)"></i></span></div>
+            <div><span>Consistency</span><b>31% / 40%</b><span class="lp-bar"><i style="width:62%;background:var(--accent)"></i></span></div>
+          </div>
+          <div class="lp-verdict"><b>You need 1 more day at +$150</b> to request up to $1,850.</div>
+        </div>
+      </div>
+
+      <div class="lp-ben">
+        <div class="lp-btxt"><div class="lp-num">03 · Inactivity radar</div><h3>Never lose a funded account to inactivity again</h3><p>Every prop firm has its own rule: 7 days at one, 30 at another, sometimes a minimum trade. The radar knows each account’s official rule and warns you before it’s closed, not after.</p>
+          <ul><li>Official inactivity rules for each prop firm, already in the catalogue</li><li>Days left account by account, most urgent first</li><li>In-app alert and a reminder in your weekly email summary</li><li>Your own rules if your plan is special</li></ul></div>
+        <div class="lp-vis lp-radar" aria-hidden="true">
+          <div class="lp-flex"><b>Inactivity radar · sample</b><span class="lp-pill r">1 account at risk</span></div>
+          <div class="lp-rr"><div><b>Apex 100K</b><small>last trade 8 days ago · rule: 10 days</small></div><span class="lp-dots"><i class="on"></i><i class="on"></i><i class="x"></i><i class="x"></i><i class="x"></i></span><span class="lp-pill r">2 days left</span></div>
+          <div class="lp-rr"><div><b>TPT 50K PRO</b><small>last trade 4 days ago · rule: 10 days</small></div><span class="lp-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="x"></i><i></i></span><span class="lp-pill y">6 d</span></div>
+          <div class="lp-rr"><div><b>Lucid 50K</b><small>traded yesterday · rule: 30 days</small></div><span class="lp-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="lp-pill g">29 d</span></div>
+          <div class="lp-verdict danger"><b>Apex 100K: place a trade before Thursday</b> to keep your account and its $2,340 profit.</div>
+        </div>
+      </div>
+
+      <div class="lp-ben rev">
+        <div class="lp-btxt"><div class="lp-num">04</div><h3>Stay on top of your risk</h3><p>Drawdown used, today’s target, economic news: you know where you stand before you click.</p>
+          <ul><li>Risk alerts and drawdown room</li><li>Trading plan and today’s target</li><li>Alert 15 min before high-impact news</li></ul></div>
+        <div class="lp-vis" aria-hidden="true">
+          <div class="lp-lab">Drawdown used · sample</div>
+          <div class="lp-fr three"><b>Apex 100K</b><span class="lp-bar"><i style="width:84%;background:var(--danger)"></i></span><span class="lp-v neg">84%</span></div>
+          <div class="lp-fr three"><b>FFF 50K</b><span class="lp-bar"><i style="width:41%;background:var(--dm-yellow)"></i></span><span class="lp-v" style="color:var(--dm-yellow)">41%</span></div>
+          <div class="lp-fr three"><b>Lucid 50K</b><span class="lp-bar"><i style="width:18%;background:var(--accent)"></i></span><span class="lp-v pos">18%</span></div>
+          <div class="lp-verdict danger"><b>CPI (USD) in 12 min</b> · high-impact news.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-sec" id="lp-how">
+      <div class="lp-sec-h"><p class="lp-eyebrow">How it works</p><h2>Your real net in 5 minutes</h2></div>
+      <div class="lp-steps">
+        <div class="lp-step"><div class="lp-sn">1</div><h3>Add your accounts</h3><p>A screenshot, a CSV export or automatic sync: your accounts come in on their own.</p><div class="lp-chips"><span>Screenshot</span><span>Tradovate / Rithmic CSV</span><span>Deltalytix sync</span></div></div>
+        <div class="lp-step"><div class="lp-sn">2</div><h3>Your costs and payouts fall into place</h3><p>Challenge and activation prices pre-filled from the catalogue. Add your payouts in two clicks.</p></div>
+        <div class="lp-step"><div class="lp-sn">3</div><h3>You’re in control</h3><p>Your real net, your next payout, your alerts. And every week, a recap ready to share.</p></div>
+      </div>
+      <details class="lp-allf" id="lp-allf">
+        <summary>All features</summary>
+    <section class="ml-features">
+      <h2>Everything you need to run your prop firm accounts</h2>
+      <p class="ml-features-sub">One app to replace the spreadsheet, the notebook and the scattered screenshots.</p>
+      <div class="ml-feature-grid">
+        <article class="ml-feature-card">
+          <div class="ml-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l5-5 4 3 8-8"/><path d="M15 7h5v5"/></svg></div>
+          <h3>Real profitability</h3>
+          <p>Your net once every cost is deducted, your cumulative net curve, your challenge → payout funnel and your cost per payout. Included in every plan, Free too.</p>
+        </article>
+        <article class="ml-feature-card">
+          <div class="ml-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5"/></svg></div>
+          <h3>Community &amp; public results</h3>
+          <p>For schools and communities: your students’ real results, anonymous and with their consent, computed from their accounts, with a public link to share under your videos.</p>
+        </article>
+        <article class="ml-feature-card">
+          <div class="ml-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8V6a2 2 0 0 1 2-2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v2"/><path d="M20 16v2a2 2 0 0 1-2 2h-2"/><path d="M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M8 10h8M8 14h5"/></svg></div>
+          <h3>Import from a screenshot</h3>
+          <p>One screenshot of your platform (Rithmic, ATAS, Tradovate, prop firm dashboard) is enough to create your accounts: numbers read automatically, demo accounts ignored, nothing created without your approval.</p>
+        </article>
+        <article class="ml-feature-card" id="ml-feature-payout">
+          <div class="ml-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h3>Next payout computed for every PA</h3>
+          <p>Minimum days, consistency, buffer, minimum withdrawal, cap: your prop firm’s payout rules applied to your funded account, with the amount you can request and what’s missing. The Dashboard ranks your PAs from closest to furthest.</p>
+        </article>
+        <article class="ml-feature-card" id="ml-feature-catalogue">
+          <div class="ml-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v14H5.5A1.5 1.5 0 0 0 4 19.5v-14Z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H19"/><path d="M8 8h7M8 11.5h5"/></svg></div>
+          <h3>Prop firm rules catalogue</h3>
+          <p>Apex, Lucid, Bulenox, TradeDay, Funded Futures Family, Take Profit Trader, FundedNext… Funded account rules (EOD or intraday drawdown, buffer, consistency, split, DLL) taken from the official websites, checked and comparable at a glance.</p>
+        </article>
+        <article class="ml-feature-card" id="ml-feature-releves">
+          <div class="ml-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></div>
+          <h3>Tradovate and R|Trader Pro statement import</h3>
+          <p>Drop your platform’s CSV export: balance, daily P&amp;L and traded days imported for the Inactivity radar and the next payout, missing accounts created on the fly. No login, no password.</p>
+        </article>
+        <article class="ml-feature-card">
+          <div class="ml-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h12M6 22h12"/><path d="M7 2c0 5 10 5 10 10S7 17 7 22"/><path d="M17 2c0 5-10 5-10 10s10 5 10 10"/></svg></div>
+          <h3>Inactivity radar</h3>
+          <p>Your inactivity rule (delay, P&amp;L threshold, monthly quota per prop firm) applied to every funded account, with an alert 3 days before the deadline. Opt-in. Premium and Lifetime plans.</p>
+        </article>
+        <article class="ml-feature-card">
+          <div class="ml-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+          <h3>Challenge, PA and Live accounts in one place</h3>
+          <p>All your prop firm accounts, every size and every prop firm, with status, history and the link between a passed Challenge and its funded account.</p>
+        </article>
+        <article class="ml-feature-card">
+          <div class="ml-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7.5c0-1.1.9-2 2-2h13a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7.5Z"/><path d="M16 12.5h3M3 9.5h18"/></svg></div>
+          <h3>Automatic bookkeeping</h3>
+          <p>Purchases, monthly fees, activation fees and payouts are computed and sorted automatically, exportable to CSV, Excel or PDF for your accounting.</p>
+        </article>
+        <article class="ml-feature-card" id="ml-feature-fiscalite">
+          <div class="ml-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4.5c0-.8.7-1.5 2-1.5h6.5v17H6c-1.3 0-2 .5-2 1.5V4.5Z"/><path d="M20 4.5c0-.8-.7-1.5-2-1.5h-6.5v17H18c1.3 0 2 .5 2 1.5V4.5Z"/></svg></div>
+          <h3>French tax module (micro-BNC)</h3>
+          <p>For French residents: track your micro-BNC and VAT thresholds, your URSSAF filing deadlines and the payouts to report on form 3916-bis, with a PDF/ZIP export ready for your accountant.</p>
+        </article>
+        <article class="ml-feature-card" id="ml-feature-frais-generaux">
+          <div class="ml-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 0 1 13.5-5.8M20 6v4h-4"/><path d="M20 12a8 8 0 0 1-13.5 5.8M4 18v-4h4"/></svg></div>
+          <h3>Overheads</h3>
+          <p>Also track costs not tied to any prop firm account: platform subscription, market data (CME, CBOT…), hosting, software or training — one-off or recurring, generated automatically on each due date.</p>
+        </article>
+        <article class="ml-feature-card">
+          <div class="ml-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="5" width="17" height="15.5" rx="1.8"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg></div>
+          <h3>Due dates calendar</h3>
+          <p>See your upcoming monthly fees and received payouts at a glance, month by month, so you never miss a due date.</p>
+        </article>
+        <article class="ml-feature-card">
+          <div class="ml-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8.5c0-1.1.9-2 2-2h1.2l1-1.7c.3-.5.9-.8 1.5-.8h4.6c.6 0 1.2.3 1.5.8l1 1.7H18a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8.5Z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
+          <h3>Shareable visual recap</h3>
+          <p>Generate monthly results cards, per trader and per prop firm, ready to export as images for your videos or social media.</p>
+        </article>
+        <article class="ml-feature-card">
+          <div class="ml-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h13M13 4l4 4-4 4"/><path d="M20 16H7M11 12l-4 4 4 4"/></svg></div>
+          <h3>Prop firm comparison</h3>
+          <p>Compare your performance — pass rate, costs, payouts, net result — for each prop firm you use.</p>
+        </article>
+        <article class="ml-feature-card">
+          <div class="ml-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c0-3.5 2.9-6 6.5-6s6.5 2.5 6.5 6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.2c2.8.3 4.9 2.5 4.9 5.8"/></svg></div>
+          <h3>Multi-trader tracking</h3>
+          <p>Manage several traders under one account: ideal for teams, coaches or trading clubs following several accounts at once.</p>
+        </article>
+        <article class="ml-feature-card">
+          <div class="ml-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="5.5" width="14" height="13" rx="2"/><path d="M16.5 10l4.3-2.8a.8.8 0 0 1 1.2.7v8.2a.8.8 0 0 1-1.2.7L16.5 14"/></svg></div>
+          <h3>Live sessions &amp; session prep</h3>
+          <p>Archive your YouTube trading sessions with your notes, and generate an AI-assisted daily session prep before the open.</p>
+        </article>
+        <article class="ml-feature-card">
+          <div class="ml-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></div>
+          <h3>Performance summary by email</h3>
+          <p>A weekly recap of your activity — payouts received, costs, accounts to trade before the inactivity deadline and upcoming payouts — straight to your inbox, on or off in your settings.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="ml-integrations" id="ml-integrations">
+      <h2>Works with your tools</h2>
+      <p class="ml-features-sub">Contralytix handles your accounts, costs and payouts. For the rest, it plugs into what you already use: Deltalytix, and Tradovate and R|Trader Pro (Rithmic) CSV statements.</p>
+      <div class="ml-integ-card">
+        <img class="ml-integ-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAYAAAByDd+UAAABr0lEQVR42r2WsUorQRSGv90xC4tprIIk5AG8kKyNXWobH+LqE6h94BaBtBbpAlmbPEGEYBtS2Sl4HyCFQooV5FhkCZlbOJsb7sXgTNj94TQzzPz8Z84583unl2dkuL+5awBXwAlwCOwDAXZIgQ/gBXgAbk4vz56yTX+DbAA8Aj+BI+DAgQxz5gD4AZwDj+buTxiFA0DnHIMsm40CyLJoKKALHFMMQt8UiBWiKHIlPAFIbNISRZFOksQ1pQnAwubQeDzWIqLb7bYL4QJbdSKikyTRs9nMSaUCfn33AeI4plqtorWmXC6jlGIymVg9om9TKK1Wi9VqtV6rVCrWVfNtwm63y3K53LkvfFt1IpI/YaYuCAL6/f7OKq0rU0S0iOher2ddpX7R6nDpu9wU5qEOl6mSi8JNdZ1O57991570zEAN/u276XRKmqbWF4oI9Xr9S7+jgGsg3FwdDofUajW01nietzVKpRJKqXWEYbhtxr7vAa/G9Kwxn88ZjUbORbFlxr4AxAV6mkHhJqpwm+gbb3phUpsXYsPx97cwC01D/Ay8Gdtui9Sc/Q3cAs2MDOAPQSLitYMNBdkAAAAASUVORK5CYII=" alt="" width="48" height="48"/>
+        <div class="ml-integ-text">
+          <div class="ml-integ-title">Deltalytix <span class="ml-integ-badge">Beta</span></div>
+          <p>Connect your Deltalytix journal: your accounts are imported with their platform (Tradovate, Rithmic…) and start date, the Inactivity radar fills itself in, and Contralytix warns you when an account hits its loss limit. Read-only, disconnect in one click.</p>
+          <div class="ml-integ-note">Deltalytix is an independent service, not affiliated with Contralytix.</div>
+        </div>
+      </div>
+    </section>
+
+      </details>
+    </section>
+
+    <section class="lp-school" id="ecoles">
+      <div><p class="lp-eyebrow lp-blue">Trading schools</p><h2>Run a trading school? Publish your students’ real results.</h2>
+        <p>School mode brings your students’ accounts together into a report that is <b>anonymous and impossible to fake</b>: pass rate, payouts, medians. Proof of your results, no screenshots needed.</p>
+        <div class="lp-ctas"><button type="button" class="btn lp-btn-blue" onclick="lpSchoolModal()">Discover School mode →</button><a class="btn btn-ghost" href="https://discord.gg/mCtStKZUJj" target="_blank" rel="noopener">Contact us</a></div></div>
+      <div class="lp-sbil" aria-hidden="true">
+        <div class="lp-flex"><b>School report · sample</b><span>42 students · anonymised data</span></div>
+        <div class="lp-kp"><div><span>Challenges passed</span><b class="pos">41%</b></div><div><span>Students paid</span><b>18</b></div><div><span>Median payout</span><b class="pos">$1,650</b></div></div>
+        <div class="lp-sft"><span>Medians, not inflated averages</span><span>Small groups merged</span></div>
+      </div>
+    </section>
+
+    <section class="ml-pricing lp-pricing" id="lp-pricing">
+      <p class="lp-eyebrow" style="text-align:center;">Pricing</p>
+      <h2>Start for free</h2>
+      <p class="ml-trial-pill"><span>1 month of Premium free, no credit card, activate whenever you like</span></p>
+      <div class="ml-pricing-grid" id="ml-pricing-grid">
+        <div class="ml-pricing-card">
+          <h3>Free</h3>
+          <p class="ml-pricing-tagline">To get started, no commitment</p>
+          <ul>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg> Up to 2 traders</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg> Up to 3 accounts per trader</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg> Payout tracking</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg> Real profitability &amp; Community</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg> Account import from a screenshot</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg> Prop firm rules catalogue <span class="ml-new">New</span></li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg> Next payout on 1 account <span class="ml-new">New</span></li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg> Last 5 trading sessions</li>
+          </ul>
+        </div>
+        <div class="ml-pricing-card ml-pricing-highlight">
+          <span class="ml-pricing-ribbon">Most popular</span>
+          <h3>Premium</h3>
+          <p class="ml-pricing-tagline" id="ml-price-premium">Monthly or yearly</p>
+          <p class="ml-trial-line">1-month free trial</p>
+          <p class="ml-pricing-grp">Everything in Free, no limits</p>
+          <ul>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg> Unlimited traders and accounts</li>
+          </ul>
+          <p class="ml-pricing-grp">Payouts and rules</p>
+          <ul>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg> Next payout on all your accounts <span class="ml-new">New</span></li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg> Trading plan built on your real PAs <span class="ml-new">New</span></li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg> AI profitability coach</li>
+          </ul>
+          <p class="ml-pricing-grp">Automatic imports</p>
+          <ul>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg> Deltalytix sync: balance and drawdown</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg> Tradovate and R|Trader Pro statements, wallet tracking <span class="ml-new">New</span></li>
+          </ul>
+          <p class="ml-pricing-grp">Alerts</p>
+          <ul>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg> Inactivity radar and risk alerts</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg> Statements to import, richer Monday summary <span class="ml-new">New</span></li>
+          </ul>
+          <p class="ml-pricing-grp">Management</p>
+          <ul>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg> CSV, Excel &amp; PDF exports · Visual recap · Calendar</li>
+            <li id="ml-pricing-fiscalite"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg> French tax module (micro-BNC)</li>
+            <li id="ml-pricing-frais-generaux"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg> Overheads tracking</li>
+          </ul>
+        </div>
+        <div class="ml-pricing-card">
+          <h3>Lifetime</h3>
+          <p class="ml-pricing-tagline" id="ml-price-lifetime">One-time payment</p>
+          <ul>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg> All of Premium, for life</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg> Including upcoming modules</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg> No renewal, no subscription</li>
+          </ul>
+        </div>
+      </div>
+      <p class="ml-pricing-note">Promo code available once logged in. No commitment, cancel anytime from your account. At the end of the trial you go back to Free if you don’t subscribe: your data stays.</p>
+      <div class="lp-price-cta"><a href="#loading" data-ml-auth="signup" class="btn btn-primary lp-cta">Start for free</a></div>
+    </section>
+
+
+
+    <section class="ml-faq lp-faq" id="lp-faq">
+      <h2>Frequently asked questions</h2>
+      <div class="ml-faq-list">
+        <details class="ml-faq-item">
+          <summary>What is Contralytix?</summary>
+          <p>Contralytix is a money management tool for prop firm traders: it brings together your Challenge, PA (funded) and Live accounts across every prop firm, with your costs, your payouts and your trading bookkeeping in a single dashboard.</p>
+        </details>
+        <details class="ml-faq-item">
+          <summary>How does Contralytix compute my real net?</summary>
+          <p>Payouts received minus all your costs: challenge purchases, monthly fees, activation fees, resets and, if you wish, overheads (subscriptions, market data, VPS…). Everything is converted at the ECB rate of each transaction’s date when your accounts use several currencies.</p>
+        </details>
+        <details class="ml-faq-item">
+          <summary>Can Contralytix stop an account from being closed for inactivity?</summary>
+          <p>Yes, with the Inactivity radar (Premium and Lifetime plans): each funded account follows its prop firm’s official inactivity rule (a verified, sourced catalogue of 14 futures prop firms) or your own rule, and Contralytix ranks your funded accounts by urgency and alerts you when 3 days are left. Your trading days are checked off in one click for several accounts, or <b>automatically if you connect Deltalytix</b> (beta), which sends your daily P&amp;L. The radar is only on if you choose it.</p>
+        </details>
+        <details class="ml-faq-item">
+          <summary>Is my data safe?</summary>
+          <p>Yes: login is passwordless (one-time code by email, or Google), every record is protected by row-level access rules, and payment is handled by Stripe — Contralytix never stores your bank details. Full details (processors, retention periods, your GDPR rights) are in our <a href="#" id="ml-faq-confidentialite-link">privacy policy</a> (in French).</p>
+        </details>
+        <details class="ml-faq-item">
+          <summary>Is Contralytix free?</summary>
+          <p>Yes, a Free plan lets you start with no commitment, with up to 2 traders and basic payout tracking. Premium (monthly/yearly) and Lifetime plans unlock unlimited accounts, exports and the visual recap.</p>
+        </details>
+        <details class="lp-faq-more"><summary>See the 10 other questions</summary>
+          <div class="ml-faq-list">
+        <details class="ml-faq-item">
+          <summary>How do I know when to request a payout on my funded prop firm account?</summary>
+          <p>The Contralytix “Next payout” card applies your prop firm’s payout rules (minimum days, consistency, buffer, minimum withdrawal, cap) to your PA account: it shows whether you can request a payout, the possible amount, the estimated amount received after the split, and otherwise what’s missing.</p>
+        </details>
+        <details class="ml-faq-item">
+          <summary>Can I import my Tradovate or R|Trader Pro (Rithmic) history?</summary>
+          <p>Yes: drop Tradovate’s “Account Balance History” export, or R|Trader Pro’s “Performance” and “Trader Dashboard” exports. Contralytix imports the balance, daily P&amp;L and traded days, and offers to create any missing accounts. No login or password required.</p>
+        </details>
+        <details class="ml-faq-item">
+          <summary>Where can I find the funded account rules for Apex, Lucid, Bulenox or TradeDay?</summary>
+          <p>In the Contralytix prop firm catalogue: EOD or intraday drawdown, buffer, minimum days, consistency, minimum withdrawal, caps, split and DLL for each funded plan, taken from the official websites and checked against two independent sources.</p>
+        </details>
+        <details class="ml-faq-item">
+          <summary>Does Contralytix suit a funded trader with several prop firms?</summary>
+          <p>Yes: Contralytix brings all your prop firm accounts (Challenge, PA, Live) together whatever the prop firm, with a performance comparison (pass rate, costs, payouts, net result) per prop firm.</p>
+        </details>
+        <details class="ml-faq-item" id="ml-faq-fiscalite">
+          <summary>Does Contralytix replace an accountant?</summary>
+          <p>No: Contralytix automates the financial tracking of your prop firm accounts (costs, payouts, CSV/Excel/PDF exports) and, for French micro-BNC filers, tracks thresholds and filing deadlines (URSSAF, 3916-bis) in the tax module — but it doesn’t replace an accountant’s advice for your tax returns.</p>
+        </details>
+        <details class="ml-faq-item" id="ml-faq-frais-generaux">
+          <summary>Does Contralytix also track my other costs (subscriptions, market data…)?</summary>
+          <p>Yes: the “Overheads” page tracks everything not tied to a specific prop firm account — the Contralytix subscription itself, market data feeds (CME, CBOT…), hosting, software, training… One-off or recurring (monthly/yearly), with due dates generated automatically.</p>
+        </details>
+        <details class="ml-faq-item">
+          <summary>I run a trading school: how do I publish my students’ real results?</summary>
+          <p>With the Community space: you create a cohort, your students join it with a code and give their consent. Contralytix computes the group’s results from their real accounts — total net, % of profitable students, median, funnel — without ever showing you their individual numbers (nothing is shown below 5 active members). The report can be shared through a public link.</p>
+        </details>
+        <details class="ml-faq-item">
+          <summary>Can I import my prop firm accounts without retyping everything?</summary>
+          <p>Yes, in two ways, from “Import my accounts” on the Accounts page. <b>With Deltalytix</b> (beta): if you already use Deltalytix, connect it and your accounts come in with their number, size, platform (Tradovate, Rithmic…) and start date. <b>From a screenshot</b>: Contralytix reads the list of your accounts (Rithmic, ATAS, Tradovate, your prop firm’s dashboard…), several screenshots at once if needed. You can also combine both: Deltalytix brings everything, and a screenshot of your active accounts ticks only those. Demo accounts are ignored, you review the list before confirming, and the screenshot is never stored.</p>
+        </details>
+        <details class="ml-faq-item" id="ml-faq-deltalytix">
+          <summary>Does Contralytix work with Deltalytix?</summary>
+          <p>Yes, in beta. If you use Deltalytix to track your trades, you can connect it to Contralytix in seconds (Profile → Connections, or “Import my accounts”), without copying any password: you simply allow Contralytix to <b>read</b> your accounts in Deltalytix. You then get your accounts, their platform and last trade, automatic check-off in the Inactivity radar, and an alert when an account hits its loss limit. The two tools complement each other: Deltalytix analyses your trading, Contralytix manages your accounts, costs and payouts. Deltalytix is an independent service, not affiliated with Contralytix; you can disconnect at any time.</p>
+        </details>
+        <details class="ml-faq-item">
+          <summary>Can I cancel my subscription at any time?</summary>
+          <p>Yes, no commitment: monthly and yearly plans can be cancelled at any time from your subscription page, before the next renewal. Cancellation takes effect at the end of the period already paid.</p>
+        </details>
+          </div>
+        </details>
+      </div>
+    </section>
+
+
+    <section class="lp-final">
+      <h2>How much do your prop firms really make you?</h2>
+      <p>Find out in 5 minutes. Free, no credit card.</p>
+      <a href="#loading" data-ml-auth="signup" class="btn btn-primary lp-cta">Calculate my real net</a>
+    </section>
+  </main>
+
+  <footer class="ml-footer">
+    <div>© <span id="ml-year"></span> Contralytix — Money management for prop firm traders. Challenge, PA and Live tracking, bookkeeping and payouts.</div>
+    <div class="legal-foot-links" style="justify-content:center;margin-top:8px;">
+      <a href="#" id="ml-legal-confidentialite">Privacy &amp; GDPR</a><span class="legal-foot-sep">·</span>
+      <a href="#" id="ml-legal-cgv">Terms</a><span class="legal-foot-sep">·</span>
+      <a href="#" id="ml-legal-mentions">Legal notice</a>
+    </div>
+    <div class="ml-foot-compat"><a href="#ml-integrations"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAYAAAByDd+UAAABr0lEQVR42r2WsUorQRSGv90xC4tprIIk5AG8kKyNXWobH+LqE6h94BaBtBbpAlmbPEGEYBtS2Sl4HyCFQooV5FhkCZlbOJsb7sXgTNj94TQzzPz8Z84583unl2dkuL+5awBXwAlwCOwDAXZIgQ/gBXgAbk4vz56yTX+DbAA8Aj+BI+DAgQxz5gD4AZwDj+buTxiFA0DnHIMsm40CyLJoKKALHFMMQt8UiBWiKHIlPAFIbNISRZFOksQ1pQnAwubQeDzWIqLb7bYL4QJbdSKikyTRs9nMSaUCfn33AeI4plqtorWmXC6jlGIymVg9om9TKK1Wi9VqtV6rVCrWVfNtwm63y3K53LkvfFt1IpI/YaYuCAL6/f7OKq0rU0S0iOher2ddpX7R6nDpu9wU5qEOl6mSi8JNdZ1O57991570zEAN/u276XRKmqbWF4oI9Xr9S7+jgGsg3FwdDofUajW01nietzVKpRJKqXWEYbhtxr7vAa/G9Kwxn88ZjUbORbFlxr4AxAV6mkHhJqpwm+gbb3phUpsXYsPx97cwC01D/Ay8Gdtui9Sc/Q3cAs2MDOAPQSLitYMNBdkAAAAASUVORK5CYII=" alt="" width="16" height="16"/>Compatible Deltalytix <span class="ml-integ-badge">Beta</span></a></div>
+    <div class="social-links" style="margin-top:6px;"><a href="https://discord.gg/mCtStKZUJj" target="_blank" rel="noopener" aria-label="Contralytix on Discord" title="Contralytix on Discord"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.873-1.295 1.226-1.994a.076.076 0 0 0-.042-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.927 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .079.009c.12.099.246.198.373.292a.077.077 0 0 1-.007.128 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.041.107c.36.698.772 1.363 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.055c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.029ZM8.02 15.331c-1.182 0-2.157-1.086-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.332-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.332-.946 2.418-2.157 2.418Z"/></svg></a><a href="https://www.youtube.com/@Contralytix" target="_blank" rel="noopener" aria-label="Contralytix on YouTube" title="Contralytix on YouTube"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814ZM9.545 15.568V8.432L15.818 12l-6.273 3.568Z"/></svg></a><a href="https://www.tiktok.com/@contralytix" target="_blank" rel="noopener" aria-label="Contralytix on TikTok" title="Contralytix on TikTok"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07Z"/></svg></a></div>
+  </footer>
+
+</template></div>
 
 <div id="loading" class="loading-screen"><div class="spinner"></div><div>Chargement du grand livre…</div></div>
 <div id="app-root" class="app" style="display:none;"></div>
@@ -4629,26 +5039,39 @@ function lpInit(){
   const big = document.querySelector('[data-lp-count]');
   if(big && !reduce){
     const target = Number(big.dataset.lpCount) || 0, t0 = performance.now(), dur = 1200;
-    const fmt = v => '+' + Math.round(v).toLocaleString('fr-FR').replace(/ | /g, ' ') + ' $';
+    const fmt = v => window.__lpLang === 'en' ? '+$' + Math.round(v).toLocaleString('en-US') : '+' + Math.round(v).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ') + ' $';
     const step = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3); big.textContent = fmt(target * e); if(k < 1) requestAnimationFrame(step); };
     big.textContent = fmt(0); requestAnimationFrame(step);
   }
-  fetch('/.netlify/functions/public-stats').then(r=>r.ok ? r.json() : null).then(j=>{
-    if(!j) return;
-    const S = j.stats || {}, fmtN = x => x.value.toLocaleString('fr-FR').replace(/ | /g, ' ') + (x.plus ? '+' : '');
-    const items = [['accounts','comptes prop suivis'],['traders','traders'],['payouts','$ de payouts enregistrés'],['formulas','formules au catalogue'],['firms','prop firms au catalogue']]
-      .filter(([k])=>S[k]).slice(0, 3).map(([k, l])=>`<div class="lp-stat"><b>${fmtN(S[k])}</b><span>${l}</span></div>`).join('');
-    const st = document.getElementById('lp-stats'); if(st) st.innerHTML = items;
-    const lg = document.getElementById('lp-logos');
-    if(lg && Array.isArray(j.firms) && j.firms.length){
-      const nice = n => String(n || '').toLowerCase().replace(/(^|\s)\S/g, c=>c.toUpperCase());
-      lg.innerHTML = j.firms.slice(0, 10).map(f=>{ const firm = { name: nice(f.name), website: f.website, logoUrl: f.logoUrl }; return `<span class="lp-logo">${typeof firmLogoHtml === 'function' ? firmLogoHtml(firm, 18) : ''}${escapeHtml(firm.name)}</span>`; }).join('');
-    }
-  }).catch(()=>{});
-  // Lien du pied de page « compatible » : ouvre « Toutes les fonctionnalités » avant d'y descendre.
-  document.querySelectorAll('a[href="#ml-integrations"]').forEach(a=>a.addEventListener('click', ()=>{ const d = document.getElementById('lp-allf'); if(d) d.open = true; }));
+  fetch('/.netlify/functions/public-stats').then(r=>r.ok ? r.json() : null).then(j=>{ if(j){ window.__lpStats = j; lpFillStats(); } }).catch(()=>{});
+}
+function lpFillStats(){
+  const j = window.__lpStats; if(!j) return;
+  const en = window.__lpLang === 'en';
+  const S = j.stats || {}, fmtN = x => (en ? x.value.toLocaleString('en-US') : x.value.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ')) + (x.plus ? '+' : '');
+  const L = en ? { accounts:'prop accounts tracked', traders:'traders', payouts:'$ in payouts recorded', formulas:'plans in the catalogue', firms:'prop firms in the catalogue' }
+               : { accounts:'comptes prop suivis', traders:'traders', payouts:'$ de payouts enregistrés', formulas:'formules au catalogue', firms:'prop firms au catalogue' };
+  const items = ['accounts','traders','payouts','formulas','firms'].filter(k=>S[k]).slice(0, 3).map(k=>`<div class="lp-stat"><b>${fmtN(S[k])}</b><span>${L[k]}</span></div>`).join('');
+  const st = document.getElementById('lp-stats'); if(st) st.innerHTML = items;
+  const lg = document.getElementById('lp-logos');
+  if(lg && Array.isArray(j.firms) && j.firms.length){
+    const nice = n => String(n || '').toLowerCase().replace(/(^|\s)\S/g, c=>c.toUpperCase());
+    lg.innerHTML = j.firms.slice(0, 10).map(f=>{ const firm = { name: nice(f.name), website: f.website, logoUrl: f.logoUrl }; return `<span class="lp-logo">${typeof firmLogoHtml === 'function' ? firmLogoHtml(firm, 18) : ''}${escapeHtml(firm.name)}</span>`; }).join('');
+  }
 }
 function lpSchoolModal(){
+  if(window.__lpLang === 'en'){
+    openModal({
+      title:'School mode',
+      bodyHtml:`<div class="lp-school-modal"><ol>
+        <li><b>Your students keep their own Contralytix account</b> and join your community in one click.</li>
+        <li><b>The report computes itself</b> from their real accounts: challenge pass rate, students paid, payouts, medians rather than averages.</li>
+        <li><b>Everything is anonymised</b>: small groups are merged, no student can be identified. You publish results nobody can dispute.</li>
+      </ol><p class="text-dim" style="margin:16px 0 0;font-size:13px;">Want to set it up for your school? Message us on Discord and we’ll help you.</p></div>`,
+      footHtml:`<button class="btn btn-outline" onclick="closeModal()">Close</button><a class="btn btn-primary" href="https://discord.gg/mCtStKZUJj" target="_blank" rel="noopener">Contact us</a>`
+    });
+    return;
+  }
   openModal({
     title:'Le mode École',
     bodyHtml:`<div class="lp-school-modal"><ol>
@@ -4683,7 +5106,7 @@ function mlScrollToAuth(){
     }
   }, t));
 }
-(function(){
+function mlBindLanding(){
   const y = document.getElementById('ml-year'); if(y) y.textContent = new Date().getFullYear();
   // Boutons "Créer un compte gratuit" / "Se connecter" de la page d'accueil publique :
   // on ne fait qu'enregistrer les clics ici (exécutés plus tard, une fois `state` et
@@ -4724,7 +5147,55 @@ function mlScrollToAuth(){
   legalLink('ml-legal-cgv', 'CGV / CGU', ()=>viewCGV());
   legalLink('ml-legal-mentions', 'Mentions légales', ()=>viewMentionsLegales());
   legalLink('ml-faq-confidentialite-link', 'Confidentialité & RGPD', ()=>viewConfidentialite());
-})();
+  // Lien « compatible Deltalytix » du pied de page : ouvre « Toutes les fonctionnalités » avant d'y descendre.
+  document.querySelectorAll('a[href="#ml-integrations"]').forEach(a=>a.addEventListener('click', ()=>{ const d = document.getElementById('lp-allf'); if(d) d.open = true; }));
+}
+// Langue de la landing (14/12/2026) : ?lang=en|fr, sinon le choix mémorisé, sinon la langue du navigateur.
+function lpLangInit(){
+  let lang = null;
+  try{ const q = new URLSearchParams(location.search).get('lang'); if(q === 'en' || q === 'fr') lang = q; }catch(e){}
+  if(!lang){ try{ const m = localStorage.getItem('cx_lang'); if(m === 'en' || m === 'fr') lang = m; }catch(e){} }
+  if(!lang) lang = /^fr\b/i.test(navigator.language || 'fr') ? 'fr' : 'en';
+  return lang;
+}
+window.__lpLang = 'fr';
+function lpT(fr, en){ return window.__lpLang === 'en' ? en : fr; }
+function lpSetLang(lang, initial){
+  if(lang !== 'en' && lang !== 'fr') lang = 'fr';
+  const box = document.getElementById('lp-content'), tpl = document.getElementById('lp-en');
+  if(!box || !tpl) return;
+  if(!window.__lpFrHtml) window.__lpFrHtml = box.innerHTML;
+  if(lang !== window.__lpLang){
+    if(lang === 'en') box.innerHTML = tpl.innerHTML; else box.innerHTML = window.__lpFrHtml;
+  }
+  window.__lpLang = lang;
+  document.documentElement.lang = lang;
+  try{ localStorage.setItem('cx_lang', lang); }catch(e){}
+  try{ const u = new URL(location.href); if(lang === 'en') u.searchParams.set('lang', 'en'); else u.searchParams.delete('lang'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); }catch(e){}
+  const META = {
+    fr:{ t:'Contralytix — Gestion Financière de Comptes Prop Firm', d:null, loc:'fr_FR', can:'https://contralytix.fr/' },
+    en:{ t:'Contralytix — Prop Firm Account Money Management', d:'Contralytix, money management for prop firm traders: Challenge, PA and Live accounts, costs, payouts and real net, next payout computed from each prop firm’s rules, inactivity radar.', loc:'en_US', can:'https://contralytix.fr/?lang=en' }
+  };
+  const M = META[lang];
+  if(window.__lpFrMeta === undefined){ const dm0 = document.querySelector('meta[name="description"]'); window.__lpFrMeta = dm0 ? dm0.content : ''; }
+  const ar = document.getElementById('app-root');
+  if(!ar || ar.style.display === 'none') document.title = M.t;
+  const dm = document.querySelector('meta[name="description"]'); if(dm) dm.content = M.d || window.__lpFrMeta;
+  const ol = document.querySelector('meta[property="og:locale"]'); if(ol) ol.content = M.loc;
+  const cn = document.querySelector('link[rel="canonical"]'); if(cn) cn.href = M.can;
+  if(!initial){
+    mlBindLanding();
+    lpFillStats();
+    if(typeof applyLandingPricing === 'function') applyLandingPricing();
+    if(typeof applyFiscalLandingVisibility === 'function') applyFiscalLandingVisibility();
+    if(typeof applyFraisGenerauxLandingVisibility === 'function') applyFraisGenerauxLandingVisibility();
+    if(typeof applyMaintenanceLandingVisibility === 'function') applyMaintenanceLandingVisibility();
+    if(typeof initPricingTilt === 'function') initPricingTilt();
+    if(typeof renderAuthScreen === 'function' && typeof state !== 'undefined' && !state.session && document.getElementById('auth-card')) renderAuthScreen();
+  }
+}
+lpSetLang(lpLangInit(), true);
+mlBindLanding();
 
 /* ============================================================
    ICONS (inline SVG, minimal set)
@@ -6852,7 +7323,7 @@ function renderAuthScreen(){
       <div style="background:var(--surface);border:1px solid var(--warning,#b8860b);border-left:4px solid var(--warning,#b8860b);border-radius:var(--radius-md);padding:14px 16px;margin-bottom:14px;display:flex;gap:10px;align-items:flex-start;">
         ${icon('shield')}
         <div style="font-size:12.5px;color:var(--text);line-height:1.4;">
-          <strong>Maintenance en cours.</strong> L’application est temporairement réservée aux administrateurs${maint.message ? ` — ${escapeHtml(maint.message)}` : '.'}
+          ${lpT('<strong>Maintenance en cours.</strong> L’application est temporairement réservée aux administrateurs','<strong>Maintenance in progress.</strong> The app is temporarily limited to administrators')}${maint.message ? ` — ${escapeHtml(maint.message)}` : '.'}
         </div>
       </div>` : ''}
     <div style="width:100%;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:28px 26px;">
@@ -6860,24 +7331,24 @@ function renderAuthScreen(){
         <img src="${LOGO_DATA_URI}" alt="Contralytix" style="width:32px;height:32px;border-radius:var(--radius-sm);object-fit:cover;"/>
         <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--text);">Contralyti<span class="brand-x">x</span></div>
       </div>
-      <div style="font-size:12px;color:var(--text-dim);margin-bottom:20px;line-height:1.4;">Reçois un code temporaire par e-mail pour accéder à ton espace. Pas de mot de passe à retenir.</div>
+      <div style="font-size:12px;color:var(--text-dim);margin-bottom:20px;line-height:1.4;">${lpT('Reçois un code temporaire par e-mail pour accéder à ton espace. Pas de mot de passe à retenir.','Get a temporary code by email to access your space. No password to remember.')}</div>
 
       <div style="display:flex;align-items:center;gap:9px;margin-bottom:8px;">
-        ${stepNum(1, true)}<label style="font-size:12px;font-weight:700;color:var(--text);">Ton adresse e-mail</label>
+        ${stepNum(1, true)}<label style="font-size:12px;font-weight:700;color:var(--text);">${lpT('Ton adresse e-mail','Your email address')}</label>
       </div>
-      <input id="auth-email" type="email" placeholder="toi@email.fr" value="${escapeHtml(state.authEmail||'')}" ${step==='code'?'disabled':''} style="width:100%;background:${step==='code'?'var(--surface)':'var(--surface-2)'};border:1px solid var(--border);color:${step==='code'?'var(--text-dim)':'var(--text)'};padding:9px 10px;border-radius:var(--radius-sm);font-size:13px;box-sizing:border-box;margin-bottom:10px;"/>
-      ${step==='email' ? `<button id="auth-send-code" style="width:100%;padding:10px;border:none;border-radius:var(--radius-sm);background:var(--accent);color:var(--accent-text);font-weight:700;font-size:13.5px;cursor:pointer;">Envoyer un code</button>` : `<button id="auth-change-email" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:var(--radius-sm);background:transparent;color:var(--text-dim);font-weight:600;font-size:12px;cursor:pointer;">Modifier l’adresse e-mail</button>`}
+      <input id="auth-email" type="email" placeholder="${lpT('toi@email.fr','you@email.com')}" value="${escapeHtml(state.authEmail||'')}" ${step==='code'?'disabled':''} style="width:100%;background:${step==='code'?'var(--surface)':'var(--surface-2)'};border:1px solid var(--border);color:${step==='code'?'var(--text-dim)':'var(--text)'};padding:9px 10px;border-radius:var(--radius-sm);font-size:13px;box-sizing:border-box;margin-bottom:10px;"/>
+      ${step==='email' ? `<button id="auth-send-code" style="width:100%;padding:10px;border:none;border-radius:var(--radius-sm);background:var(--accent);color:var(--accent-text);font-weight:700;font-size:13.5px;cursor:pointer;">${lpT('Envoyer un code','Send a code')}</button>` : `<button id="auth-change-email" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:var(--radius-sm);background:transparent;color:var(--text-dim);font-weight:600;font-size:12px;cursor:pointer;">${lpT('Modifier l’adresse e-mail','Change email address')}</button>`}
 
       ${step==='code' ? `
       <div style="display:flex;align-items:center;gap:10px;margin:18px 0 16px;color:var(--text-faint);font-size:11px;">
-        <div style="flex:1;height:1px;background:var(--border);"></div>Puis<div style="flex:1;height:1px;background:var(--border);"></div>
+        <div style="flex:1;height:1px;background:var(--border);"></div>${lpT('Puis','Then')}<div style="flex:1;height:1px;background:var(--border);"></div>
       </div>
       <div style="display:flex;align-items:center;gap:9px;margin-bottom:8px;">
-        ${stepNum(2, true)}<label style="font-size:12px;font-weight:700;color:var(--text);">Code reçu par e-mail</label>
+        ${stepNum(2, true)}<label style="font-size:12px;font-weight:700;color:var(--text);">${lpT('Code reçu par e-mail','Code received by email')}</label>
       </div>
-      <input id="auth-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 chiffres" style="width:100%;background:var(--surface-2);border:1px solid var(--border);color:var(--text);padding:9px 10px;border-radius:var(--radius-sm);font-size:16px;letter-spacing:4px;text-align:center;box-sizing:border-box;margin-bottom:10px;"/>
-      <button id="auth-verify-code" disabled style="width:100%;padding:10px;border:none;border-radius:var(--radius-sm);background:var(--surface-3);color:var(--text-faint);font-weight:700;font-size:13.5px;cursor:not-allowed;transition:background .15s,color .15s;">Se connecter</button>
-      <div style="font-size:11px;color:var(--text-faint);margin-top:8px;line-height:1.4;">Le bouton s’active dès que les 6 chiffres sont renseignés. <a id="auth-resend-code" href="#" style="color:var(--text-dim);text-decoration:underline;">Renvoyer un code</a></div>
+      <input id="auth-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="${lpT('6 chiffres','6 digits')}" style="width:100%;background:var(--surface-2);border:1px solid var(--border);color:var(--text);padding:9px 10px;border-radius:var(--radius-sm);font-size:16px;letter-spacing:4px;text-align:center;box-sizing:border-box;margin-bottom:10px;"/>
+      <button id="auth-verify-code" disabled style="width:100%;padding:10px;border:none;border-radius:var(--radius-sm);background:var(--surface-3);color:var(--text-faint);font-weight:700;font-size:13.5px;cursor:not-allowed;transition:background .15s,color .15s;">${lpT('Se connecter','Log in')}</button>
+      <div style="font-size:11px;color:var(--text-faint);margin-top:8px;line-height:1.4;">${lpT('Le bouton s’active dès que les 6 chiffres sont renseignés.','The button turns on once all 6 digits are entered.')} <a id="auth-resend-code" href="#" style="color:var(--text-dim);text-decoration:underline;">${lpT('Renvoyer un code','Resend a code')}</a></div>
       ` : ''}
 
       ${HCAPTCHA_CONFIGURED ? `<div id="auth-captcha" style="margin-top:12px;display:flex;justify-content:center;"></div>` : ''}
@@ -6885,11 +7356,11 @@ function renderAuthScreen(){
       ${state.authError ? `<div style="color:var(--danger);font-size:12px;margin-top:12px;line-height:1.4;">${escapeHtml(state.authError)}</div>` : ''}
 
       <div style="display:flex;align-items:center;gap:10px;margin:18px 0 14px;color:var(--text-faint);font-size:11px;">
-        <div style="flex:1;height:1px;background:var(--border);"></div>OU<div style="flex:1;height:1px;background:var(--border);"></div>
+        <div style="flex:1;height:1px;background:var(--border);"></div>${lpT('OU','OR')}<div style="flex:1;height:1px;background:var(--border);"></div>
       </div>
-      <button id="auth-google" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:var(--radius-sm);background:transparent;color:var(--text);font-weight:600;font-size:13px;cursor:pointer;">Continuer avec Google</button>
+      <button id="auth-google" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:var(--radius-sm);background:transparent;color:var(--text);font-weight:600;font-size:13px;cursor:pointer;">${lpT('Continuer avec Google','Continue with Google')}</button>
       <div style="text-align:center;margin-top:16px;">
-        <a id="auth-privacy-link" href="#" style="font-size:11.5px;color:var(--text-faint);text-decoration:underline;">Confidentialité &amp; RGPD</a>
+        <a id="auth-privacy-link" href="#" style="font-size:11.5px;color:var(--text-faint);text-decoration:underline;">${lpT('Confidentialité &amp; RGPD','Privacy &amp; GDPR')}</a>
       </div>
     </div>
     </div>
@@ -11319,6 +11790,8 @@ document.addEventListener('click', (e)=>{
 });
 function render(){
   if(state.route !== 'radar') state.radarSettingsView = false;
+  // L'application reste en français (seule la landing est traduite, 14/12/2026).
+  if(document.documentElement.lang !== 'fr') document.documentElement.lang = 'fr';
   // Si la page courante vient d'être masquée (ou n'est plus dans le menu pour ce rôle),
   // on retombe sur le Dashboard plutôt que d'afficher une page inaccessible.
   if(!getNav().find(n=>n.id===state.route)) state.route = 'dashboard';
@@ -32931,6 +33404,12 @@ function startMaintenanceWatch(){
 function applyLandingPricing(){
   const P = state.pricingSettings;
   const premiumEl = document.getElementById('ml-price-premium');
+  if(premiumEl && window.__lpLang === 'en'){
+    const e = v => '€' + String(v).replace(',', '.'), per = p => String(p || '').replace('/mois', '/month').replace('/an', '/year');
+    premiumEl.innerHTML = `${e(P.MONTHLY.amount)}${per(P.MONTHLY.period)} <span class="text-faint">or</span> ${e(P.YEARLY.amount)}${per(P.YEARLY.period)}${P.YEARLY.monthlyEquivalent ? ` <span class="text-faint">(i.e. ${e(P.YEARLY.monthlyEquivalent)}/month)</span>` : ''}`;
+    const lt = document.getElementById('ml-price-lifetime'); if(lt) lt.innerHTML = `${e(P.LIFETIME.amount)} one-time payment`;
+    return;
+  }
   if(premiumEl){
     premiumEl.innerHTML = `${P.MONTHLY.amount}€${P.MONTHLY.period} <span class="text-faint">ou</span> ${P.YEARLY.amount}€${P.YEARLY.period}${P.YEARLY.monthlyEquivalent ? ` <span class="text-faint">(soit ${P.YEARLY.monthlyEquivalent}€/mois)</span>` : ''}`;
   }
