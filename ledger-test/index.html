@@ -3863,12 +3863,14 @@ html{overflow-x:clip;}
 .lp-allf[open] > summary::after,.lp-faq-more[open] > summary::after{content:" ▴";}
 .lp-allf .ml-features{border-top:none;padding-top:20px;}
 .lp-pricing{padding-top:76px;}
-.lp-v2 .lp-pricing h2{margin:10px 0 16px;}
+.lp-v2 .lp-pricing h2{margin:10px 0 18px;}
+.lp-v2 .lp-pricing .ml-trial-pill{margin:0 0 44px;}
+.lp-v2 .lp-faq h2{margin:0 0 28px;}
 .lp-price-cta{text-align:center;margin-top:22px;}
 .lp-faq{border-top:none;padding-top:60px;}
 .lp-faq-more{margin-top:4px;}
 .lp-faq-more .ml-faq-list{margin-top:10px;}
-.lp-school{margin:40px 0 0;border-radius:20px;padding:30px 34px;display:grid;grid-template-columns:1.2fr 1fr;gap:34px;align-items:center;background:linear-gradient(120deg,rgba(111,168,255,.10),rgba(62,214,181,.06) 60%,transparent),var(--surface);border:1px solid rgba(111,168,255,.30);scroll-margin-top:20px;}
+.lp-school{margin:70px 0 0;border-radius:20px;padding:30px 34px;display:grid;grid-template-columns:1.2fr 1fr;gap:34px;align-items:center;background:linear-gradient(120deg,rgba(111,168,255,.10),rgba(62,214,181,.06) 60%,transparent),var(--surface);border:1px solid rgba(111,168,255,.30);scroll-margin-top:20px;}
 .lp-school h2{font-family:'Space Grotesk',Inter,sans-serif;font-size:26px;line-height:1.2;margin:10px 0;}
 .lp-school p{color:var(--text-dim);font-size:15px;line-height:1.55;margin:0 0 16px;}
 .lp-school p b{color:var(--text);}
@@ -4496,6 +4498,17 @@ html{overflow-x:clip;}
     </section>
 
 
+    <section class="lp-school" id="ecoles">
+      <div><p class="lp-eyebrow lp-blue">Écoles de trading</p><h2>Tu diriges une école ? Publie le bilan réel de tes élèves.</h2>
+        <p>Le mode École réunit les comptes de tes élèves dans un bilan <b>anonymisé et impossible à truquer</b> : taux de réussite, payouts, médianes. De quoi prouver tes résultats sans captures d’écran.</p>
+        <div class="lp-ctas"><button type="button" class="btn lp-btn-blue" onclick="lpSchoolModal()">Découvrir le mode École →</button><a class="btn btn-ghost" href="https://discord.gg/mCtStKZUJj" target="_blank" rel="noopener">Nous contacter</a></div></div>
+      <div class="lp-sbil" aria-hidden="true">
+        <div class="lp-flex"><b>Bilan de l’école · exemple</b><span>42 élèves · données anonymisées</span></div>
+        <div class="lp-kp"><div><span>Challenges réussis</span><b class="pos">41 %</b></div><div><span>Élèves payés</span><b>18</b></div><div><span>Payout médian</span><b class="pos">1 650 $</b></div></div>
+        <div class="lp-sft"><span>Médianes, pas de moyennes gonflées</span><span>Petits groupes regroupés</span></div>
+      </div>
+    </section>
+
     <section class="ml-faq lp-faq" id="lp-faq">
       <h2>Questions fréquentes</h2>
       <div class="ml-faq-list">
@@ -4566,16 +4579,6 @@ html{overflow-x:clip;}
       </div>
     </section>
 
-    <section class="lp-school" id="ecoles">
-      <div><p class="lp-eyebrow lp-blue">Écoles de trading</p><h2>Tu diriges une école ? Publie le bilan réel de tes élèves.</h2>
-        <p>Le mode École réunit les comptes de tes élèves dans un bilan <b>anonymisé et impossible à truquer</b> : taux de réussite, payouts, médianes. De quoi prouver tes résultats sans captures d’écran.</p>
-        <div class="lp-ctas"><button type="button" class="btn lp-btn-blue" onclick="lpSchoolModal()">Découvrir le mode École →</button><a class="btn btn-ghost" href="https://discord.gg/mCtStKZUJj" target="_blank" rel="noopener">Nous contacter</a></div></div>
-      <div class="lp-sbil" aria-hidden="true">
-        <div class="lp-flex"><b>Bilan de l’école · exemple</b><span>42 élèves · données anonymisées</span></div>
-        <div class="lp-kp"><div><span>Challenges réussis</span><b class="pos">41 %</b></div><div><span>Élèves payés</span><b>18</b></div><div><span>Payout médian</span><b class="pos">1 650 $</b></div></div>
-        <div class="lp-sft"><span>Médianes, pas de moyennes gonflées</span><span>Petits groupes regroupés</span></div>
-      </div>
-    </section>
 
     <section class="lp-final">
       <h2>Combien tes prop firms te rapportent vraiment ?</h2>
