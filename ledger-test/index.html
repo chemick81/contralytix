@@ -5155,7 +5155,10 @@ function lpLangInit(){
   let lang = null;
   try{ const q = new URLSearchParams(location.search).get('lang'); if(q === 'en' || q === 'fr') lang = q; }catch(e){}
   if(!lang){ try{ const m = localStorage.getItem('cx_lang'); if(m === 'en' || m === 'fr') lang = m; }catch(e){} }
-  if(!lang) lang = /^fr\b/i.test(navigator.language || 'fr') ? 'fr' : 'en';
+  // Robots d'indexation (Googlebot a un navigateur réglé en anglais) : l'adresse sans ?lang reste
+  // toujours en français pour eux, sinon Google verrait l'anglais à la place de la page française.
+  const bot = /bot|crawl|spider|slurp|google-inspectiontool|lighthouse|headlesschrome|facebookexternalhit|bingpreview/i.test(navigator.userAgent || '');
+  if(!lang) lang = (bot || /^fr\b/i.test(navigator.language || 'fr')) ? 'fr' : 'en';
   return lang;
 }
 window.__lpLang = 'fr';
