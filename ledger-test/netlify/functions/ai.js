@@ -54,10 +54,10 @@ exports.handler = async (event) => {
     if (engine === 'mine') {
       key = A.decrypt(row.key_enc);
       const web = wantsWeb && row.provider === 'gemini';
-      out = await A.callProvider(row.provider, key, { prompt: prompt + A.moduleRules(module, web), model: row.model, deadline, search: web });
+      out = await A.callProvider(row.provider, key, { prompt: prompt + A.moduleRules(module, web, body.lang), model: row.model, deadline, search: web });
       out.provider = row.provider;
     } else {
-      out = await A.callSite({ prompt: prompt + A.moduleRules(module, wantsWeb), deadline, search: wantsWeb });
+      out = await A.callSite({ prompt: prompt + A.moduleRules(module, wantsWeb, body.lang), deadline, search: wantsWeb });
       out.provider = 'contralytix';
     }
     await A.logUsage(db, user, module, engine, true);

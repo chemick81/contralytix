@@ -65,6 +65,9 @@ exports.handler = async (event) => {
       return { statusCode: 200, body: JSON.stringify({ sent: false, reason: "Envoi d'email non configuré" }) };
     }
 
+    // Langue du compte (14/12/2026) : profiles.lang ; sans la colonne, français.
+    let en = false;
+    try { const { data: pl } = await supabaseAdmin.from('profiles').select('lang').eq('id', uid).single(); en = !!(pl && pl.lang === 'en'); } catch (e) { /* colonne absente */ }
     const res = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'api-key': apiKey },
@@ -72,8 +75,14 @@ exports.handler = async (event) => {
         sender: { email: senderEmail, name: 'Contralytix' },
         ...replyTo,
         to: [{ email }],
-        subject: 'Contralytix — Code de confirmation de suppression de compte',
-        htmlContent: `
+        subject: en ? 'Contralytix — Account deletion confirmation code' : 'Contralytix — Code de confirmation de suppression de compte',
+        htmlContent: en ? `
+          <p>Hi,</p>
+          <p>Here is your code to confirm the <b>permanent deletion</b> of your Contralytix account:</p>
+          <p style="font-size:28px;font-weight:700;letter-spacing:4px;">${code}</p>
+          <p>This code is valid for ${CODE_TTL_MINUTES} minutes. If you didn't request this, ignore this email — your account won't be deleted without this code.</p>
+          <p>— The Contralytix team</p>
+        ` : `
           <p>Bonjour,</p>
           <p>Voici ton code pour confirmer la <b>suppression définitive</b> de ton compte Contralytix :</p>
           <p style="font-size:28px;font-weight:700;letter-spacing:4px;">${code}</p>

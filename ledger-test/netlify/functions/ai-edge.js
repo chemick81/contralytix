@@ -119,10 +119,12 @@ async function decrypt(packed) {
 }
 
 /* ---------- Consignes (identiques à moduleRules de _ai-lib.js) ---------- */
-function moduleRules(module, web) {
-  if (module !== 'meteo') return '';
+function moduleRules(module, web, lang) {
+  // Langue de l'utilisateur (14/12/2026) : en anglais, l'IA répond en anglais.
+  const en = lang === 'en';
+  if (module !== 'meteo') return en ? '\n\n---\nIMPORTANT: write your whole answer in English (the instructions above are in French).' : '';
   return `\n\n---\nRègles de réponse (prioritaires) :
-- Réponds en français, en texte lisible : un titre court par partie (## Titre), puis des puces courtes. Pas de tableau, pas de HTML, pas de balise <br>.
+- ${en ? 'Réponds en ANGLAIS (write in English)' : 'Réponds en français'}, en texte lisible : un titre court par partie (## Titre), puis des puces courtes. Pas de tableau, pas de HTML, pas de balise <br>.
 - ${web ? 'Appuie-toi sur une recherche web récente pour le contexte du jour (calendrier économique, actualité, échéances).' : 'Tu n’as PAS accès à internet ni aux données de marché du jour : ne donne aucun niveau de prix, horaire, statistique ou volume précis ; décris seulement des points de vigilance généraux et indique clairement que les données du jour sont à vérifier.'}
 - N’invente jamais un niveau de prix, un horaire d’annonce, un volume ou une statistique : si tu ne l’as pas trouvé dans une source, écris « à vérifier ».
 - Tu ne vois pas le carnet d’ordres ni ATAS : ne décris jamais leur contenu, donne seulement à quoi être attentif.
@@ -274,10 +276,10 @@ async function handle(request) {
     if (engine === 'mine') {
       key = await decrypt(row.key_enc);
       const web = wantsWeb && row.provider === 'gemini';
-      res = await callProvider(row.provider, key, { prompt: prompt + moduleRules(module, web), model: row.model, search: web, deadline });
+      res = await callProvider(row.provider, key, { prompt: prompt + moduleRules(module, web, body.lang), model: row.model, search: web, deadline });
       res.provider = row.provider;
     } else {
-      res = await callSite({ prompt: prompt + moduleRules(module, wantsWeb), search: wantsWeb, deadline });
+      res = await callSite({ prompt: prompt + moduleRules(module, wantsWeb, body.lang), search: wantsWeb, deadline });
       res.provider = 'contralytix';
     }
     if (!res.text) throw aiError('provider_error', 'réponse vide');

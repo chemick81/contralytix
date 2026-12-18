@@ -41,6 +41,13 @@
 const { createClient } = require('@supabase/supabase-js');
 
 const TZ = 'Europe/Paris';
+// Langue de l'email (14/12/2026) : celle du profil (profiles.lang), fixée avant chaque envoi.
+let LANG = 'fr';
+const tt = (fr, en) => (LANG === 'en' ? en : fr);
+const EN_LABELS = { 'Achats de comptes':'Account purchases', 'Mensualités':'Monthly fees', 'Frais d’activation':'Activation fees', 'Resets':'Resets', 'Frais généraux':'Overheads',
+  'Nouveau':'New', 'Réussi':'Passed', 'Breached':'Breached', 'Fermé':'Closed', 'Réactivé':'Reactivated',
+  'Délai dépassé':'Overdue', 'Critique':'Critical', 'À faire':'To do', 'À surveiller':'To watch', 'Prêt':'Ready', 'Bientôt':'Soon', 'En cours':'Ongoing', 'Solde à saisir':'Enter balance' };
+const lbl = (fr) => (LANG === 'en' && EN_LABELS[fr]) || fr;
 const TREND_WEEKS = 6;
 
 /* ── Dates ─────────────────────────────────────────────────────────────────────────────── */
@@ -70,15 +77,17 @@ function monthsBetweenCount(startStr, endStr) {
   const [ey, em] = endStr.split('-').map(Number);
   return (ey - sy) * 12 + (em - sm);
 }
-const MONTHS_SHORT = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+const MONTHS_SHORT_FR = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+const MONTHS_SHORT_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 function fmtRange(from, to) {
+  const MONTHS_SHORT = LANG === 'en' ? MONTHS_SHORT_EN : MONTHS_SHORT_FR;
   const [fy, fm, fd] = from.split('-').map(Number);
   const [ty, tm, td] = to.split('-').map(Number);
   if (fy === ty && fm === tm) return `${fd} – ${td} ${MONTHS_SHORT[tm - 1]} ${ty}`;
   if (fy === ty) return `${fd} ${MONTHS_SHORT[fm - 1]} – ${td} ${MONTHS_SHORT[tm - 1]} ${ty}`;
   return `${fd} ${MONTHS_SHORT[fm - 1]} ${fy} – ${td} ${MONTHS_SHORT[tm - 1]} ${ty}`;
 }
-function fmtDayMonth(iso) { const [, m, d] = iso.split('-').map(Number); return `${pad2(d)}/${pad2(m)}`; }
+function fmtDayMonth(iso) { const [, m, d] = iso.split('-').map(Number); return LANG === 'en' ? `${pad2(m)}/${pad2(d)}` : `${pad2(d)}/${pad2(m)}`; }
 
 /* ── Montants ──────────────────────────────────────────────────────────────────────────── */
 const CURRENCY_SYMBOLS = { USD: '$', EUR: '€', GBP: '£' };
@@ -86,11 +95,11 @@ function fmtMoney(amount, currency, { sign = false } = {}) {
   const v = Number(amount || 0);
   const abs = Math.abs(v);
   const whole = Math.abs(abs - Math.round(abs)) < 0.005;
-  const s = abs.toLocaleString('fr-FR', { minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: whole ? 0 : 2 }).replace(/ | /g, ' ');
+  const s = abs.toLocaleString(LANG === 'en' ? 'en-US' : 'fr-FR', { minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: whole ? 0 : 2 }).replace(/ | /g, ' ');
   const prefix = v < -0.004 ? '−' : (sign && v > 0.004 ? '+' : '');
   return `${prefix}${s} ${CURRENCY_SYMBOLS[currency] || currency || '$'}`;
 }
-function fmtPct(v) { return `${v > 0 ? '+' : (v < 0 ? '−' : '')}${Math.abs(v).toLocaleString('fr-FR', { maximumFractionDigits: 0 })} %`; }
+function fmtPct(v) { return `${v > 0 ? '+' : (v < 0 ? '−' : '')}${Math.abs(v).toLocaleString(LANG === 'en' ? 'en-US' : 'fr-FR', { maximumFractionDigits: 0 })} %`; }
 function escapeHtml(s) { return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
 /* ── Lignes de dépenses / payouts (mêmes règles que index.html) ────────────────────────── */
@@ -282,7 +291,7 @@ function trendChart(trend, currency) {
   const valuesRow = cols.map(c => cell(`<div style="font:${c.isLast ? 700 : 500} 11px/1.3 ${FONT};color:${c.isLast ? netColor(c.t.net) : C.faint};text-align:center;white-space:nowrap;">${Math.abs(c.t.net) > 0.004 ? fmtMoney(c.t.net, currency, { sign: true }) : '0'}</div>`, 'bottom', 'padding-bottom:6px;')).join('');
   const posRow = cols.map(c => cell(c.pos ? bar(c.h, c.pos) : '', 'bottom', `height:${H}px;`)).join('');
   const negRow = anyNeg ? `<tr>${cols.map(c => cell(c.neg ? bar(c.h, c.neg) : '', 'top', `height:${Math.round(H / 2)}px;`)).join('')}</tr>` : '';
-  const labels = cols.map(c => cell(`<div style="font:${c.isLast ? 700 : 400} 11px/1.3 ${FONT};color:${c.isLast ? C.text : C.faint};text-align:center;">${c.isLast ? 'Cette sem.' : fmtDayMonth(c.t.from)}</div>`, 'top', 'padding-top:8px;')).join('');
+  const labels = cols.map(c => cell(`<div style="font:${c.isLast ? 700 : 400} 11px/1.3 ${FONT};color:${c.isLast ? C.text : C.faint};text-align:center;">${c.isLast ? tt('Cette sem.', 'This wk') : fmtDayMonth(c.t.from)}</div>`, 'top', 'padding-top:8px;')).join('');
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
     <tr>${valuesRow}</tr>
     <tr>${posRow}</tr>
@@ -311,7 +320,8 @@ const PAYOUT_STYLE = {
   input: { label: 'Solde à saisir', color: C.dim, bg: C.soft },
 };
 const DOW_FR = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
-function fmtDow(iso) { return `${DOW_FR[isoToUTC(iso).getUTCDay()]} ${fmtDayMonth(iso)}`; }
+const DOW_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+function fmtDow(iso) { return `${(LANG === 'en' ? DOW_EN : DOW_FR)[isoToUTC(iso).getUTCDay()]} ${fmtDayMonth(iso)}`; }
 function diffDays(a, b) { return Math.round((isoToUTC(b) - isoToUTC(a)) / 86400000); }
 
 // Instantané -> listes prêtes à afficher (today = jour de l'envoi, heure de Paris).
@@ -337,11 +347,11 @@ function snapshotSections(snap, today) {
 // Préfixe d'objet quand un compte est à trader d'urgence (le plus important de l'email).
 function alertSubject(sec) {
   const n = sec && sec.radarOn ? sec.radar.filter(r => r.level !== 'warn').length : 0;
-  return n ? `⚠️ ${n} compte${n > 1 ? 's' : ''} à trader · ` : '';
+  return n ? tt(`⚠️ ${n} compte${n > 1 ? 's' : ''} à trader · `, `⚠️ ${n} account${n > 1 ? 's' : ''} to trade · `) : '';
 }
 
 function pill(st) {
-  return `<span style="display:inline-block;min-width:64px;text-align:center;padding:4px 8px;border-radius:999px;background:${st.bg};color:${st.color};font:600 11px/1.2 ${FONT};white-space:nowrap;">${st.label}</span>`;
+  return `<span style="display:inline-block;min-width:64px;text-align:center;padding:4px 8px;border-radius:999px;background:${st.bg};color:${st.color};font:600 11px/1.2 ${FONT};white-space:nowrap;">${lbl(st.label)}</span>`;
 }
 
 function radarCard(sec, appUrl) {
@@ -350,24 +360,24 @@ function radarCard(sec, appUrl) {
   const urgent = sec.radar.filter(r => r.level !== 'warn').length;
   const rows = sec.radar.slice(0, MAX).map((r, i) => {
     const st = RADAR_STYLE[r.level];
-    const when = r.daysLeft === null ? '' : r.daysLeft < 0 ? `<span style="color:${C.danger};font-weight:700;">Dépassé</span>`
-      : r.daysLeft === 0 ? `<span style="color:${C.danger};font-weight:700;">Aujourd’hui</span>`
-      : `<span style="color:${r.daysLeft <= 1 ? C.danger : C.text};font-weight:700;">J-${r.daysLeft}</span><br><span style="color:${C.faint};font-weight:400;">${fmtDow(r.deadline)}</span>`;
+    const when = r.daysLeft === null ? '' : r.daysLeft < 0 ? `<span style="color:${C.danger};font-weight:700;">${tt('Dépassé', 'Overdue')}</span>`
+      : r.daysLeft === 0 ? `<span style="color:${C.danger};font-weight:700;">${tt('Aujourd’hui', 'Today')}</span>`
+      : `<span style="color:${r.daysLeft <= 1 ? C.danger : C.text};font-weight:700;">${tt('J-', 'D-')}${r.daysLeft}</span><br><span style="color:${C.faint};font-weight:400;">${fmtDow(r.deadline)}</span>`;
     return `<tr>
       <td width="96" valign="top" style="padding:10px 0;${i ? `border-top:1px solid ${C.line};` : ''}">${pill(st)}</td>
       <td valign="top" style="padding:10px 0 10px 8px;${i ? `border-top:1px solid ${C.line};` : ''}">
         <div style="font:600 13px/1.4 ${FONT};color:${C.text};">${escapeHtml(r.label)}${r.num ? ` <span style="font-weight:400;color:${C.faint};">··${escapeHtml(String(r.num).slice(-4))}</span>` : ''}</div>
         <div style="font:400 12px/1.5 ${FONT};color:${C.dim};">${escapeHtml(r.action || '')}</div></td>
       <td align="right" valign="top" style="padding:10px 0 10px 8px;font:400 12px/1.35 ${FONT};white-space:nowrap;${i ? `border-top:1px solid ${C.line};` : ''}">${when}</td></tr>`;
-  }).join('') + (sec.radar.length > MAX ? `<tr><td colspan="3" style="padding:8px 0 0 0;font:400 12px/1.4 ${FONT};color:${C.faint};border-top:1px solid ${C.line};">+ ${sec.radar.length - MAX} autre${sec.radar.length - MAX > 1 ? 's' : ''} compte${sec.radar.length - MAX > 1 ? 's' : ''} à surveiller</td></tr>` : '');
+  }).join('') + (sec.radar.length > MAX ? `<tr><td colspan="3" style="padding:8px 0 0 0;font:400 12px/1.4 ${FONT};color:${C.faint};border-top:1px solid ${C.line};">${tt(`+ ${sec.radar.length - MAX} autre${sec.radar.length - MAX > 1 ? 's' : ''} compte${sec.radar.length - MAX > 1 ? 's' : ''} à surveiller`, `+ ${sec.radar.length - MAX} more account${sec.radar.length - MAX > 1 ? 's' : ''} to watch`)}</td></tr>` : '');
   const accentColor = urgent ? C.danger : C.amber;
   return `<tr><td style="padding:0 0 16px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.card};border-radius:14px;border:1px solid ${C.line};border-left:4px solid ${accentColor};"><tr><td style="padding:20px 22px;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
-      <td style="font:700 16px/1.3 ${FONT};color:${C.text};">${urgent ? '⚠️ ' : ''}Comptes à trader</td>
-      <td align="right" style="font:600 12px/1.3 ${FONT};color:${accentColor};white-space:nowrap;">${urgent ? `${urgent} urgent${urgent > 1 ? 's' : ''}` : `${sec.radar.length} à surveiller`}</td></tr>
-      <tr><td colspan="2" style="font:400 12.5px/1.5 ${FONT};color:${C.dim};padding:4px 0 10px 0;">Radar d’inactivité : trade ces comptes avant l’échéance pour ne pas les perdre.</td></tr></table>
+      <td style="font:700 16px/1.3 ${FONT};color:${C.text};">${urgent ? '⚠️ ' : ''}${tt('Comptes à trader', 'Accounts to trade')}</td>
+      <td align="right" style="font:600 12px/1.3 ${FONT};color:${accentColor};white-space:nowrap;">${urgent ? `${urgent} urgent${urgent > 1 && LANG !== 'en' ? 's' : ''}` : tt(`${sec.radar.length} à surveiller`, `${sec.radar.length} to watch`)}</td></tr>
+      <tr><td colspan="2" style="font:400 12.5px/1.5 ${FONT};color:${C.dim};padding:4px 0 10px 0;">${tt('Radar d’inactivité : trade ces comptes avant l’échéance pour ne pas les perdre.', 'Inactivity radar: trade these accounts before the deadline so you don’t lose them.')}</td></tr></table>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${rows}</table>
-    <div style="padding-top:14px;"><a href="${appUrl}/#radar" style="font:600 13px/1 ${FONT};color:${C.accent};text-decoration:none;">Voir le Radar →</a></div>
+    <div style="padding-top:14px;"><a href="${appUrl}/#radar" style="font:600 13px/1 ${FONT};color:${C.accent};text-decoration:none;">${tt('Voir le Radar →', 'See the Radar →')}</a></div>
   </td></tr></table></td></tr>`;
 }
 
@@ -396,24 +406,24 @@ function payoutCard(sec, appUrl) {
   const rows = sec.payout.slice(0, MAX).map((p, i) => {
     const st = PAYOUT_STYLE[p.state];
     const sub = p.state === 'ready'
-      ? `Jusqu’à <b style="color:${C.text};">${fmtMoney(p.amt, 'USD')}</b>${p.net ? ` · ≈ ${fmtMoney(p.net, 'USD')} reçus` : ''}`
-      : p.state === 'input' ? 'Solde à saisir dans l’app pour calculer le montant'
-      : p.miss && p.miss.length ? `Manque : ${escapeHtml(p.miss.join(', '))}` : '';
+      ? `${tt('Jusqu’à', 'Up to')} <b style="color:${C.text};">${fmtMoney(p.amt, 'USD')}</b>${p.net ? ` · ≈ ${fmtMoney(p.net, 'USD')} ${tt('reçus', 'received')}` : ''}`
+      : p.state === 'input' ? tt('Solde à saisir dans l’app pour calculer le montant', 'Enter the balance in the app to calculate the amount')
+      : p.miss && p.miss.length ? `${tt('Manque :', 'Missing:')} ${escapeHtml(p.miss.join(', '))}` : '';
     const right = p.state === 'ready' ? pill(st) : p.state === 'input' ? pill(st) : progressBar(p.progress, p.state === 'soon' ? C.amber : C.accent);
     return `<tr>
       <td valign="top" style="padding:10px 0;${i ? `border-top:1px solid ${C.line};` : ''}">
-        <div style="font:600 13px/1.4 ${FONT};color:${C.text};">${escapeHtml(p.label)}${p.num ? ` <span style="font-weight:400;color:${C.faint};">··${escapeHtml(String(p.num).slice(-4))}</span>` : ''}${p.state === 'soon' ? ` <span style="font:600 11px/1 ${FONT};color:${C.amber};">· Bientôt</span>` : ''}</div>
+        <div style="font:600 13px/1.4 ${FONT};color:${C.text};">${escapeHtml(p.label)}${p.num ? ` <span style="font-weight:400;color:${C.faint};">··${escapeHtml(String(p.num).slice(-4))}</span>` : ''}${p.state === 'soon' ? ` <span style="font:600 11px/1 ${FONT};color:${C.amber};">· ${tt('Bientôt', 'Soon')}</span>` : ''}</div>
         <div style="font:400 12px/1.5 ${FONT};color:${C.dim};">${sub}</div></td>
       <td align="right" valign="middle" style="padding:10px 0 10px 10px;${i ? `border-top:1px solid ${C.line};` : ''}">${right}</td></tr>`;
-  }).join('') + (sec.payout.length > MAX ? `<tr><td colspan="2" style="padding:8px 0 0 0;font:400 12px/1.4 ${FONT};color:${C.faint};border-top:1px solid ${C.line};">+ ${sec.payout.length - MAX} autre${sec.payout.length - MAX > 1 ? 's' : ''}</td></tr>` : '');
-  return card(`${sectionTitle('Prochain payout', 'Du plus proche au plus loin')}
+  }).join('') + (sec.payout.length > MAX ? `<tr><td colspan="2" style="padding:8px 0 0 0;font:400 12px/1.4 ${FONT};color:${C.faint};border-top:1px solid ${C.line};">${tt(`+ ${sec.payout.length - MAX} autre${sec.payout.length - MAX > 1 ? 's' : ''}`, `+ ${sec.payout.length - MAX} more`)}</td></tr>` : '');
+  return card(`${sectionTitle(tt('Prochain payout', 'Next payout'), tt('Du plus proche au plus loin', 'Closest first'))}
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.soft};border-radius:10px;"><tr>
-      ${stat(ready.length, 'Prêt' + (ready.length > 1 ? 's' : '') + ' à demander', C.accent, ready.length ? `≈ ${fmtMoney(readyNet, 'USD')} reçus` : '')}
-      ${stat(soon.length, 'Bientôt', C.amber, soon.length ? 'une condition manque' : '')}
-      ${stat(going.length, 'En cours', C.text, '')}
+      ${stat(ready.length, tt('Prêt' + (ready.length > 1 ? 's' : '') + ' à demander', 'Ready to request'), C.accent, ready.length ? `≈ ${fmtMoney(readyNet, 'USD')} ${tt('reçus', 'received')}` : '')}
+      ${stat(soon.length, tt('Bientôt', 'Soon'), C.amber, soon.length ? tt('une condition manque', 'one condition missing') : '')}
+      ${stat(going.length, tt('En cours', 'Ongoing'), C.text, '')}
     </tr></table>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:8px;">${rows}</table>
-    <div style="padding-top:14px;"><a href="${appUrl}/#dashboard" style="font:600 13px/1 ${FONT};color:${C.accent};text-decoration:none;">Voir le détail par compte →</a></div>`);
+    <div style="padding-top:14px;"><a href="${appUrl}/#dashboard" style="font:600 13px/1 ${FONT};color:${C.accent};text-decoration:none;">${tt('Voir le détail par compte →', 'See details by account →')}</a></div>`);
 }
 
 function buildEmailHtml({ name, weekStart, weekEnd, s, appUrl, sec }) {
@@ -426,28 +436,28 @@ function buildEmailHtml({ name, weekStart, weekEnd, s, appUrl, sec }) {
   const pre = [
     `Net ${fmtMoney(w.net, cur, { sign: true })}`,
     w.payoutCount ? `${w.payoutCount} payout${w.payoutCount > 1 ? 's' : ''}` : null,
-    s.eventCounts.REUSSI ? `${s.eventCounts.REUSSI} compte${s.eventCounts.REUSSI > 1 ? 's' : ''} réussi${s.eventCounts.REUSSI > 1 ? 's' : ''}` : null,
+    s.eventCounts.REUSSI ? tt(`${s.eventCounts.REUSSI} compte${s.eventCounts.REUSSI > 1 ? 's' : ''} réussi${s.eventCounts.REUSSI > 1 ? 's' : ''}`, `${s.eventCounts.REUSSI} account${s.eventCounts.REUSSI > 1 ? 's' : ''} passed`) : null,
     s.eventCounts.BREACHED ? `${s.eventCounts.BREACHED} breach` : null,
   ].filter(Boolean).join(' · ');
   const radarUrgent = sec && sec.radarOn ? sec.radar.filter(r => r.level !== 'warn').length : 0;
   const payReady = sec ? sec.payout.filter(p => p.state === 'ready').length : 0;
-  const preFull = [radarUrgent ? `⚠️ ${radarUrgent} compte${radarUrgent > 1 ? 's' : ''} à trader` : null, payReady ? `${payReady} payout${payReady > 1 ? 's' : ''} prêt${payReady > 1 ? 's' : ''}` : null, pre].filter(Boolean).join(' · ');
+  const preFull = [radarUrgent ? tt(`⚠️ ${radarUrgent} compte${radarUrgent > 1 ? 's' : ''} à trader`, `⚠️ ${radarUrgent} account${radarUrgent > 1 ? 's' : ''} to trade`) : null, payReady ? tt(`${payReady} payout${payReady > 1 ? 's' : ''} prêt${payReady > 1 ? 's' : ''}`, `${payReady} payout${payReady > 1 ? 's' : ''} ready`) : null, pre].filter(Boolean).join(' · ');
 
   // 1. Héros : résultat net
   const deltaPill = s.prevHasActivity || Math.abs(s.prevNet) > 0.004
-    ? `<span style="display:inline-block;padding:5px 10px;border-radius:999px;background:${delta >= 0 ? C.accentSoft : C.dangerSoft};color:${delta >= 0 ? C.accent : C.danger};font:600 12px/1 ${FONT};">${delta >= 0 ? '▲' : '▼'} ${fmtMoney(Math.abs(delta), cur)}</span><span style="font:400 12px/1 ${FONT};color:${C.faint};padding-left:8px;">vs semaine précédente</span>`
-    : `<span style="font:400 12px/1 ${FONT};color:${C.faint};">Pas d’activité la semaine précédente</span>`;
+    ? `<span style="display:inline-block;padding:5px 10px;border-radius:999px;background:${delta >= 0 ? C.accentSoft : C.dangerSoft};color:${delta >= 0 ? C.accent : C.danger};font:600 12px/1 ${FONT};">${delta >= 0 ? '▲' : '▼'} ${fmtMoney(Math.abs(delta), cur)}</span><span style="font:400 12px/1 ${FONT};color:${C.faint};padding-left:8px;">${tt('vs semaine précédente', 'vs previous week')}</span>`
+    : `<span style="font:400 12px/1 ${FONT};color:${C.faint};">${tt('Pas d’activité la semaine précédente', 'No activity the previous week')}</span>`;
   const hero = card(`
-    <div style="font:600 11px/1.4 ${FONT};letter-spacing:1.2px;text-transform:uppercase;color:${C.faint};">Résultat net de la semaine</div>
+    <div style="font:600 11px/1.4 ${FONT};letter-spacing:1.2px;text-transform:uppercase;color:${C.faint};">${tt('Résultat net de la semaine', 'Net result for the week')}</div>
     <div style="font:700 40px/1.15 ${FONT};color:${netColor(w.net)};letter-spacing:-1px;padding:8px 0 12px 0;">${fmtMoney(w.net, cur, { sign: true })}</div>
     ${deltaPill}`, '28px 24px');
 
   // 2. Payouts / Dépenses
   const expDetail = Object.keys(EXP_LABELS).filter(k => s.week.breakdown[k] > 0.004)
-    .map(k => `<tr><td style="font:400 12px/1.7 ${FONT};color:${C.dim};">${EXP_LABELS[k]}</td><td align="right" style="font:500 12px/1.7 ${FONT};color:${C.dim};white-space:nowrap;">${fmtMoney(s.week.breakdown[k], cur)}</td></tr>`).join('');
+    .map(k => `<tr><td style="font:400 12px/1.7 ${FONT};color:${C.dim};">${lbl(EXP_LABELS[k])}</td><td align="right" style="font:500 12px/1.7 ${FONT};color:${C.dim};white-space:nowrap;">${fmtMoney(s.week.breakdown[k], cur)}</td></tr>`).join('');
   const payDetail = s.payoutRows.slice(0, 3)
     .map(p => `<tr><td style="font:400 12px/1.7 ${FONT};color:${C.dim};">${escapeHtml(p.text)}</td><td align="right" style="font:500 12px/1.7 ${FONT};color:${C.dim};white-space:nowrap;">${fmtMoney(p.amount, cur)}</td></tr>`).join('')
-    + (s.payoutRows.length > 3 ? `<tr><td colspan="2" style="font:400 12px/1.7 ${FONT};color:${C.faint};">+ ${s.payoutRows.length - 3} autre${s.payoutRows.length - 3 > 1 ? 's' : ''}</td></tr>` : '');
+    + (s.payoutRows.length > 3 ? `<tr><td colspan="2" style="font:400 12px/1.7 ${FONT};color:${C.faint};">${tt(`+ ${s.payoutRows.length - 3} autre${s.payoutRows.length - 3 > 1 ? 's' : ''}`, `+ ${s.payoutRows.length - 3} more`)}</td></tr>` : '');
   const tile = (label, value, color, sub, detail) => `
     <td width="48%" valign="top" style="padding:0;">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.card};border-radius:14px;border:1px solid ${C.line};"><tr><td style="padding:20px;">
@@ -458,13 +468,13 @@ function buildEmailHtml({ name, weekStart, weekEnd, s, appUrl, sec }) {
       </td></tr></table>
     </td>`;
   const tiles = `<tr><td style="padding:0 0 16px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
-    ${tile('Payouts reçus', fmtMoney(w.totalPay, cur), w.totalPay > 0.004 ? C.accent : C.text, w.payoutCount ? `${w.payoutCount} payout${w.payoutCount > 1 ? 's' : ''}` : 'Aucun cette semaine', payDetail)}
+    ${tile(tt('Payouts reçus', 'Payouts received'), fmtMoney(w.totalPay, cur), w.totalPay > 0.004 ? C.accent : C.text, w.payoutCount ? `${w.payoutCount} payout${w.payoutCount > 1 ? 's' : ''}` : tt('Aucun cette semaine', 'None this week'), payDetail)}
     <td width="16" style="width:16px;font-size:0;line-height:0;">&nbsp;</td>
-    ${tile('Dépenses', fmtMoney(w.totalExp, cur), C.text, w.totalExp > 0.004 ? 'Engagées sur la semaine' : 'Aucune cette semaine', expDetail)}
+    ${tile(tt('Dépenses', 'Expenses'), fmtMoney(w.totalExp, cur), C.text, w.totalExp > 0.004 ? tt('Engagées sur la semaine', 'Incurred this week') : tt('Aucune cette semaine', 'None this week'), expDetail)}
   </tr></table></td></tr>`;
 
   // 3. Évolution
-  const evolution = card(`${sectionTitle('Évolution du résultat net', `${TREND_WEEKS} dernières semaines`)}${trendChart(s.trend, cur)}`);
+  const evolution = card(`${sectionTitle(tt('Évolution du résultat net', 'Net result trend'), tt(`${TREND_WEEKS} dernières semaines`, `Last ${TREND_WEEKS} weeks`))}${trendChart(s.trend, cur)}`);
 
   // 4. Comptes
   const typeStat = (label, n) => `<td width="33%" align="center" style="padding:4px;">
@@ -474,39 +484,39 @@ function buildEmailHtml({ name, weekStart, weekEnd, s, appUrl, sec }) {
   const eventRows = s.events.slice(0, MAX_EVENTS).map(e => {
     const st = EVENT_STYLE[e.kind];
     return `<tr>
-      <td width="84" style="padding:7px 0;"><span style="display:inline-block;min-width:64px;text-align:center;padding:4px 8px;border-radius:999px;background:${st.bg};color:${st.color};font:600 11px/1.2 ${FONT};">${st.label}</span></td>
+      <td width="84" style="padding:7px 0;"><span style="display:inline-block;min-width:64px;text-align:center;padding:4px 8px;border-radius:999px;background:${st.bg};color:${st.color};font:600 11px/1.2 ${FONT};">${lbl(st.label)}</span></td>
       <td style="padding:7px 0 7px 8px;font:500 13px/1.4 ${FONT};color:${C.text};">${escapeHtml(e.text)}</td>
       <td align="right" style="padding:7px 0;font:400 12px/1.4 ${FONT};color:${C.faint};white-space:nowrap;">${fmtDayMonth(e.date)}</td></tr>`;
-  }).join('') + (s.events.length > MAX_EVENTS ? `<tr><td colspan="3" style="padding:6px 0 0 0;font:400 12px/1.4 ${FONT};color:${C.faint};">+ ${s.events.length - MAX_EVENTS} autre${s.events.length - MAX_EVENTS > 1 ? 's' : ''} mouvement${s.events.length - MAX_EVENTS > 1 ? 's' : ''}</td></tr>` : '');
-  const comptes = card(`${sectionTitle('Tes comptes', 'Actifs aujourd’hui')}
+  }).join('') + (s.events.length > MAX_EVENTS ? `<tr><td colspan="3" style="padding:6px 0 0 0;font:400 12px/1.4 ${FONT};color:${C.faint};">${tt(`+ ${s.events.length - MAX_EVENTS} autre${s.events.length - MAX_EVENTS > 1 ? 's' : ''} mouvement${s.events.length - MAX_EVENTS > 1 ? 's' : ''}`, `+ ${s.events.length - MAX_EVENTS} more change${s.events.length - MAX_EVENTS > 1 ? 's' : ''}`)}</td></tr>` : '');
+  const comptes = card(`${sectionTitle(tt('Tes comptes', 'Your accounts'), tt('Actifs aujourd’hui', 'Active today'))}
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.soft};border-radius:10px;"><tr>
       ${typeStat('Challenges', s.activeByType.CHALLENGE)}${typeStat('PA', s.activeByType.PA)}${typeStat('Live', s.activeByType.LIVE)}
     </tr></table>
-    <div style="font:600 13px/1.4 ${FONT};color:${C.text};padding:20px 0 6px 0;">Mouvements de la semaine</div>
+    <div style="font:600 13px/1.4 ${FONT};color:${C.text};padding:20px 0 6px 0;">${tt('Mouvements de la semaine', 'This week’s changes')}</div>
     ${s.events.length
       ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${eventRows}</table>`
-      : `<div style="font:400 13px/1.5 ${FONT};color:${C.faint};">Aucun changement de statut cette semaine.</div>`}`);
+      : `<div style="font:400 13px/1.5 ${FONT};color:${C.faint};">${tt('Aucun changement de statut cette semaine.', 'No status change this week.')}</div>`}`);
 
   // 5. Cumul
   const c = s.cumulative;
-  const cumul = card(`${sectionTitle('Depuis le début')}
+  const cumul = card(`${sectionTitle(tt('Depuis le début', 'Since the start'))}
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
       <td width="50%" valign="top">
         <div style="font:700 22px/1.2 ${FONT};color:${netColor(c.net)};">${fmtMoney(c.net, cur, { sign: true })}</div>
-        <div style="font:400 12px/1.5 ${FONT};color:${C.faint};">Résultat net cumulé</div></td>
+        <div style="font:400 12px/1.5 ${FONT};color:${C.faint};">${tt('Résultat net cumulé', 'Cumulative net result')}</div></td>
       <td width="50%" valign="top" align="right">
         <div style="font:700 22px/1.2 ${FONT};color:${c.roi === null ? C.text : netColor(c.roi)};">${c.roi === null ? '—' : fmtPct(c.roi)}</div>
-        <div style="font:400 12px/1.5 ${FONT};color:${C.faint};">Rentabilité (net / dépenses)</div></td>
+        <div style="font:400 12px/1.5 ${FONT};color:${C.faint};">${tt('Rentabilité (net / dépenses)', 'Return (net / expenses)')}</div></td>
     </tr></table>
-    <div style="font:400 12px/1.5 ${FONT};color:${C.faint};padding-top:12px;border-top:1px solid ${C.line};margin-top:14px;">${fmtMoney(c.totalPay, cur)} de payouts pour ${fmtMoney(c.totalExp, cur)} de dépenses</div>`);
+    <div style="font:400 12px/1.5 ${FONT};color:${C.faint};padding-top:12px;border-top:1px solid ${C.line};margin-top:14px;">${tt(`${fmtMoney(c.totalPay, cur)} de payouts pour ${fmtMoney(c.totalExp, cur)} de dépenses`, `${fmtMoney(c.totalPay, cur)} in payouts for ${fmtMoney(c.totalExp, cur)} in expenses`)}</div>`);
 
   const cta = `<tr><td align="center" style="padding:8px 0 28px 0;">
-    <a href="${appUrl}/#dashboard" style="display:inline-block;background:${C.accent};color:#FFFFFF;text-decoration:none;font:600 14px/1 ${FONT};padding:15px 28px;border-radius:10px;">Ouvrir mon Dashboard</a></td></tr>`;
+    <a href="${appUrl}/#dashboard" style="display:inline-block;background:${C.accent};color:#FFFFFF;text-decoration:none;font:600 14px/1 ${FONT};padding:15px 28px;border-radius:10px;">${tt('Ouvrir mon Dashboard', 'Open my Dashboard')}</a></td></tr>`;
 
   return `<!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="${LANG}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light">
-<title>Ton résumé de la semaine</title></head>
+<title>${tt('Ton résumé de la semaine', 'Your weekly summary')}</title></head>
 <body style="margin:0;padding:0;background:${C.bg};">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:${C.bg};">${escapeHtml(preFull)}&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.bg};"><tr><td align="center" style="padding:24px 12px;">
@@ -514,9 +524,9 @@ function buildEmailHtml({ name, weekStart, weekEnd, s, appUrl, sec }) {
   <tr><td style="padding:0 0 16px 0;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.ink};border-radius:14px;"><tr>
       <td style="padding:20px 24px;font:700 15px/1 ${FONT};letter-spacing:2px;color:#FFFFFF;">CONTRA<span style="color:${C.inkAccent};">LYTIX</span></td>
-      <td align="right" style="padding:20px 24px;font:400 12px/1.4 ${FONT};color:#8B98A5;">Résumé hebdo<br><span style="color:#E8EDF2;font-weight:600;">${range}</span></td>
+      <td align="right" style="padding:20px 24px;font:400 12px/1.4 ${FONT};color:#8B98A5;">${tt('Résumé hebdo', 'Weekly summary')}<br><span style="color:#E8EDF2;font-weight:600;">${range}</span></td>
     </tr></table></td></tr>
-  <tr><td style="padding:4px 4px 18px 4px;font:400 15px/1.5 ${FONT};color:${C.text};">Bonjour${name ? ' ' + escapeHtml(name) : ''}, voici ta semaine en un coup d’œil.</td></tr>
+  <tr><td style="padding:4px 4px 18px 4px;font:400 15px/1.5 ${FONT};color:${C.text};">${tt('Bonjour', 'Hi')}${name ? ' ' + escapeHtml(name) : ''}, ${tt('voici ta semaine en un coup d’œil.', 'here’s your week at a glance.')}</td></tr>
   ${radarCard(sec, appUrl)}
   ${hero}
   ${tiles}
@@ -526,11 +536,11 @@ function buildEmailHtml({ name, weekStart, weekEnd, s, appUrl, sec }) {
   ${cumul}
   ${cta}
   <tr><td style="padding:0 8px;font:400 11.5px/1.6 ${FONT};color:${C.faint};text-align:center;">
-    ${s.converted ? 'Montants convertis en EUR (comptes dans plusieurs devises).<br>' : ''}
-    ${sec && (sec.radar.length || sec.payout.length) ? `Radar et payouts : état calculé par l’app le ${fmtDayMonth(sec.at)}${sec.stale ? ' — ouvre l’app pour les mettre à jour' : ''}.<br>` : ''}
-    Semaine du lundi au dimanche, heure de Paris. Calculé uniquement sur tes propres comptes.<br>
-    Tu reçois cet email car le résumé hebdomadaire est activé. <a href="${appUrl}/#parametres" style="color:${C.dim};">Le désactiver dans Paramètres</a>.<br><br>
-    — L’équipe Contralytix</td></tr>
+    ${s.converted ? tt('Montants convertis en EUR (comptes dans plusieurs devises).<br>', 'Amounts converted to EUR (accounts in several currencies).<br>') : ''}
+    ${sec && (sec.radar.length || sec.payout.length) ? tt(`Radar et payouts : état calculé par l’app le ${fmtDayMonth(sec.at)}${sec.stale ? ' — ouvre l’app pour les mettre à jour' : ''}.<br>`, `Radar and payouts: status calculated by the app on ${fmtDayMonth(sec.at)}${sec.stale ? ' — open the app to update them' : ''}.<br>`) : ''}
+    ${tt('Semaine du lundi au dimanche, heure de Paris. Calculé uniquement sur tes propres comptes.', 'Week from Monday to Sunday, Paris time. Calculated on your own accounts only.')}<br>
+    ${tt('Tu reçois cet email car le résumé hebdomadaire est activé.', 'You’re receiving this email because the weekly summary is turned on.')} <a href="${appUrl}/#parametres" style="color:${C.dim};">${tt('Le désactiver dans Paramètres', 'Turn it off in Settings')}</a>.<br><br>
+    — ${tt('L’équipe Contralytix', 'The Contralytix team')}</td></tr>
 </table></td></tr></table>
 </body></html>`;
 }
@@ -559,7 +569,8 @@ async function runWeeklySummary(options = {}) {
   // role + trial_ends_at (25/11/2026) : les sections « Comptes à trader » et « Prochain payout »
   // sont réservées à Premium (ou essai en cours). Sans la colonne d'essai, on relit sans elle.
   const profQ = (cols) => { const q = db.from('profiles').select(cols); return onlyUid ? q.eq('id', onlyUid) : q.eq('notif_perf_summary', true); };
-  let { data: profiles, error: profErr } = await profQ('id, display_name, notif_perf_summary, payout_plan, role, trial_ends_at');
+  let { data: profiles, error: profErr } = await profQ('id, display_name, notif_perf_summary, payout_plan, role, trial_ends_at, lang');
+  if (profErr) ({ data: profiles, error: profErr } = await profQ('id, display_name, notif_perf_summary, payout_plan, role, trial_ends_at'));
   if (profErr) ({ data: profiles, error: profErr } = await profQ('id, display_name, notif_perf_summary, payout_plan, role'));
   if (profErr) throw profErr;
   if (!profiles || !profiles.length) return onlyUid ? { error: 'Aucun profil avec cet uid.', notFound: true } : { sent: 0, skippedNoActivity: 0, failed: 0, total: 0, weekStart, weekEnd };
@@ -611,6 +622,7 @@ async function runWeeklySummary(options = {}) {
 
   for (const profile of profiles) {
     const uid = profile.id;
+    LANG = profile.lang === 'en' ? 'en' : 'fr';
     const myAccounts = accByOwner.get(uid) || [];
     const s = computeSummary({
       accounts: myAccounts,
@@ -644,7 +656,7 @@ async function runWeeklySummary(options = {}) {
           sender: { email: senderEmail, name: 'Contralytix' },
           ...replyTo,
           to: [{ email: userData.user.email }],
-          subject: `${alertSubject(sec)}Ta semaine : ${fmtMoney(s.week.net, s.currency, { sign: true })} · ${fmtRange(weekStart, weekEnd)}`,
+          subject: `${alertSubject(sec)}${tt('Ta semaine :', 'Your week:')} ${fmtMoney(s.week.net, s.currency, { sign: true })} · ${fmtRange(weekStart, weekEnd)}`,
           htmlContent: html,
         }),
       });
@@ -659,4 +671,4 @@ async function runWeeklySummary(options = {}) {
   return { sent, skippedNoActivity, failed, total: profiles.length, weekStart, weekEnd, ...(dryRun ? { previews } : {}) };
 }
 
-module.exports = { runWeeklySummary, _internal: { computeSummary, buildEmailHtml, snapshotSections, parisTodayISO, mondayOf, addDays } };
+module.exports = { runWeeklySummary, _internal: { computeSummary, buildEmailHtml, snapshotSections, parisTodayISO, mondayOf, addDays, setLang: (l) => { LANG = l === 'en' ? 'en' : 'fr'; } } };

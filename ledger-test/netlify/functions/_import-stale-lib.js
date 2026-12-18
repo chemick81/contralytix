@@ -65,29 +65,32 @@ function staleAccounts({ accounts, lastLogDay, balances, days, today }) {
 }
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const fmtDate = (s) => s ? `${s.slice(8, 10)}/${s.slice(5, 7)}/${s.slice(0, 4)}` : '—';
+const fmtDate = (s, en) => s ? (en ? `${s.slice(5, 7)}/${s.slice(8, 10)}/${s.slice(0, 4)}` : `${s.slice(8, 10)}/${s.slice(5, 7)}/${s.slice(0, 4)}`) : '—';
 const mask = (n) => { const t = String(n || ''); return t.length > 4 ? '•••' + t.slice(-4) : t; };
 
-function buildEmailHtml({ name, list, days, appUrl, firmsById }) {
+function buildEmailHtml({ name, list, days, appUrl, firmsById, lang }) {
+  // Langue du destinataire (14/12/2026) : profiles.lang.
+  const en = lang === 'en';
+  const tt = (fr, e) => (en ? e : fr);
   const rows = list.map(x => {
     const firm = firmsById.get(x.a.prop_firm_id) || '';
     return `<tr><td style="padding:10px 12px;border-bottom:1px solid #232D38;"><b style="color:#E8EDF2;">${esc(firm)}</b> <span style="color:#8B98A5;">${esc(mask(x.a.account_number))} · ${x.a.type === 'LIVE' ? 'Live' : 'PA'}</span></td>
-      <td style="padding:10px 12px;border-bottom:1px solid #232D38;color:#8B98A5;">${x.none ? 'aucun relevé' : 'dernière donnée le ' + fmtDate(x.last)}</td>
-      <td style="padding:10px 12px;border-bottom:1px solid #232D38;text-align:right;color:#F5C542;white-space:nowrap;">${x.missing >= 99 ? '—' : x.missing + ' j de bourse'}</td></tr>`;
+      <td style="padding:10px 12px;border-bottom:1px solid #232D38;color:#8B98A5;">${x.none ? tt('aucun relevé', 'no statement') : tt('dernière donnée le ', 'last data on ') + fmtDate(x.last, en)}</td>
+      <td style="padding:10px 12px;border-bottom:1px solid #232D38;text-align:right;color:#F5C542;white-space:nowrap;">${x.missing >= 99 ? '—' : x.missing + tt(' j de bourse', ' market days')}</td></tr>`;
   }).join('');
-  return `<!doctype html><html lang="fr"><body style="margin:0;background:#0B0F14;font-family:Inter,Arial,sans-serif;color:#E8EDF2;">
+  return `<!doctype html><html lang="${en ? 'en' : 'fr'}"><body style="margin:0;background:#0B0F14;font-family:Inter,Arial,sans-serif;color:#E8EDF2;">
   <div style="max-width:600px;margin:0 auto;padding:28px 20px;">
-    <div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#3ED6B5;font-weight:700;">Contralytix · relevés à importer</div>
-    <h1 style="font-size:21px;margin:8px 0 6px;">${name ? esc(name) + ', ' : ''}${list.length} compte${list.length > 1 ? 's' : ''} à mettre à jour</h1>
-    <p style="color:#8B98A5;font-size:14px;line-height:1.55;margin:0 0 16px;">Ces comptes n'ont pas reçu de relevé depuis ${days} jour${days > 1 ? 's' : ''} de bourse ou plus. Sans relevé récent, le Radar d'inactivité et le Prochain payout travaillent sur des données anciennes.</p>
+    <div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#3ED6B5;font-weight:700;">${tt('Contralytix · relevés à importer', 'Contralytix · statements to import')}</div>
+    <h1 style="font-size:21px;margin:8px 0 6px;">${name ? esc(name) + ', ' : ''}${tt(`${list.length} compte${list.length > 1 ? 's' : ''} à mettre à jour`, `${list.length} account${list.length > 1 ? 's' : ''} to update`)}</h1>
+    <p style="color:#8B98A5;font-size:14px;line-height:1.55;margin:0 0 16px;">${tt(`Ces comptes n'ont pas reçu de relevé depuis ${days} jour${days > 1 ? 's' : ''} de bourse ou plus. Sans relevé récent, le Radar d'inactivité et le Prochain payout travaillent sur des données anciennes.`, `These accounts haven't received a statement for ${days} market day${days > 1 ? 's' : ''} or more. Without a recent statement, the Inactivity radar and Next payout work on old data.`)}</p>
     <table role="presentation" style="width:100%;border-collapse:collapse;background:#12181F;border:1px solid #232D38;border-radius:10px;font-size:13px;">${rows}</table>
     <div style="margin:18px 0;padding:14px 16px;background:#12181F;border:1px solid #232D38;border-radius:10px;font-size:13px;line-height:1.6;color:#8B98A5;">
-      <b style="color:#E8EDF2;">Fichiers à exporter</b><br>
-      <b style="color:#E8EDF2;">Tradovate</b> : Account Balance History (indispensable) + Cash History (facultatif : retraits vers le wallet et frais).<br>
-      <b style="color:#E8EDF2;">R|Trader Pro</b> : Performance + Trader Dashboard.
+      <b style="color:#E8EDF2;">${tt('Fichiers à exporter', 'Files to export')}</b><br>
+      <b style="color:#E8EDF2;">Tradovate</b>${tt(' : Account Balance History (indispensable) + Cash History (facultatif : retraits vers le wallet et frais).', ': Account Balance History (required) + Cash History (optional: wallet withdrawals and fees).')}<br>
+      <b style="color:#E8EDF2;">R|Trader Pro</b>${tt(' : Performance + Trader Dashboard.', ': Performance + Trader Dashboard.')}
     </div>
-    <a href="${appUrl}/#accounts" style="display:inline-block;background:#3ED6B5;color:#0B0F14;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:9px;font-size:14px;">Importer un relevé</a>
-    <p style="color:#5B6673;font-size:12px;line-height:1.5;margin-top:22px;">Tu reçois cet e-mail car l'alerte « Relevés à importer » est activée. Pour la couper ou changer le délai : Contralytix › Paramètres › Notifications.</p>
+    <a href="${appUrl}/#accounts" style="display:inline-block;background:#3ED6B5;color:#0B0F14;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:9px;font-size:14px;">${tt('Importer un relevé', 'Import a statement')}</a>
+    <p style="color:#5B6673;font-size:12px;line-height:1.5;margin-top:22px;">${tt("Tu reçois cet e-mail car l'alerte « Relevés à importer » est activée. Pour la couper ou changer le délai : Contralytix › Paramètres › Notifications.", 'You’re receiving this email because the "Statements to import" alert is turned on. To turn it off or change the delay: Contralytix › Settings › Notifications.')}</p>
   </div></body></html>`;
 }
 
@@ -103,9 +106,14 @@ async function runImportStaleAlert(options = {}) {
   if (!isTradingDay(addDays(today, -1)) && !force) return { skipped: 'no trading day yesterday', today };
 
   // Alerte réservée à Premium (formules du 25/11/2026) : rôle Premium / Beta / Admin ou essai en cours.
-  let q = db.from('profiles').select('id, display_name, payout_plan, role, trial_ends_at');
+  let q = db.from('profiles').select('id, display_name, payout_plan, role, trial_ends_at, lang');
   q = onlyUid ? q.eq('id', onlyUid) : q.eq('payout_plan->importAlert->>email', 'true');
   let { data: profiles, error } = await q;
+  if (error) {   // colonne lang absente : relecture sans elle
+    let q1 = db.from('profiles').select('id, display_name, payout_plan, role, trial_ends_at');
+    q1 = onlyUid ? q1.eq('id', onlyUid) : q1.eq('payout_plan->importAlert->>email', 'true');
+    ({ data: profiles, error } = await q1);
+  }
   if (error) {   // migration de l'essai pas encore passée : sans trial_ends_at
     let q2 = db.from('profiles').select('id, display_name, payout_plan, role');
     q2 = onlyUid ? q2.eq('id', onlyUid) : q2.eq('payout_plan->importAlert->>email', 'true');
@@ -137,7 +145,7 @@ async function runImportStaleAlert(options = {}) {
     const mine = accounts.filter(a => ia.accIds.includes(a.id) && a.created_by === p.id && a.status === 'ACTIF' && (a.type === 'PA' || a.type === 'LIVE'));
     const list = staleAccounts({ accounts: mine, lastLogDay, balances: p.payout_plan.payoutBalances || {}, days, today });
     if (!list.length) { none++; continue; }
-    const html = buildEmailHtml({ name: (p.display_name || '').trim(), list, days, appUrl, firmsById });
+    const html = buildEmailHtml({ name: (p.display_name || '').trim(), list, days, appUrl, firmsById, lang: p.lang });
     if (dryRun) { previews.push({ uid: p.id, count: list.length, html }); continue; }
     const { data: u, error: uErr } = await db.auth.admin.getUserById(p.id);
     if (uErr || !u?.user?.email) { failed++; continue; }
@@ -149,7 +157,7 @@ async function runImportStaleAlert(options = {}) {
           sender: { email: senderEmail, name: 'Contralytix' },
           ...(replyToEmail ? { replyTo: { email: replyToEmail, name: 'Support Contralytix' } } : {}),
           to: [{ email: u.user.email }],
-          subject: `⏰ ${list.length} compte${list.length > 1 ? 's' : ''} sans relevé depuis ${days} jour${days > 1 ? 's' : ''} de bourse`,
+          subject: p.lang === 'en' ? `⏰ ${list.length} account${list.length > 1 ? 's' : ''} without a statement for ${days} market day${days > 1 ? 's' : ''}` : `⏰ ${list.length} compte${list.length > 1 ? 's' : ''} sans relevé depuis ${days} jour${days > 1 ? 's' : ''} de bourse`,
           htmlContent: html,
         }),
       });

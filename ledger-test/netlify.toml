@@ -27,6 +27,11 @@
 [functions."deltalytix-autosync"]
   schedule = "0 22,6 * * *"
 
+# Données de marché Helious (18/12/2026) : relevés du lundi au vendredi à 6:00 et 17:00 UTC, dans le budget
+# de la formule gratuite (100 appels / mois, plafond HELIOUS_MONTHLY_CAP = 90). Voir _helious-lib.js.
+[functions."helious-refresh"]
+  schedule = "0 6,17 * * 1-5"
+
 [[redirects]]
   from = "/api/*"
   to = "/.netlify/functions/:splat"
