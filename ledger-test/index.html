@@ -23662,7 +23662,9 @@ function hxMove(){
   if(!v || v.movePct == null) return null;
   const pct = Number(v.movePct);
   let nq = null, est = false;
-  if(v.movePts != null && pct > 0){
+  if(v.under > 5000) nq = Number(v.under);
+  else if(v.under > 50){ nq = Number(v.under) * HX_NQ_PER_QQQ; est = true; }
+  else if(v.movePts != null && pct > 0){
     const under = Number(v.movePts) / (pct / 100);
     if(under > 5000) nq = under; else if(under > 50){ nq = under * HX_NQ_PER_QQQ; est = true; }
   }
@@ -23821,7 +23823,7 @@ function hxAdminPanelHtml(){
   const on = !!state.appSettings.heliousPublic;
   const names = { vol: cxT('Volatilité', 'Volatility'), feed: cxT('Actus', 'News'), calendar: cxT('Calendrier', 'Calendar'), earnings: cxT('Résultats', 'Earnings'), rateodds: 'FOMC' };
   const rows = Object.keys(names).map(n=>{ const x = d[n] || {}; return `<div class="hx-adm-r"><b>${names[n]}</b><span>${x.at ? hxAgo(x.at) : cxT('jamais', 'never')}</span><span style="color:${x.error ? 'var(--danger)' : 'var(--text-faint)'};font-size:12px;">${x.error ? escapeHtml(x.error) : ''}</span><button type="button" class="btn btn-ghost btn-sm" data-hx-refresh="${n}" ${state.hxBusy ? 'disabled' : ''}>${cxT('Relever', 'Fetch')}</button></div>`; }).join('');
-  const raw = state.hxRaw && d.raw && d.raw.vol ? `<pre class="hx-raw" data-no-i18n>${escapeHtml(JSON.stringify(d.raw.vol.raw, null, 2).slice(0, 6000))}</pre>` : '';
+  const raw = state.hxRaw && d.raw && d.raw.vol ? `<pre class="hx-raw" data-no-i18n>${escapeHtml(JSON.stringify(d.raw.vol.raw, null, 2))}</pre>` : '';
   return `<div class="panel" style="margin-bottom:16px;">
     <div class="panel-head"><div class="section-title" style="display:flex;align-items:center;gap:7px;">${icon('bolt')}${cxT('Données de marché Helious', 'Helious market data')}${on ? `<span class="badge badge-accent">${cxT('Visibles par tous', 'Visible to all')}</span>` : `<span class="badge badge-gold">${cxT('Admins seulement', 'Admins only')}</span>`}</div></div>
     <div class="panel-body">
@@ -23833,7 +23835,7 @@ function hxAdminPanelHtml(){
       ${d.configured === false ? `<div class="aik-note is-warn" style="margin-bottom:12px;">${icon('alertTriangle')}<span>${cxT('Variable HELIOUS_API_KEY absente sur Netlify : ajoute ta clé dans Site configuration › Environment variables, puis redéploie.', 'HELIOUS_API_KEY missing on Netlify: add your key under Site configuration › Environment variables, then redeploy.')}</span></div>` : ''}
       ${b ? `<div class="hx-budget"><div><small>${cxT('Appels ce mois', 'Calls this month')}</small><b>${b.used} / ${b.cap}</b></div><div class="hx-bbar"><i style="width:${Math.min(100, b.used / Math.max(1, b.cap) * 100).toFixed(0)}%"></i></div><div><small>${cxT('Crédits Helious restants', 'Helious credits left')}</small><b>${b.creditsLeft != null ? b.creditsLeft : '—'}</b></div></div>` : ''}
       <div class="hx-adm">${rows}</div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;"><button type="button" class="btn btn-outline btn-sm" id="hx-raw-btn">${state.hxRaw ? cxT('Masquer la réponse brute', 'Hide raw response') : cxT('Voir la réponse brute de /v1/vol', 'Show raw /v1/vol response')}</button><span class="field-hint" style="margin:0;align-self:center;">${cxT('« Relever » consomme 1 appel du mois.', '“Fetch” uses 1 call of the month.')}</span></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;"><button type="button" class="btn btn-outline btn-sm" id="hx-raw-btn">${state.hxRaw ? cxT('Masquer la réponse brute', 'Hide raw response') : cxT('Voir la réponse brute de /v1/vol', 'Show raw /v1/vol response')}</button>${state.hxRaw && d.raw && d.raw.vol ? `<button type="button" class="btn btn-outline btn-sm" id="hx-raw-copy">${icon('copy')}${cxT('Copier le JSON complet', 'Copy full JSON')}</button>` : ''}<span class="field-hint" style="margin:0;align-self:center;">${cxT('« Relever » consomme 1 appel du mois.', '“Fetch” uses 1 call of the month.')}</span></div>
       ${raw}
     </div></div>`;
 }
@@ -23870,6 +23872,8 @@ function hxBindAdmin(){
   document.querySelectorAll('[data-hx-refresh]').forEach(b=>b.onclick = ()=>hxAdminRefresh(b.dataset.hxRefresh));
   const rb = document.getElementById('hx-raw-btn');
   if(rb) rb.onclick = ()=>{ state.hxRaw = !state.hxRaw; if(state.hxRaw) hxLoad(true); else renderView(); };
+  const rc = document.getElementById('hx-raw-copy');
+  if(rc) rc.onclick = async ()=>{ try{ await navigator.clipboard.writeText(JSON.stringify(hx().d.raw.vol.raw, null, 2)); showToast(cxT('JSON copié.', 'JSON copied.')); }catch(e){ showToast(cxT('Copie impossible : sélectionne le texte à la main.', 'Copy failed: select the text manually.'), 'danger'); } };
 }
 
 function viewComparatif(){

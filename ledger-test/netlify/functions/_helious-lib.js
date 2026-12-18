@@ -177,7 +177,43 @@ function pickGauge(data, re) {
   found.forEach((f) => { for (const [k, v] of Object.entries(f)) if (k !== 'path' && merged[k] == null) merged[k] = v; });
   return Object.keys(merged).length ? merged : null;
 }
+// Format constaté le 18/12/2026 : current.data.rows[{key:'VXN', level, pctile, regime, bar…}],
+// implied_move.inputs.VXN.level, implied_move.rates[] et implied_move.futures[] (taux). Une éventuelle ligne
+// indice actions (NQ / NDX / QQQ) dans un tableau de implied_move donne le prix et l'amplitude en points.
 function normVol(data) {
+  const rows = (data && data.current && data.current.data && Array.isArray(data.current.data.rows)) ? data.current.data.rows : [];
+  const im = (data && data.implied_move) || {};
+  const inp = im.inputs || {};
+  if (rows.length || Object.keys(inp).length) {
+    const g = (k) => {
+      const r = rows.find((x) => x && x.key === k) || {}, i = inp[k] || {};
+      const level = num(i.level) ?? num(r.level);
+      if (level == null) return null;
+      return { level, percentile: num(r.pctile), regime: str(r.regime, 20), bar: str(r.bar, 10), chg: num(r.chg ?? i.chg), movePct: Math.round(level / Math.sqrt(252) * 100) / 100 };
+    };
+    const vxn = g('VXN'), vix = g('VIX');
+    let eq = null;
+    for (const v of Object.values(im)) {
+      if (!Array.isArray(v)) continue;
+      for (const it of v) {
+        if (!it || typeof it !== 'object') continue;
+        const id = [it.contract, it.symbol, it.key, it.label].filter(Boolean).join(' ');
+        if (/\bM?NQ\b|NQ=F|NDX|QQQ|Nasdaq/i.test(id)) { eq = it; break; }
+      }
+      if (eq) break;
+    }
+    if (vxn && eq) {
+      const price = num(eq.price ?? eq.last ?? eq.level ?? eq.close);
+      if (price) { vxn.under = price; vxn.underSym = str(eq.contract || eq.symbol || eq.key, 12); }
+      const ip = num(eq.implied_pct ?? eq.implied_move_pct);
+      if (ip) vxn.movePct = ip;
+      const pts = num(eq.implied_points ?? eq.implied_pts);
+      if (pts) vxn.movePts = pts;
+      const used = num(eq.used_pct);
+      if (used != null) vxn.usedPct = used;
+    }
+    return { vxn, vix };
+  }
   const vxn = pickGauge(data, /\bVXN\b|nasdaq|QQQ|NDX/i);
   const vix = pickGauge(data, /\bVIX\b|SPY|S&P/i);
   if (vxn && vxn.movePct == null && vxn.level != null) vxn.movePct = Math.round(vxn.level / Math.sqrt(252) * 100) / 100;
