@@ -4124,7 +4124,7 @@ html{overflow-x:clip;}
 .eco-cur.on{color:var(--text);border-color:color-mix(in srgb,var(--text-dim) 40%,var(--border));background:var(--surface-2);}
 .eco-day{padding:7px 16px;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-faint);background:var(--surface-2);border-bottom:1px solid var(--border);}
 .eco-list{max-height:360px;overflow:auto;}
-.eco-ev{display:grid;grid-template-columns:54px 38px 20px minmax(0,1fr) 58px 58px;gap:9px;align-items:center;padding:8px 16px;border-bottom:1px solid var(--border-soft);font-size:12.5px;}
+.eco-ev{display:grid;grid-template-columns:54px 38px 20px minmax(0,1fr) 58px 58px 28px;gap:9px;align-items:center;padding:8px 16px;border-bottom:1px solid var(--border-soft);font-size:12.5px;}
 .eco-tm{font:600 12px var(--font-mono,monospace);color:var(--text-dim);}
 .eco-tm small{display:block;font:600 10px Inter,system-ui,sans-serif;color:var(--danger);margin-top:1px;}
 .eco-cc{font:600 11px var(--font-mono,monospace);color:var(--text-dim);}
@@ -4148,6 +4148,53 @@ html{overflow-x:clip;}
 .eco-alert-x svg{width:14px;height:14px;}
 .eco-alert-tg{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--border);background:none;border-radius:6px;padding:3px 8px;font-size:11px;font-weight:600;color:var(--text-faint);cursor:pointer;}
 .eco-alert-tg svg{width:12px;height:12px;}
+/* Annonces éco · mes annonces et alertes (19/12/2026) */
+.eco-mine{display:flex;align-items:center;gap:8px;padding:8px 16px;border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.eco-mine-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:none;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:600;color:var(--text-dim);cursor:pointer;}
+.eco-mine-chip i{width:6px;height:6px;border-radius:50%;background:var(--text-faint);}
+.eco-mine-chip.on{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--border));background:var(--accent-dim);}
+.eco-mine-chip.on i{background:var(--accent);}
+.eco-mine-st{flex:1;font-size:11px;color:var(--text-faint);}
+.eco-bell{width:26px;height:26px;border-radius:7px;border:1px solid var(--border);background:none;color:var(--text-faint);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;}
+.eco-bell svg{width:13px;height:13px;}
+.eco-bell:hover{color:var(--text);border-color:color-mix(in srgb,var(--text-dim) 40%,var(--border));}
+.eco-bell.on{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--border));background:var(--accent-dim);}
+.eco-bell.on svg{fill:currentColor;}
+.eco-bell[aria-expanded="true"]{outline:2px solid var(--accent);outline-offset:1px;}
+.eco-ev.kept{background:linear-gradient(90deg,var(--accent-dim),transparent 65%);}
+.eco-ev.kept.next{background:linear-gradient(90deg,var(--danger-dim),var(--accent-dim) 40%,transparent 75%);}
+.eco-sub.eco-kept{color:var(--accent);}
+.eco-pop{width:290px;max-width:calc(100vw - 16px);padding:6px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2);color:var(--text);box-shadow:0 18px 40px rgba(0,0,0,.45);}
+.eco-pop [role="group"]{display:flex;flex-direction:column;gap:2px;}
+.eco-pop button{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:0;background:none;color:inherit;font:inherit;font-size:12.5px;padding:9px 10px;border-radius:8px;cursor:pointer;}
+.eco-pop button::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid var(--text-faint);flex:0 0 auto;margin-top:1px;box-sizing:border-box;}
+.eco-pop button[aria-checked="true"]{background:var(--accent-dim);}
+.eco-pop button[aria-checked="true"]::before{border-color:var(--accent);background:radial-gradient(var(--accent) 40%,transparent 46%);}
+.eco-pop button:hover,.eco-pop button:focus-visible{background:var(--surface-3);outline:none;}
+.eco-pop button b{font-weight:600;display:block;}
+.eco-pop button small{display:block;color:var(--text-dim);font-size:11px;margin-top:2px;line-height:1.4;}
+.eco-pop hr{border:0;border-top:1px solid var(--border);margin:3px 6px;}
+@supports (position-area: block-end){
+  #eco-bell-pop{position-area:block-end span-inline-start;position-try-fallbacks:flip-block,flip-inline,flip-block flip-inline;inset:auto;margin:6px 0;}
+}
+.eco-pop-modal{width:auto;box-shadow:none;border:0;background:none;padding:0;}
+.eco-perm{display:flex;gap:12px;align-items:flex-start;}
+.eco-perm > svg{width:22px;height:22px;color:var(--accent);flex-shrink:0;margin-top:2px;}
+.eco-perm p{margin:0;font-size:13.5px;line-height:1.55;color:var(--text-dim);} .eco-perm b{color:var(--text);}
+.eco-am{display:flex;flex-direction:column;}
+.eco-am-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--border-soft);}
+.eco-am-row b,.eco-am-blk > b{font-size:13.5px;font-weight:600;display:block;}
+.eco-am-row small,.eco-am-blk > small{display:block;font-size:12px;color:var(--text-dim);margin-top:3px;line-height:1.45;}
+.eco-am-blk{padding:12px 0;border-bottom:1px solid var(--border-soft);}
+.eco-pills{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;}
+.eco-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;border:1px solid var(--border);border-radius:999px;padding:3px 4px 3px 10px;background:none;color:var(--text);}
+.eco-pill i{font-style:normal;font:600 10px var(--font-mono,monospace);color:var(--text-faint);}
+.eco-pill b{font-weight:500;}
+.eco-pill button{width:20px;height:20px;border-radius:50%;border:0;background:var(--surface-3);color:var(--text-dim);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;}
+.eco-pill button svg{width:11px;height:11px;}
+.eco-pill.sug{border-style:dashed;color:var(--text-dim);padding:4px 10px;cursor:pointer;}
+.eco-pill.sug:hover{color:var(--accent);border-color:var(--accent);}
+@media (max-width:520px){ .eco-ev{grid-template-columns:44px 14px minmax(0,1fr) 54px 26px;gap:7px;padding:8px 12px;} .eco-ev > :nth-child(2), .eco-ev > :nth-child(5){display:none;} }
 /* Données de marché Helious (18/12/2026) */
 .hx-w{padding:0;overflow:hidden;}
 .hx-w .panel-head{padding:14px 16px;border-bottom:1px solid var(--border);margin:0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
@@ -23578,14 +23625,21 @@ function ecoWidgetHtml(){
     if(p.tab === 'today') return dd === today;
     return !wk || (dd >= wk[0] && dd <= wk[1]);
   });
-  const shown = all.filter(x=>(ECO_IMPACT[x.impact] || ECO_IMPACT.low).n >= minImp || (x.impact === 'holiday' && minImp < 3));
-  const hiddenN = all.length - shown.length;
+  // « Masquer le reste » (19/12/2026) : seulement les annonces suivies, toutes devises et impacts confondus.
+  const inRange = e.events.filter(x=>{ const dd = ecoParisDay(new Date(x.at)); return p.tab === 'today' ? dd === today : (!wk || (dd >= wk[0] && dd <= wk[1])); });
+  const keptN = inRange.filter(ecoKept).length;
+  const shown = p.mine ? inRange.filter(ecoKept) : all.filter(x=>(ECO_IMPACT[x.impact] || ECO_IMPACT.low).n >= minImp || (x.impact === 'holiday' && minImp < 3));
+  const hiddenN = p.mine ? 0 : all.length - shown.length;
+  state.__ecoShown = shown;
   const next = isNext || p.tab === 'next' ? null : shown.find(x=>new Date(x.at).getTime() > now - 60000 && x.impact !== 'holiday');
   const alertOn = p.alert !== false;
   const weekDone = !useHx && p.tab === 'week' && (wdNow === 'samedi' || wdNow === 'dimanche') && shown.length && shown.every(x=>new Date(x.at).getTime() < now);
   const filters = `<div class="eco-f">${curs.map(c=>`<button type="button" class="eco-cur ${p.curs.includes(c) ? 'on' : ''}" onclick="ecoSet('cur','${escapeHtml(c)}')" aria-pressed="${p.curs.includes(c)}">${escapeHtml(c)}</button>`).join('')}<span style="flex:1"></span>
     <button type="button" class="eco-alert-tg ${alertOn ? 'on' : ''}" onclick="ecoSet('alert', ${!alertOn})" title="Bandeau d’alerte 15 min avant une annonce à fort impact sur ces devises, sur toutes les pages" aria-pressed="${alertOn}">${icon('bell')}Alerte 15 min</button>
-    <div class="eco-seg"><button type="button" class="${p.imp === 'all' ? 'on' : ''}" onclick="ecoSet('imp','all')">Tout</button><button type="button" class="${p.imp === 'mh' ? 'on' : ''}" onclick="ecoSet('imp','mh')">Moyen et fort</button><button type="button" class="${p.imp === 'h' ? 'on' : ''}" onclick="ecoSet('imp','h')">Fort</button></div></div>`;
+    <div class="eco-seg"><button type="button" class="${p.imp === 'all' ? 'on' : ''}" onclick="ecoSet('imp','all')">Tout</button><button type="button" class="${p.imp === 'mh' ? 'on' : ''}" onclick="ecoSet('imp','mh')">Moyen et fort</button><button type="button" class="${p.imp === 'h' ? 'on' : ''}" onclick="ecoSet('imp','h')">Fort</button></div></div>
+    <div class="eco-mine"><button type="button" class="eco-mine-chip${p.mine ? ' on' : ''}" aria-pressed="${!!p.mine}" onclick="ecoSet('mine', ${!p.mine})" title="${cxT('Masquer le reste : n’afficher que les annonces suivies', 'Hide the rest: only show followed events')}"><i></i>${cxT('Mes annonces', 'My events')} · ${keptN}</button>
+      <span class="eco-mine-st">${ecoNotifOn() ? cxT('Notifications 15 min et 1 min actives', 'Notifications 15 min and 1 min on') : ecoNotifState() === 'denied' && ecoPrefs().notify ? cxT('Notifications bloquées par le navigateur', 'Notifications blocked by the browser') : ''}</span>
+      <button type="button" class="eco-alert-tg" onclick="ecoAlertsModal()">${icon('bell')}${cxT('Mes alertes', 'My alerts')}</button></div>`;
   let rows = '', lastDay = '';
   shown.forEach(x=>{
     const d = new Date(x.at), day = ecoParisDay(d);
@@ -23596,21 +23650,277 @@ function ecoWidgetHtml(){
     const past = d.getTime() < now - 60000;
     const isNext = next === x;
     const time = x.allDay || x.impact === 'holiday' ? 'Journée' : (x.tentative ? '~' : '') + ecoParisTime(d);
-    rows += `<div class="eco-ev${past ? ' past' : ''}${isNext ? ' next' : ''}${x.impact === 'high' ? ' hi' : ''}">
+    const kept = ecoKept(x);
+    rows += `<div class="eco-ev${past ? ' past' : ''}${isNext ? ' next' : ''}${x.impact === 'high' ? ' hi' : ''}${kept ? ' kept' : ''}">
       <span class="eco-tm">${time}${isNext && d.getTime() - now < 864e5 ? `<small data-eco-at="${x.at}">${ecoCountdown(x.at)}</small>` : ''}</span>
       <span class="eco-cc">${escapeHtml(x.cur)}</span>${ecoImpactHtml(x.impact)}
-      <span class="eco-nm" title="${escapeHtml(x.title)}">${escapeHtml(x.title)}${x.sub ? `<span class="eco-sub">${escapeHtml(x.sub)}</span>` : ''}</span>
+      <span class="eco-nm" title="${escapeHtml(x.title)}">${escapeHtml(x.title)}${x.sub ? `<span class="eco-sub">${escapeHtml(x.sub)}</span>` : ''}${ecoKeptSub(x)}</span>
       <span class="eco-v">${escapeHtml(x.forecast || '—')}<small>${x.kind === 'earn' ? cxT('BPA prév.', 'EPS est.') : 'Prév.'}</small></span><span class="eco-v">${x.actual ? `<b class="eco-act">${escapeHtml(x.actual)}</b><small>Réel${useHx ? hxSurpriseHtml(x) : ''}</small>` : `${escapeHtml(x.previous || '—')}<small>Préc.</small>`}</span>
+      ${x.impact === 'holiday' ? '<span></span>' : ecoBellHtml(x, shown.indexOf(x))}
     </div>`;
   });
   const wd = new Date().toLocaleDateString('fr' + '-FR', { weekday:'long', timeZone:'Europe/Paris' });
-  const empty = `<div class="eco-msg">${p.tab === 'today' && (wd === 'samedi' || wd === 'dimanche') ? (useHx ? cxT('Week-end : pas d’annonce aujourd’hui. Les annonces à venir sont dans l’onglet « Semaine prochaine ».', 'Weekend: no events today. Upcoming events are in the “Next week” tab.') : 'Week-end : pas d’annonce aujourd’hui. Les annonces de la semaine prochaine arrivent quand le calendrier passe à la nouvelle semaine, le dimanche.') : 'Aucune annonce pour ces filtres.'}</div>`;
+  const empty = `<div class="eco-msg">${p.tab === 'today' && (wd === 'samedi' || wd === 'dimanche') ? (useHx ? cxT('Week-end : pas d’annonce aujourd’hui. Les annonces à venir sont dans l’onglet « Semaine prochaine ».', 'Weekend: no events today. Upcoming events are in the “Next week” tab.') : 'Week-end : pas d’annonce aujourd’hui. Les annonces de la semaine prochaine arrivent quand le calendrier passe à la nouvelle semaine, le dimanche.') : p.mine ? `${cxT('Aucune annonce suivie sur cette période.', 'No followed event in this period.')} <button type="button" class="btn btn-ghost btn-sm" onclick="ecoSet('mine', false)">${cxT('Tout afficher', 'Show all')}</button>` : 'Aucune annonce pour ces filtres.'}</div>`;
   return `<div class="panel eco-w">${head}${filters}
     ${p.tab === 'today' && shown.length ? `<div class="eco-day">${new Date().toLocaleDateString(cxLoc(), { weekday:'long', day:'numeric', month:'long', timeZone:'Europe/Paris' })} · heure de Paris</div>` : ''}
     ${weekDone ? `<div class="eco-msg eco-wknote">${icon('info')}Semaine terminée. Les annonces de la semaine prochaine s’afficheront ici dès que le calendrier passera à la nouvelle semaine, le dimanche.</div>` : ''}
     <div class="eco-list">${rows || empty}</div>
     <div class="eco-foot"><span>${useHx ? `${cxT('Calendrier', 'Calendar')} <a href="https://helious.io" target="_blank" rel="noopener" class="hx-src">Helious</a> · ${cxT('heure de Paris · décalé de 60 min', 'Paris time · 60-min delay')}${(hxDs('calendar')||{}).at ? ' · ' + hxAgo(hxDs('calendar').at) : ''}` : `Calendrier ForexFactory · heure de Paris${e.error ? ' · ' + escapeHtml(e.error) : ''}`}</span><span>${hiddenN ? `${hiddenN} annonce${hiddenN>1?'s':''} plus faible${hiddenN>1?'s':''} masquée${hiddenN>1?'s':''}` : ''}</span></div>
   </div>`;
+}
+
+/* ============================================================
+   ANNONCES ÉCO · MES ANNONCES ET ALERTES (19/12/2026, maquette « Annonces éco — mes annonces et alertes »
+   validée par Mickael). Cloche sur chaque ligne : suivre ce type chaque semaine (même titre + même devise ;
+   résultats d'entreprise : même société) ou seulement cette annonce. « Masquer le reste » ne garde que les
+   annonces suivies. Notifications Windows / Mac 15 min puis 1 min avant (API Notification, autorisation
+   demandée après explication et sur clic). Choix rangés dans ecoPrefs() (profiles.dashboard_layout) : pas
+   de migration. Limites : notification seulement si un onglet Contralytix est ouvert ; onglet en arrière-
+   plan longtemps → Chrome ne réveille la page qu'une fois par minute.
+============================================================ */
+const ECO_SUGGEST = [
+  { k:'SUG|nfp', t:'Non-Farm Payrolls', cur:'USD', re:'non.?farm' },
+  { k:'SUG|fed', t:'Federal Funds Rate', cur:'USD', re:'federal funds rate|fed interest rate decision|fomc statement' },
+  { k:'SUG|cpi', t:'CPI', cur:'USD', re:'^(core )?cpi\\b|consumer price index' },
+  { k:'SUG|pce', t:'Core PCE', cur:'USD', re:'core pce' },
+  { k:'SUG|ism', t:'ISM Manufacturing PMI', cur:'USD', re:'ism manufacturing' },
+  { k:'EARN|NVDA', t:'Nvidia', cur:'USD', earn:true },
+];
+function ecoNorm(t){ return String(t || '').toLowerCase().replace(/\s+/g, ' ').trim(); }
+function ecoTypeKey(x){ return x.kind === 'earn' ? 'EARN|' + String(x.symbol || ecoNorm(x.title)).toUpperCase() : (x.cur || '') + '|' + ecoNorm(x.title); }
+function ecoOnceKey(x){ return ecoTypeKey(x) + '@' + x.at; }
+function ecoMine(){
+  const p = ecoPrefs();
+  if(!Array.isArray(p.follow)) p.follow = [];
+  if(!Array.isArray(p.once)) p.once = [];
+  return p;
+}
+// 'w' = suivi chaque semaine (ou trimestre), 'o' = cette fois seulement, null = non suivi.
+function ecoKept(x){
+  if(!x || x.impact === 'holiday') return null;
+  const p = ecoMine(), k = ecoTypeKey(x);
+  if(p.once.some(o=>o.k === ecoOnceKey(x))) return 'o';
+  if(p.follow.some(f=>{
+    if(f.k === k) return true;
+    if(f.re && (!f.cur || f.cur === x.cur) && x.kind !== 'earn'){ try{ return new RegExp(f.re, 'i').test(ecoNorm(x.title)); }catch(e){ return false; } }
+    return false;
+  })) return 'w';
+  return null;
+}
+function ecoMineSave(){
+  const p = ecoMine();
+  const lim = Date.now() - 2 * 864e5;
+  p.once = p.once.filter(o=>Date.parse(o.at) > lim);
+  saveDashboardLayout(); renderView(); ecoAlertRefresh();
+}
+function ecoSetKeep(x, mode){
+  const p = ecoMine(), k = ecoTypeKey(x), ok = ecoOnceKey(x);
+  p.follow = p.follow.filter(f=>f.k !== k);
+  p.once = p.once.filter(o=>o.k !== ok);
+  if(mode === 'w') p.follow.push({ k, t: x.kind === 'earn' ? (x.title || '').replace(/ · .*$/, '') : x.title, cur: x.cur || '', earn: x.kind === 'earn' || undefined });
+  if(mode === 'o') p.once.push({ k: ok, t: x.title, cur: x.cur || '', at: x.at });
+  if(mode === 'none'){
+    // Une annonce prise par une suggestion (ex. « CPI ») : on retire la suggestion qui la couvre.
+    p.follow = p.follow.filter(f=>!(f.re && (!f.cur || f.cur === x.cur) && (()=>{ try{ return new RegExp(f.re, 'i').test(ecoNorm(x.title)); }catch(e){ return false; } })()));
+  }
+  ecoMineSave();
+  if(mode !== 'none') ecoNotifMaybeAsk();
+}
+function ecoBellHtml(x, i){
+  const k = ecoKept(x);
+  const label = k ? cxT('Annonce suivie : modifier', 'Followed event: change') : cxT('Suivre cette annonce', 'Follow this event');
+  return `<button type="button" class="eco-bell${k ? ' on' : ''}" data-eco-i="${i}" aria-haspopup="menu" aria-expanded="false" aria-label="${escapeHtml(label + ' — ' + x.title)}" title="${escapeHtml(label)}" onclick="ecoBellOpen(this)">${icon('bell')}</button>`;
+}
+function ecoKeptSub(x){
+  const k = ecoKept(x);
+  if(!k) return '';
+  const p = ecoPrefs();
+  const when = p.notify ? cxT(' · alerte 15 min et 1 min', ' · alert 15 min and 1 min') : '';
+  return `<span class="eco-sub eco-kept">${k === 'o' ? cxT('Cette fois seulement', 'This time only') : x.kind === 'earn' ? cxT('Suivi chaque trimestre', 'Followed every quarter') : cxT('Suivie chaque semaine', 'Followed every week')}${when}</span>`;
+}
+// Menu de la cloche : un seul popover natif (popover="auto" : clic à côté et Échap le ferment), placé
+// contre la cloche par positionnement d'ancre quand le navigateur le sait, sinon centré. Sans popover
+// (navigateurs anciens), les mêmes choix s'ouvrent dans une fenêtre.
+function ecoBellMenu(){
+  let m = document.getElementById('eco-bell-pop');
+  if(!m){
+    m = document.createElement('div');
+    m.id = 'eco-bell-pop';
+    m.className = 'eco-pop';
+    m.setAttribute('popover', 'auto');
+    m.addEventListener('toggle', (e)=>{
+      const t = state.__ecoBellTrigger;
+      if(t) t.setAttribute('aria-expanded', e.newState === 'open' ? 'true' : 'false');
+      if(e.newState === 'open'){ const f = m.querySelector('[aria-checked="true"]') || m.querySelector('button'); if(f) f.focus(); }
+      else if(t && document.contains(t)) t.focus({ preventScroll:true });
+    });
+    m.addEventListener('keydown', (e)=>{
+      if(!['ArrowDown','ArrowUp','Home','End'].includes(e.key)) return;
+      const items = [...m.querySelectorAll('button')], i = items.indexOf(document.activeElement);
+      const n = e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : (i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+      items[n].focus(); e.preventDefault();
+    });
+    document.body.appendChild(m);
+  }
+  return m;
+}
+function ecoBellChoicesHtml(x){
+  const k = ecoKept(x) || 'none';
+  const earn = x.kind === 'earn';
+  const when = new Date(x.at).toLocaleString(cxLoc(), { weekday:'long', day:'numeric', month:'numeric', hour:'2-digit', minute:'2-digit', hourCycle:'h23', timeZone:'Europe/Paris' });
+  const opt = (v, t, s)=>`<button type="button" role="menuitemradio" aria-checked="${k === v}" data-eco-keep="${v}"><span><b>${t}</b>${s ? `<small>${s}</small>` : ''}</span></button>`;
+  return `<div role="group" aria-label="${escapeHtml(cxT('Suivre ', 'Follow ') + x.title)}">
+    ${opt('w', earn ? cxT('Suivre chaque trimestre', 'Follow every quarter') : cxT('Suivre chaque semaine', 'Follow every week'), earn ? cxT(`Tous les résultats ${escapeHtml(x.symbol || '')}`, `Every ${escapeHtml(x.symbol || '')} earnings`) : cxT(`Toutes les publications « ${escapeHtml(x.title)} · ${escapeHtml(x.cur)} »`, `Every “${escapeHtml(x.title)} · ${escapeHtml(x.cur)}” release`))}
+    ${opt('o', cxT('Seulement cette annonce', 'This event only'), escapeHtml(when))}
+    <hr aria-hidden="true">
+    ${opt('none', cxT('Ne pas suivre', 'Don’t follow'), '')}</div>`;
+}
+function ecoBellOpen(btn){
+  const x = (state.__ecoShown || [])[Number(btn.dataset.ecoI)];
+  if(!x) return;
+  const pick = (v)=>{ ecoSetKeep(x, v); };
+  if(!Object.prototype.hasOwnProperty.call(HTMLElement.prototype, 'popover')){
+    openModal({ title: escapeHtml(x.title), bodyHtml: `<div class="eco-pop eco-pop-modal">${ecoBellChoicesHtml(x)}</div>`, onMount(){
+      document.querySelectorAll('.eco-pop-modal [data-eco-keep]').forEach(b=>b.onclick = ()=>{ closeModal(); pick(b.dataset.ecoKeep); });
+    }});
+    return;
+  }
+  const m = ecoBellMenu();
+  if(m.matches(':popover-open')){ const same = state.__ecoBellTrigger === btn; m.hidePopover(); if(same) return; }
+  m.innerHTML = ecoBellChoicesHtml(x);
+  m.setAttribute('aria-label', cxT('Suivre ', 'Follow ') + x.title);
+  m.querySelectorAll('[data-eco-keep]').forEach(b=>b.onclick = ()=>{
+    m.querySelectorAll('[data-eco-keep]').forEach(o=>o.setAttribute('aria-checked', String(o === b)));
+    setTimeout(()=>{ try{ m.hidePopover(); }catch(e){} pick(b.dataset.ecoKeep); }, 250);
+  });
+  state.__ecoBellTrigger = btn;
+  try{ m.showPopover({ source: btn }); }catch(e){ m.showPopover(); }
+}
+
+/* ---- Notifications Windows / Mac ---- */
+function ecoNotifSupported(){ return typeof window !== 'undefined' && 'Notification' in window; }
+function ecoNotifState(){ return !ecoNotifSupported() ? 'unsupported' : Notification.permission; }
+function ecoNotifOn(){ return !!ecoPrefs().notify && ecoNotifState() === 'granted'; }
+// Après le premier suivi : on explique, puis le navigateur demande (sur clic seulement).
+function ecoNotifMaybeAsk(){
+  const p = ecoPrefs();
+  // Autorisation déjà donnée à contralytix.fr (autre appareil, test…) : on active sans redemander.
+  if(p.notify === undefined && ecoNotifState() === 'granted'){ p.notify = true; p.notifAsked = true; saveDashboardLayout(); renderView(); showToast(cxT('Notifications activées : 15 min puis 1 min avant tes annonces.', 'Notifications on: 15 min then 1 min before your events.')); return; }
+  if(p.notifAsked || p.notify || ecoNotifState() !== 'default') return;
+  p.notifAsked = true; saveDashboardLayout();
+  ecoNotifExplain();
+}
+function ecoNotifExplain(){
+  openModal({
+    title: cxT('Être prévenu avant tes annonces ?', 'Get a heads-up before your events?'),
+    bodyHtml: `<div class="eco-perm">${icon('bell')}<p>${cxT('Contralytix t’envoie une notification Windows / Mac <b>15 min puis 1 min avant</b> chaque annonce que tu suis, avec le prévu et le précédent. Ton navigateur va te demander l’autorisation : clique sur « Autoriser ».', 'Contralytix sends you a Windows / Mac notification <b>15 min then 1 min before</b> each event you follow, with the forecast and previous figures. Your browser will ask for permission: click “Allow”.')}</p></div>
+      <p class="field-hint" style="margin:10px 0 0;">${cxT('Les notifications partent tant qu’un onglet Contralytix est ouvert, même réduit.', 'Notifications are sent while a Contralytix tab is open, even minimised.')}</p>`,
+    footHtml: `<button class="btn btn-outline" id="eco-perm-later">${cxT('Plus tard', 'Later')}</button><button class="btn btn-primary" id="eco-perm-ok">${icon('bell')}${cxT('Activer les notifications', 'Turn on notifications')}</button>`,
+    onMount(){
+      document.getElementById('eco-perm-later').onclick = closeModal;
+      document.getElementById('eco-perm-ok').onclick = ()=>{ closeModal(); ecoNotifEnable(); };
+    }
+  });
+}
+async function ecoNotifEnable(){
+  const p = ecoPrefs();
+  if(!ecoNotifSupported()){ showToast(cxT('Ce navigateur ne gère pas les notifications.', 'This browser does not support notifications.'), 'danger'); return; }
+  let r = Notification.permission;
+  if(r === 'default'){ try{ r = await Notification.requestPermission(); }catch(e){ r = 'denied'; } }
+  p.notify = r === 'granted'; p.notifAsked = true;
+  saveDashboardLayout(); renderView();
+  if(r === 'granted') showToast(cxT('Notifications activées : 15 min puis 1 min avant tes annonces.', 'Notifications on: 15 min then 1 min before your events.'));
+  else showToast(cxT('Notifications bloquées par le navigateur. Voir « Mes alertes » pour les débloquer.', 'Notifications blocked by the browser. See “My alerts” to unblock them.'), 'danger');
+  if(document.getElementById('eco-alerts-modal')) ecoAlertsModal();
+}
+function ecoNotify(title, body, tag){
+  if(!ecoNotifOn()) return false;
+  try{
+    const n = new Notification(title, { body, tag, icon:'/favicon.png', badge:'/favicon.png' });
+    n.onclick = ()=>{ try{ window.focus(); }catch(e){} n.close(); if(state.route !== 'dashboard'){ state.route = 'dashboard'; render(); } };
+    return true;
+  }catch(e){ console.warn('Notification impossible :', e.message); return false; }
+}
+function ecoSentLog(){ try{ return JSON.parse(localStorage.getItem('cx_eco_sent') || '{}'); }catch(e){ return {}; } }
+function ecoNotifTick(){
+  if(!state.session || !ecoNotifOn()) return;
+  const p = ecoMine();
+  if(!p.follow.length && !p.once.length) return;
+  const hxEv = hxEcoEvents();
+  const events = hxEv || (state.eco && state.eco.events);
+  if(!events){ if(!hxEv && !(state.eco && state.eco.loading)) ecoLoad(); return; }
+  const now = Date.now(), log = ecoSentLog(), groups = {};
+  events.forEach(x=>{
+    if(x.allDay || x.impact === 'holiday' || !ecoKept(x)) return;
+    const dt = Date.parse(x.at) - now;
+    if(!(dt > -30000)) return;
+    const w = dt <= 75000 ? '1' : dt <= 15 * 60000 ? '15' : null;
+    if(!w) return;
+    const g = x.at + '|' + w;
+    (groups[g] = groups[g] || []).push(x);
+  });
+  let changed = false;
+  Object.entries(groups).forEach(([g, list])=>{
+    if(log[g]) return;
+    const [at, w] = g.split('|');
+    // Une fois l'alerte « 1 min » partie, inutile d'envoyer celle des 15 min.
+    if(w === '15' && log[at + '|1']) return;
+    const mins = Math.max(1, Math.round((Date.parse(at) - now) / 60000));
+    const t = ecoParisTime(new Date(at));
+    const names = list.map(x=>x.title).join(' + ');
+    const curs = [...new Set(list.map(x=>x.cur).filter(Boolean))].join('/');
+    const title = cxT(`${names}${curs ? ` (${curs})` : ''} dans ${w === '1' ? 1 : mins} min · ${t}`, `${names}${curs ? ` (${curs})` : ''} in ${w === '1' ? 1 : mins} min · ${t}`);
+    const x = list[0];
+    const parts = [];
+    if(list.length === 1){
+      if(x.impact === 'high') parts.push(cxT('Impact fort', 'High impact'));
+      if(x.forecast) parts.push(cxT('prévu ', 'forecast ') + x.forecast);
+      if(x.previous) parts.push(cxT('précédent ', 'previous ') + x.previous);
+    } else parts.push(cxT(`${list.length} annonces à la même heure`, `${list.length} events at the same time`));
+    let body = parts.join(' · ');
+    const m = typeof hxMove === 'function' && heliousAllowed() ? hxMove() : null;
+    if(w === '15' && m && m.pts) body += '\n' + cxT(`Mouvement normal du jour ±${hxNum(m.pts)} pts NQ.`, `Today’s normal move ±${hxNum(m.pts)} NQ pts.`);
+    if(w === '1') body += (body ? '. ' : '') + cxT('Attention au spread et aux mèches.', 'Watch spreads and wicks.');
+    if(ecoNotify(title, body, 'cx-eco-' + g)){ log[g] = now; changed = true; }
+  });
+  if(changed){
+    Object.keys(log).forEach(k=>{ if(now - log[k] > 2 * 864e5) delete log[k]; });
+    try{ localStorage.setItem('cx_eco_sent', JSON.stringify(log)); }catch(e){}
+  }
+}
+setInterval(ecoNotifTick, 20000);
+document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState === 'visible') ecoNotifTick(); });
+
+/* ---- Fenêtre « Mes alertes » ---- */
+function ecoAlertsModal(){
+  const p = ecoMine();
+  const st = ecoNotifState();
+  const on = ecoNotifOn();
+  const sw = (id, checked, dis)=>`<label class="switch"><input type="checkbox" id="${id}" ${checked ? 'checked' : ''} ${dis ? 'disabled' : ''}/><span class="switch-track"></span></label>`;
+  const notifHint = st === 'unsupported' ? cxT('Ce navigateur ne gère pas les notifications.', 'This browser does not support notifications.')
+    : st === 'denied' ? cxT('Bloquées par le navigateur. Pour les débloquer : clic sur l’icône à gauche de l’adresse du site › Notifications › Autoriser, puis recharge la page.', 'Blocked by the browser. To unblock: click the icon left of the site address › Notifications › Allow, then reload the page.')
+    : cxT('15 min puis 1 min avant chaque annonce suivie. Elles s’affichent même si l’onglet Contralytix est en arrière-plan, tant qu’il est ouvert. Réglage propre à ce navigateur.', '15 min then 1 min before each followed event. They show even when the Contralytix tab is in the background, as long as it is open. Set per browser.');
+  const pill = (txt, cur, attr)=>`<span class="eco-pill"><i>${escapeHtml(cur || '')}</i><b>${escapeHtml(txt)}</b><button type="button" ${attr} aria-label="${escapeHtml(cxT('Retirer ', 'Remove ') + txt)}">${icon('x')}</button></span>`;
+  const follow = p.follow.length ? p.follow.map((f, i)=>pill(f.earn ? f.t + cxT(' · résultats', ' · earnings') : f.t, f.cur, `data-eco-unf="${i}"`)).join('') : `<span class="field-hint" style="margin:0;">${cxT('Aucune pour l’instant : clique sur la cloche d’une annonce dans le widget.', 'None yet: click the bell on an event in the widget.')}</span>`;
+  const sugg = ECO_SUGGEST.filter(s=>!p.follow.some(f=>f.k === s.k)).map(s=>`<button type="button" class="eco-pill sug" data-eco-sug="${s.k}">+ ${escapeHtml(s.earn ? cxT('Résultats ', 'Earnings ') + s.t : s.t)}</button>`).join('');
+  const once = p.once.filter(o=>Date.parse(o.at) > Date.now() - 3600e3);
+  const bodyHtml = `<div id="eco-alerts-modal" class="eco-am">
+    <div class="eco-am-row"><div><b>${cxT('Notifications Windows / Mac', 'Windows / Mac notifications')}</b><small>${notifHint}</small></div>${st === 'default' && !p.notify ? `<button type="button" class="btn btn-primary btn-sm" id="eco-am-enable">${cxT('Activer', 'Turn on')}</button>` : sw('eco-am-notify', on, st !== 'granted')}</div>
+    <div class="eco-am-row"><div><b>${cxT('Masquer le reste dans la liste', 'Hide the rest in the list')}</b><small>${cxT('Le widget n’affiche que tes annonces, toutes devises et tous impacts confondus.', 'The widget only shows your events, whatever the currency or impact.')}</small></div>${sw('eco-am-mine', !!p.mine)}</div>
+    <div class="eco-am-blk"><b>${cxT('Annonces suivies', 'Followed events')}</b><div class="eco-pills">${follow}</div>
+      ${sugg ? `<small>${cxT('Suggestions pour le NQ, en un clic :', 'Suggestions for NQ, one click:')}</small><div class="eco-pills">${sugg}</div>` : ''}</div>
+    ${once.length ? `<div class="eco-am-blk"><b>${cxT('Cette fois seulement', 'This time only')}</b><div class="eco-pills">${once.map(o=>pill(o.t, new Date(o.at).toLocaleDateString(cxLoc(), { day:'2-digit', month:'2-digit', timeZone:'Europe/Paris' }), `data-eco-unonce="${escapeHtml(o.k)}"`)).join('')}</div></div>` : ''}
+    <div class="eco-am-row"><div><b>${cxT('Tester', 'Test')}</b><small>${cxT('Envoie une notification d’essai sur cet appareil.', 'Sends a test notification on this device.')}</small></div><button type="button" class="btn btn-outline btn-sm" id="eco-am-test" ${on ? '' : 'disabled'}>${cxT('Envoyer un test', 'Send a test')}</button></div>
+  </div>`;
+  openModal({ title: cxT('Mes alertes', 'My alerts'), bodyHtml, onMount(){
+    const en = document.getElementById('eco-am-enable'); if(en) en.onclick = ()=>ecoNotifEnable();
+    const nt = document.getElementById('eco-am-notify'); if(nt) nt.onchange = ()=>{ p.notify = nt.checked; saveDashboardLayout(); renderView(); ecoAlertsModal(); };
+    const mi = document.getElementById('eco-am-mine'); if(mi) mi.onchange = ()=>{ p.mine = mi.checked; saveDashboardLayout(); renderView(); };
+    document.querySelectorAll('[data-eco-unf]').forEach(b=>b.onclick = ()=>{ p.follow.splice(Number(b.dataset.ecoUnf), 1); ecoMineSave(); ecoAlertsModal(); });
+    document.querySelectorAll('[data-eco-unonce]').forEach(b=>b.onclick = ()=>{ p.once = p.once.filter(o=>o.k !== b.dataset.ecoUnonce); ecoMineSave(); ecoAlertsModal(); });
+    document.querySelectorAll('[data-eco-sug]').forEach(b=>b.onclick = ()=>{ const s = ECO_SUGGEST.find(x=>x.k === b.dataset.ecoSug); if(s){ p.follow.push({ k:s.k, t:s.t, cur:s.cur, re:s.re, earn:s.earn }); ecoMineSave(); ecoAlertsModal(); } });
+    const ts = document.getElementById('eco-am-test'); if(ts) ts.onclick = ()=>{ if(!ecoNotify(cxT('Test · Contralytix', 'Test · Contralytix'), cxT('Les alertes de tes annonces arriveront comme ceci.', 'Your event alerts will arrive like this.'), 'cx-eco-test')) showToast(cxT('Notification impossible sur ce navigateur.', 'Notification failed on this browser.'), 'danger'); };
+  }});
 }
 
 /* ============================================================
