@@ -31811,6 +31811,7 @@ async function dlxRefreshImpl(){
   const started = Date.now();
   d.syncing = true; d.syncPhase = 'broker'; d.__progBroker = true;
   dlxProgSet('broker', 'Deltalytix récupère tes trades Tradovate / Rithmic…');
+  if(state.route==='connexions') connPaint();
   if(state.route==='dashboard') renderView();
   if(state.route==='radar') renderView();
   if(state.route==='accounts') renderTopbarActions();
@@ -31855,6 +31856,9 @@ async function dlxRefreshImpl(){
   d.syncing = false; d.syncPhase = null;
   await dlxSync({ fromRefresh:true });
   d.__progBroker = false;
+  // Tableau Profil › Connexions mis à jour tout de suite (21/12/2026).
+  if(launched){ if(connState().list) connMarkFromReport(); if(state.route==='connexions' || connState().list) await connLoad(true); }
+  else if(state.route==='connexions') connPaint();
 }
 async function dlxSyncImpl(opts){
   const silent = !!(opts && opts.silent);
@@ -32318,21 +32322,49 @@ function connLastIssue(c){
   const hit = rep.r.find(x=>!x.ok && ((x.x && c.externalId && x.x === c.externalId) || (x.a && x.a.length && c.accountNumbers.some(n=>x.a.includes(n)))));
   return hit ? String(hit.m || hit.c || 'échec').replace(/^HTTP \d+\s*/, '') : null;
 }
+// Synchro vérifiée par Contralytix (21/12/2026, « ça ne met pas à jour en direct le tableau ») :
+// quand Deltalytix ne trouve aucun nouveau trade (DUPLICATE_TRADES), il ne change pas lastSyncedAt.
+// On retient l'heure de la dernière synchro réussie lancée depuis Contralytix (par connexion, sur cet
+// appareil) et le tableau affiche la plus récente des deux heures.
+function connChecks(){ try{ return JSON.parse(localStorage.getItem('cx_conn_checked') || '{}'); }catch(e){ return {}; } }
+function connMarkChecked(keys){
+  const m = connChecks(), now = new Date().toISOString();
+  keys.filter(Boolean).forEach(k=>{ m[k] = now; });
+  try{ localStorage.setItem('cx_conn_checked', JSON.stringify(m)); }catch(e){}
+}
+function connLastAt(c){
+  const m = connChecks();
+  const own = m['id:' + c.id] || (c.externalId && m['x:' + c.externalId]) || null;
+  const t1 = c.lastSyncedAt ? Date.parse(c.lastSyncedAt) : 0, t2 = own ? Date.parse(own) : 0;
+  return t2 > t1 ? own : c.lastSyncedAt || null;
+}
+// Après « Tout synchroniser » : les connexions réussies du compte rendu sont marquées vérifiées.
+function connMarkFromReport(){
+  const rep = dlx().brokerReport, list = connState().list || [];
+  if(!rep || !Array.isArray(rep.r)) return;
+  rep.r.filter(x=>x.ok).forEach(x=>{
+    const c = list.find(cc=>(x.x && cc.externalId && x.x === String(cc.externalId).slice(0, 40)) || (x.a && x.a.length && (cc.accountNumbers || []).some(n=>x.a.includes(n))));
+    connMarkChecked([c ? 'id:' + c.id : null, x.x ? 'x:' + x.x : null]);
+  });
+}
 function connRowHtml(c){
-  const sv = connSvc(c.service), busy = connState().busy[c.id];
+  const sv = connSvc(c.service);
+  // Pendant « Tout synchroniser », chaque ligne synchronisable montre « Synchro… ».
+  const busy = connState().busy[c.id] || (dlx().syncing && dlx().syncPhase === 'broker' && !sv.legacy && !sv.other);
+  const lastAt = connLastAt(c);
   const issue = connLastIssue(c);
-  const stale = c.lastSyncedAt && (Date.now() - Date.parse(c.lastSyncedAt)) > 3 * 86400000;
+  const stale = lastAt && (Date.now() - Date.parse(lastAt)) > 3 * 86400000;
   const nums = c.accountNumbers || [];
   const chips = nums.slice(0, 3).map(n=>`<span class="cx-chip" title="${escapeHtml(n)}">${escapeHtml(n.length > 16 ? n.slice(0, 9) + '…' + n.slice(-4) : n)}</span>`).join('') + (nums.length > 3 ? `<span class="cx-chip more" title="${escapeHtml(nums.slice(3).join(', '))}">+${nums.length - 3}</span>` : '') || '<span class="text-faint">aucun compte</span>';
   const st = busy ? `<span class="cx-st wait"><i></i>Synchro…</span>`
     : issue ? `<span class="cx-st ko"><i></i>Échec</span><div class="cx-err">${escapeHtml(issue)}</div>`
     : stale ? `<span class="cx-st wait"><i></i>En retard</span>`
-    : c.lastSyncedAt ? `<span class="cx-st ok"><i></i>À jour</span>` : `<span class="cx-st off"><i></i>Jamais</span>`;
+    : lastAt ? `<span class="cx-st ok"><i></i>À jour</span>` : `<span class="cx-st off"><i></i>Jamais</span>`;
   const canSync = !sv.legacy && !sv.other;
   return `<tr>
     <td><div class="cx-plat">${sv.k === 'tv' || sv.k === 'rt' ? `<span class="cx-lg img">${platLogoHtml(sv.k === 'tv' ? 'tradovate' : 'rithmic', 22)}</span>` : `<span class="cx-lg ${sv.k}">${escapeHtml(sv.lg)}</span>`}<div><b>${escapeHtml(sv.n)}</b><small>${escapeHtml([c.externalId, c.environment].filter(Boolean).join(' · ') || '—')}</small></div></div></td>
     <td><div class="cx-chips">${chips}</div></td>
-    <td class="cx-when"><b>${c.lastSyncedAt ? dlxAgo(c.lastSyncedAt) : '—'}</b>${c.lastSyncedAt ? `<small>${fmtDate(c.lastSyncedAt.slice(0,10))} ${c.lastSyncedAt.slice(11,16)}</small>` : ''}</td>
+    <td class="cx-when"><b>${lastAt ? dlxAgo(lastAt) : '—'}</b>${lastAt ? `<small>${new Date(lastAt).toLocaleString(cxLoc(), { day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit', hourCycle:'h23' })}</small>` : ''}</td>
     <td>${st}</td>
     <td><div class="cx-acts">${sv.legacy ? `<a class="btn btn-outline btn-sm" href="${DLX_SITE}" target="_blank" rel="noopener">Refaire dans Deltalytix</a>` : ''}${issue && sv.k === 'rt' && !sv.legacy ? `<button type="button" class="btn btn-outline btn-sm" data-cx-add="rithmic">Refaire</button>` : ''}${canSync ? `<button type="button" class="btn btn-ghost btn-sm" data-cx-sync="${escapeHtml(String(c.id))}" ${busy ? 'disabled' : ''}>${icon('reset')}Synchroniser</button>` : ''}</div></td>
   </tr>`;
@@ -32381,6 +32413,8 @@ async function connSyncOne(id){
   const r = await dlxCall('connection_sync', { id });
   delete c.busy[id];
   if(r.ok){
+    const cc = (c.list || []).find(x=>String(x.id) === String(id));
+    connMarkChecked(['id:' + id, cc && cc.externalId ? 'x:' + String(cc.externalId).slice(0, 40) : null]);
     showToast(r.data.warning ? `Synchro faite avec un avertissement : ${r.data.warning}` : (r.data.imported ? `${r.data.imported} nouveau${r.data.imported>1?'x':''} trade${r.data.imported>1?'s':''} récupéré${r.data.imported>1?'s':''}.` : 'Connexion à jour : aucun nouveau trade.'), r.data.warning ? 'danger' : '');
     await connLoad(true);
     if(r.data.imported) dlxSync({ silent:true });   // fait entrer les nouveaux trades dans le radar, le calendrier…
