@@ -4148,6 +4148,32 @@ html{overflow-x:clip;}
 .eco-alert-x svg{width:14px;height:14px;}
 .eco-alert-tg{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--border);background:none;border-radius:6px;padding:3px 8px;font-size:11px;font-weight:600;color:var(--text-faint);cursor:pointer;}
 .eco-alert-tg svg{width:12px;height:12px;}
+/* Dashboard · onglets des vues fournies et bandeau résumé (21/12/2026) */
+.dv-tabs{display:flex;gap:4px;overflow-x:auto;scroll-snap-type:inline proximity;border-bottom:1px solid var(--border);margin:0 0 14px;scrollbar-width:none;}
+.dv-tab{flex:none;scroll-snap-align:start;position:relative;display:inline-flex;align-items:center;gap:8px;background:none;border:0;color:var(--text-dim);font:inherit;font-size:14px;font-weight:500;padding:10px 16px 12px;cursor:pointer;border-radius:8px 8px 0 0;}
+.dv-tab i{width:7px;height:7px;border-radius:50%;}
+.dv-tab:hover{color:var(--text);background:var(--surface-2);}
+.dv-tab[aria-selected="true"]{color:var(--text);font-weight:600;}
+.dv-tab[aria-selected="true"]::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;border-bottom:3px solid var(--accent);border-radius:2px;}
+.dv-tab:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;}
+.dsum{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;background:linear-gradient(90deg,var(--accent-dim),transparent 70%);border:1px solid var(--border);border-radius:14px;padding:14px 18px;margin-bottom:14px;row-gap:12px;}
+.dsum-h{display:flex;flex-direction:column;justify-content:center;padding-right:22px;min-width:180px;}
+.dsum-h b{font-size:17px;font-weight:700;letter-spacing:-.01em;}
+.dsum-h small{font-size:12px;color:var(--text-dim);margin-top:2px;}
+.dsum-k{display:flex;flex-direction:column;gap:2px;padding:0 22px;border-left:1px solid var(--border);min-width:0;}
+.dsum-k small{font-size:10.5px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.07em;font-weight:700;}
+.dsum-k b{font:600 16px var(--font-mono,monospace);white-space:nowrap;}
+.dsum-k b.g{color:var(--accent);} .dsum-k b.r{color:var(--danger);} .dsum-k b.o{color:var(--gold);}
+.dsum-k span{font-size:11.5px;color:var(--text-dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px;}
+@media (max-width:760px){ .dsum{padding:12px 14px;} .dsum-h{flex-basis:100%;padding:0;} .dsum-k{flex:1 1 45%;padding:0 10px;} .dsum-k:nth-child(2n){border-left:0;padding-left:0;} }
+.rc-bars{display:flex;flex-direction:column;gap:14px;justify-content:center;height:100%;}
+.rc-top{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--text-dim);}
+.rc-top b{color:var(--text);font-size:14px;}
+.rc-track{height:10px;border-radius:5px;background:var(--surface-3);margin:6px 0 4px;overflow:hidden;}
+.rc-track i{display:block;height:100%;border-radius:5px;}
+.rc-row small{font-size:11px;color:var(--text-faint);}
+.rc-net{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--border-soft);padding-top:10px;font-size:12.5px;color:var(--text-dim);}
+.rc-net b{font:700 22px var(--font-mono,monospace);}
 /* Annonces éco · mes annonces et alertes (19/12/2026) */
 .eco-mine{display:flex;align-items:center;gap:8px;padding:8px 16px;border-bottom:1px solid var(--border);flex-wrap:wrap;}
 .eco-mine-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:none;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:600;color:var(--text-dim);cursor:pointer;}
@@ -5146,7 +5172,13 @@ html{overflow-x:clip;}
 /* I18N_DICT_START */
 // Dictionnaire français → anglais (généré depuis /i18n/*.tsv ; clé = texte français, « # » = un nombre).
 var I18N_EN = {
+"Drawdown restant": "Drawdown left",
+"Drawdown critique": "Critical drawdown",
+"Tout (#)": "All (#)",
+"Objectif (#)": "Target (#)",
+"Une perte de # $ casse le compte. Réduis la taille ou mets-le en pause.": "A # $ loss breaks the account. Reduce size or pause it.",
 "Amplitude du jour (NQ)": "Daily range (NQ)",
+"Journal de séance": "Session journal",
 "Dernière mise à jour :": "Last updated:",
 ". Cette page explique quelles données Contralytix traite, pourquoi, avec qui elles sont partagées et quels sont vos droits.": ". This page explains what data Contralytix processes, why, who it's shared with and what your rights are.",
 "1. Responsable du traitement": "1. Data controller",
@@ -10430,18 +10462,26 @@ const DASHBOARD_WIDGETS = [
   { id:'monthRecap',     label:'Récap du mois' },
   { id:'recentPayouts',  label:'Payouts récents' },
   { id:'upcoming',       label:'Prochaines échéances' },
-  { id:'lastSession',    label:'Dernière session de trading' },
+  { id:'lastSession',    label:'Journal de séance' },
 ];
 
-// Vues fournies du Dashboard (12/12/2026) — voir dashSwitchView().
+// Vues fournies du Dashboard — refonte du 21/12/2026 (maquette « Dashboard — 3 vues fournies », validée
+// par Mickael) : Ma séance / Mes payouts / Ma rentabilité, en onglets au-dessus du Dashboard, chacune avec
+// un bandeau résumé (dashSummaryHtml). Doublons retirés des vues fournies : alerts, kpi, calendar.
+// « Mon mois » (preset:mois) n'existe plus : une vue enregistrée sur preset:mois bascule sur preset:rentab.
+// Archive de l'ancien état : planche « Dashboard — widgets actuels (archive avant les 3 vues) ».
 const DASH_PRESETS = [
-  { id:'preset:seance', name:'Ma séance', desc:'Risque, P&L du jour, annonces éco, prochain payout',
-    show:['pilotRisk','mktMove','pilotSession','ecoCal','pilotPayout','pnlCal','lastSession'],
-    sizes:{ pilotRisk:'lg', mktMove:'lg', pilotSession:'md', ecoCal:'md', pilotPayout:'md', pnlCal:'md', lastSession:'md' } },
-  { id:'preset:mois', name:'Mon mois', desc:'Payouts, KPI, récap du mois, calendrier, cash flow',
-    show:['pilotPlan','monthRecap','pilotKpis','weekCard','pnlCal','chart','recentPayouts','propfirmSplit'],
-    sizes:{ pilotPlan:'md', monthRecap:'md', pilotKpis:'lg', weekCard:'md', pnlCal:'md', chart:'lg', recentPayouts:'md', propfirmSplit:'md' } },
+  { id:'preset:seance', name:'Ma séance', en:'My session', dot:'var(--danger)', desc:'Risque, annonces éco, amplitude NQ, P&L du jour',
+    show:['pilotRisk','ecoCal','mktMove','pilotSession','weekCard','lastSession'],
+    sizes:{ pilotRisk:'md', ecoCal:'md', mktMove:'lg', pilotSession:'md', weekCard:'md', lastSession:'lg' } },
+  { id:'preset:payouts', name:'Mes payouts', en:'My payouts', dot:'var(--gold)', desc:'Prochain payout, objectif du mois, comptes, rachat',
+    show:['pilotPayout','pilotPlan','pilotProgress','accountsByType','decisionRepurchase','recentPayouts','upcoming'],
+    sizes:{ pilotPayout:'md', pilotPlan:'md', pilotProgress:'lg', accountsByType:'md', decisionRepurchase:'md', recentPayouts:'md', upcoming:'md' } },
+  { id:'preset:rentab', name:'Ma rentabilité', en:'My profitability', dot:'var(--accent)', desc:'KPI, récap, calendrier P&L, cash flow, ROI',
+    show:['pilotKpis','monthRecap','propfirmSplit','pnlCal','chart','performance','burnVsFund','delays'],
+    sizes:{ pilotKpis:'lg', monthRecap:'md', propfirmSplit:'md', pnlCal:'lg', chart:'lg', performance:'md', burnVsFund:'md', delays:'lg' } },
 ];
+const DASH_PRESET_ALIAS = { 'preset:mois':'preset:rentab' };
 const DEFAULT_ACCOUNT_STATUS_FILTER = ['ACTIF'];
 const state = {
   route: 'dashboard',
@@ -16450,6 +16490,9 @@ function normalizeDashboardLayout(parsed){
   // Vues nommées (12/12/2026) : gardées telles quelles, chaque vue normalisée à son tour.
   const views = Array.isArray(parsed.views) ? parsed.views.filter(v=>v && v.id && v.name && v.layout).map(v=>({ id:String(v.id), name:String(v.name).slice(0,40), layout: dashLayoutFields(normalizeDashboardLayout(v.layout) || defaultDashboardLayout()) })) : [];
   const okId = id => id && (String(id).startsWith('preset:') ? DASH_PRESETS.some(p=>p.id === id) : views.some(v=>v.id === id));
+  // Vues fournies renommées (21/12/2026) : « Mon mois » → « Ma rentabilité ».
+  if(DASH_PRESET_ALIAS[parsed.activeView]) parsed.activeView = DASH_PRESET_ALIAS[parsed.activeView];
+  if(DASH_PRESET_ALIAS[parsed.defaultView]) parsed.defaultView = DASH_PRESET_ALIAS[parsed.defaultView];
   const eco = (parsed.eco && typeof parsed.eco === 'object' && Array.isArray(parsed.eco.curs)) ? { curs: parsed.eco.curs.map(String).slice(0, 12), imp: ['all','mh','h'].includes(parsed.eco.imp) ? parsed.eco.imp : 'mh', tab: ['week','next'].includes(parsed.eco.tab) ? 'week' : 'today', alert: parsed.eco.alert !== false } : undefined;
   return { order, hidden, sizes, collapsed, chartSeries, eco, views, activeView: okId(parsed.activeView) ? parsed.activeView : null, defaultView: okId(parsed.defaultView) ? parsed.defaultView : null };
 }
@@ -16500,7 +16543,10 @@ async function syncDashboardLayoutFromProfile(){
   // Vues (12/12/2026) : création de « Ma disposition » à la première visite, puis vue par défaut à la connexion.
   const created = dashEnsureViews();
   const l = state.dashboardLayout;
+  // Nouvel utilisateur (aucune disposition enregistrée) : « Ma séance » s'ouvre par défaut (21/12/2026).
+  if(created && !fromAccount) l.defaultView = 'preset:seance';
   if(l.defaultView && l.defaultView !== l.activeView && dashViewById(l.defaultView)) dashSwitchView(l.defaultView, true);
+  else if(dashIsPreset(l.activeView) && dashViewById(l.activeView)) dashSwitchView(l.activeView, true);
   if(created || l.defaultView) saveDashboardLayout();
 }
 /* ============================================================
@@ -16629,16 +16675,96 @@ function dashViewSwitcherHtml(){
   const menu = !state.dashViewMenu ? '' : `<div class="dv-menu" role="menu">
     <div class="dv-h">Mes vues</div>
     ${dashViews().map(v=>item(v, `${count(v)} widgets`)).join('')}
-    <div class="dv-sep"></div><div class="dv-h">Vues fournies</div>
-    ${DASH_PRESETS.map(p=>item(p, escapeHtml(p.desc))).join('')}
     <div class="dv-sep"></div>
     <button type="button" class="dv-item dv-act" onclick="dashSaveAsModal()"><span class="dv-ck">${icon('plus')}</span><span class="dv-n">${isPre ? 'Copier cette vue pour la modifier…' : 'Enregistrer sous une nouvelle vue…'}</span></button>
     ${isPre ? '' : `<button type="button" class="dv-item dv-act" onclick="dashRenameModal()"><span class="dv-ck">${icon('edit')}</span><span class="dv-n">Renommer « ${escapeHtml(dashActiveName())} »</span></button>`}
     ${l.defaultView === act ? '' : `<button type="button" class="dv-item dv-act" onclick="dashSetDefault()"><span class="dv-ck dv-star">★</span><span class="dv-n">Ouvrir cette vue à la connexion</span></button>`}
     ${isPre ? '' : `<button type="button" class="dv-item dv-act dv-del" onclick="dashDeleteView()"><span class="dv-ck">${icon('trash')}</span><span class="dv-n">Supprimer « ${escapeHtml(dashActiveName())} »</span></button>`}
   </div>`;
-  return `<div class="dv-wrap"><button type="button" class="filter-action-btn dv-btn" onclick="dashToggleViewMenu(event)" aria-haspopup="menu" aria-expanded="${!!state.dashViewMenu}" title="Changer de vue">${icon('layout')}<span class="dv-lab">Vue</span><b>${escapeHtml(dashActiveName())}</b>${l.defaultView === act ? '<span class="dv-star" title="Ouverte à la connexion">★</span>' : ''}${icon('chevDown')}</button>${menu}</div>`;
+  return `<div class="dv-wrap"><button type="button" class="filter-action-btn dv-btn" onclick="dashToggleViewMenu(event)" aria-haspopup="menu" aria-expanded="${!!state.dashViewMenu}" title="Mes vues perso">${icon('layout')}${isPre ? `<b>Mes vues</b>` : `<span class="dv-lab">Vue</span><b>${escapeHtml(dashActiveName())}</b>${l.defaultView === act ? '<span class="dv-star" title="Ouverte à la connexion">★</span>' : ''}`}${icon('chevDown')}</button>${menu}</div>`;
 }
+
+/* ---- Onglets des vues fournies + bandeau résumé (21/12/2026) ---- */
+function dashTabsHtml(){
+  const act = state.dashboardLayout.activeView;
+  const tabs = DASH_PRESETS.map(p=>{
+    const on = p.id === act;
+    return `<button type="button" role="tab" id="dvt-${p.id.slice(7)}" class="dv-tab" aria-selected="${on}" tabindex="${on || (!dashIsPreset(act) && p === DASH_PRESETS[0]) ? 0 : -1}" data-dv-tab="${p.id}"><i style="background:${p.dot}"></i>${escapeHtml(cxT(p.name, p.en))}</button>`;
+  }).join('');
+  return `<div class="dv-tabs" role="tablist" aria-label="${cxT('Vues du Dashboard', 'Dashboard views')}">${tabs}</div>`;
+}
+function dashBindTabs(){
+  const list = document.querySelector('.dv-tabs');
+  if(!list) return;
+  const tabs = [...list.querySelectorAll('[role="tab"]')];
+  tabs.forEach(t=>{ t.onclick = ()=>{ if(state.dashEdit) return; dashSwitchView(t.dataset.dvTab); requestAnimationFrame(()=>{ const n = document.querySelector(`[data-dv-tab="${t.dataset.dvTab}"]`); if(n) n.focus(); }); }; });
+  // Flèches gauche / droite, Début / Fin entre les onglets (activation au déplacement).
+  list.onkeydown = (e)=>{
+    const i = tabs.indexOf(document.activeElement); if(i < 0) return;
+    const n = e.key === 'ArrowRight' ? (i + 1) % tabs.length : e.key === 'ArrowLeft' ? (i - 1 + tabs.length) % tabs.length : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : -1;
+    if(n < 0) return;
+    e.preventDefault(); tabs[n].click();
+  };
+}
+function dashSumTile(label, value, cls, hint){
+  return `<div class="dsum-k"><small>${label}</small><b class="${cls || ''}">${value}</b>${hint ? `<span>${hint}</span>` : ''}</div>`;
+}
+function dashSummaryHtml(pd){
+  const act = state.dashboardLayout.activeView;
+  if(!dashIsPreset(act) || state.dashEdit) return '';
+  const cap = (t)=> t.charAt(0).toUpperCase() + t.slice(1);
+  const tiles = [];
+  let title = '', sub = '';
+  const cur = pd ? pd.cur : 'USD';
+  if(act === 'preset:seance'){
+    title = cap(new Date().toLocaleDateString(cxLoc(), { weekday:'long', day:'numeric', month:'short' }));
+    sub = cxT('Ce qu’il faut savoir avant de cliquer', 'What to know before you click');
+    if(pd && pilotHealthAllowed()){
+      const dd = pilotRiskItems(pd).filter(x=>x.kind === 'dd');
+      const crit = dd.filter(x=>x.level === 'crit').length;
+      tiles.push(dashSumTile(cxT('À surveiller', 'To watch'), dd.length ? cxT(`${dd.length} compte${dd.length > 1 ? 's' : ''}`, `${dd.length} account${dd.length > 1 ? 's' : ''}`) : cxT('aucun', 'none'), crit ? 'r' : dd.length ? 'o' : 'g', crit ? cxT(`${crit} en drawdown critique`, `${crit} in critical drawdown`) : ''));
+    }
+    const ev = (hxEcoEvents() || (state.eco && state.eco.events) || []);
+    const today = ecoParisDay(new Date()), now = Date.now();
+    const hi = ev.filter(x=>x.impact === 'high' && x.kind !== 'earn' && ecoParisDay(new Date(x.at)) === today);
+    const nextHi = hi.find(x=>Date.parse(x.at) > now - 60000);
+    tiles.push(dashSumTile(cxT('Annonces fortes', 'High-impact events'), hi.length ? `${hi.length}${nextHi ? ' · ' + ecoParisTime(new Date(nextHi.at)) : ''}` : cxT('aucune', 'none'), hi.length ? 'o' : '', nextHi ? escapeHtml(nextHi.title) : hi.length ? cxT('toutes publiées', 'all released') : ''));
+    const m = heliousAllowed() ? hxMove() : null;
+    if(m && m.pts) tiles.push(dashSumTile(cxT('Mouvement normal', 'Normal move'), `±${hxNum(m.pts)} pts NQ`, '', `±${hxNum(m.pct, 2)} %`));
+    if(pd){
+      const se = pilotSession(pd);
+      if(se.items.length) tiles.push(dashSumTile(se.isToday ? cxT('P&L du jour', 'Today’s P&L') : cxT('Dernière séance', 'Last session'), pilotSigned(se.total, cur), se.total > 0 ? 'g' : se.total < 0 ? 'r' : '', cxT(`${se.ok}/${se.items.length} compte${se.items.length > 1 ? 's' : ''} vert${se.ok > 1 ? 's' : ''}`, `${se.ok}/${se.items.length} green`)));
+    }
+  } else if(act === 'preset:payouts'){
+    title = cap(new Date().toLocaleDateString(cxLoc(), { month:'long', year:'numeric' }));
+    sub = pd && pd.goal ? cxT(`Objectif ${pilotMoney(pd.goal, cur)}`, `Target ${pilotMoney(pd.goal, cur)}`) : cxT('Où en sont tes comptes financés', 'Where your funded accounts stand');
+    if(pd){
+      tiles.push(dashSumTile(cxT('Retiré ce mois', 'Withdrawn this month'), pd.goal ? `${pilotMoney(pd.d.monthPay, cur)} / ${pilotMoney(pd.goal, cur)}` : pilotMoney(pd.d.monthPay, cur), pd.d.monthPay > 0 ? 'g' : '', pd.goal ? cxT(`${Math.round(pd.pct)} % de l’objectif`, `${Math.round(pd.pct)} % of target`) : ''));
+      const st = pd.paActive.map(a=>payoutStatus(a)).filter(x=>x && x.state !== 'norules');
+      const ready = st.filter(x=>x.state === 'ready');
+      tiles.push(dashSumTile(cxT('Prêts à demander', 'Ready to request'), String(ready.length), ready.length ? 'g' : '', ready.length ? pilotMoney(ready.reduce((t,x)=>t + (Number(x.amt) || 0), 0), cur) + cxT(' au total', ' in total') : ''));
+      const near = st.filter(x=>x.state !== 'ready' && x.state !== 'input' && !x.maxed).sort((x,y)=>(y.progress || 0) - (x.progress || 0))[0];
+      if(near){ const f = getFirm(near.a.propFirmId); tiles.push(dashSumTile(cxT('Le plus proche', 'Closest'), escapeHtml(`${f ? f.name : '—'} ${acatSizeLabel(accSizeNum(near.a))}`), '', near.miss && near.miss.length ? escapeHtml(cxT('manque : ', 'missing: ') + near.miss[0]) : '')); }
+      tiles.push(dashSumTile(cxT('PA et Live actifs', 'Active PA & Live'), String(pd.paActive.length), '', pd.chActive.length ? cxT(`+ ${pd.chActive.length} challenge${pd.chActive.length > 1 ? 's' : ''} en cours`, `+ ${pd.chActive.length} challenge${pd.chActive.length > 1 ? 's' : ''} running`) : ''));
+    }
+  } else if(act === 'preset:rentab'){
+    title = cap(new Date().toLocaleDateString(cxLoc(), { month:'long', year:'numeric' }));
+    sub = cxT('Ton vrai net, frais compris', 'Your real net, costs included');
+    if(pd){
+      // Bandeau distinct des KPI du mois (widget juste en dessous) : la tendance sur 6 mois.
+      const n = pilotKpiMonth(pd).cur, ms = pd.d.months || [];
+      const net6 = ms.reduce((t,m)=>t + m.pay - m.exp, 0);
+      const best = ms.slice().sort((x,y)=>(y.pay - y.exp) - (x.pay - x.exp))[0];
+      const mLab = (ym)=> new Date(Number(ym.slice(0,4)), Number(ym.slice(5,7)) - 1, 1).toLocaleDateString(cxLoc(), { month:'short', year:'2-digit' });
+      tiles.push(dashSumTile(cxT('Net du mois', 'Month’s net'), pilotSigned(n.net, cur), n.net > 0 ? 'g' : n.net < 0 ? 'r' : '', cxT(`${pilotMoney(n.pa, cur)} retirés · ${pilotMoney(n.ex, cur)} dépensés`, `${pilotMoney(n.pa, cur)} withdrawn · ${pilotMoney(n.ex, cur)} spent`)));
+      tiles.push(dashSumTile(cxT('Net sur 6 mois', '6-month net'), pilotSigned(net6, cur), net6 > 0 ? 'g' : net6 < 0 ? 'r' : '', cxT(`${ms.filter(m=>m.pay - m.exp > 0).length} mois positifs sur ${ms.length}`, `${ms.filter(m=>m.pay - m.exp > 0).length} positive months of ${ms.length}`)));
+      if(best && best.pay - best.exp > 0) tiles.push(dashSumTile(cxT('Meilleur mois', 'Best month'), pilotSigned(best.pay - best.exp, cur), 'g', mLab(best.ym)));
+      if(pd.d.passRate != null) tiles.push(dashSumTile(cxT('Challenges réussis', 'Challenges passed'), Math.round(pd.d.passRate) + ' %', pd.d.passRate >= 50 ? 'g' : 'o', cxT(`${pd.d.passed} sur ${pd.d.passed + pd.d.failed}`, `${pd.d.passed} of ${pd.d.passed + pd.d.failed}`)));
+    }
+  }
+  return `<div class="dsum" role="tabpanel" aria-labelledby="dvt-${act.slice(7)}"><div class="dsum-h"><b>${escapeHtml(title)}</b><small>${escapeHtml(sub)}</small></div>${tiles.join('')}</div>`;
+}
+
 function dashEditBarHtml(){
   const isPre = dashIsPreset(state.dashboardLayout.activeView);
   return `<div class="dv-editbar"><span class="dv-et">${icon('edit')}Mode Modifier</span><span class="dv-ed">Attrape un widget par sa poignée ⋮⋮ pour le déplacer · S / M / L change sa taille · la croix le masque.${isPre ? ' Vue fournie : enregistre-la sous un nouveau nom.' : ''}</span>
@@ -18571,6 +18697,17 @@ function bindPnlCal(){
 }
 // Widget "Récap du mois" — toujours le mois en cours (indépendant du filtre de période du dashboard),
 // même logique de calcul que le tableau "Performance financière" de la page Comptabilité.
+// Récap du mois (21/12/2026) : barres payouts / coûts côte à côte et net en gros, à la place de
+// l'anneau (un seul segment à 100 % dès qu'il n'y a que des payouts, ce qui n'apprenait rien).
+function recapBarsHtml(r){
+  const max = Math.max(r.payout, r.totalCosts, 1);
+  const bar = (label, v, color, sub)=> `<div class="rc-row"><div class="rc-top"><span>${label}</span><b class="mono">${fmtMoneyCur(v, r.currency)}</b></div><div class="rc-track"><i style="width:${Math.max(v > 0 ? 2 : 0, v / max * 100).toFixed(1)}%;background:${color}"></i></div>${sub ? `<small>${sub}</small>` : ''}</div>`;
+  return `<div class="rc-bars">
+    ${bar(cxT('Payouts', 'Payouts'), r.payout, 'var(--accent)', `${r.payoutCount} ${cxT('versement(s)', 'payment(s)')}`)}
+    ${bar(cxT('Coûts', 'Costs'), r.totalCosts, 'var(--danger)', `${fmtMoneyCur(r.challenge, r.currency)} ${cxT('challenges', 'challenges')} · ${fmtMoneyCur(r.activation, r.currency)} ${cxT('activation', 'activation')}`)}
+    <div class="rc-net"><span>${cxT('Il reste', 'Left')}${infoTip(cxT('Net = payouts − coûts du mois (frais de challenge et d’activation, hors mensualités). ROI = ce net rapporté aux coûts.', 'Net = payouts − costs of the month (challenge and activation fees, excluding subscriptions). ROI = this net divided by costs.'))}</span><span style="text-align:right"><b style="color:${r.net >= 0 ? 'var(--accent)' : 'var(--danger)'}">${recapMoney(r.net,'net',r.currency)}</b><small style="display:block;font-size:11px;color:var(--text-faint);">ROI ${recapRoi(r.roi)}</small></span></div>
+  </div>`;
+}
 function dashboardMonthRecapWidgetHtml(expenses, payouts){
   const mk = todayISO().slice(0,7);
   const r = computeRecapFor(expenses, payouts, mk, monthKey);
@@ -18583,16 +18720,7 @@ function dashboardMonthRecapWidgetHtml(expenses, payouts){
     <div class="panel">
       <div class="panel-head"><div class="section-title" style="display:flex;align-items:center;gap:7px;">${icon('receipt')}Récap du mois <span style="font-weight:400;font-size:11.5px;color:var(--text-faint);">— ${monthLabelCap(mk)}</span>${r.converted?` <span class="text-faint" style="font-size:10.5px;">${convertedLabel(r.converted, r.mixed)}</span>`:''}</div></div>
       <div class="panel-body">
-        <div class="dash-split-grid">
-          <div class="dash-split-col">
-            ${donutChartHtml(ringSegments, { centerLabel:'Total', centerValue: fmtMoneyCur(r.challenge+r.activation+r.payout, r.currency) })}
-          </div>
-          <div class="dash-split-col">
-            <div class="stat-tile" style="--rail:var(--accent);margin-bottom:10px;"><div class="stat-label">Payouts${infoTip("Somme des versements reçus ce mois-ci, tous comptes confondus.")}</div><div class="stat-value">${recapMoney(r.payout,'gain',r.currency)}</div><div class="stat-sub">${r.payoutCount} versement(s)</div></div>
-            <div class="stat-tile" style="--rail:var(--danger);margin-bottom:10px;"><div class="stat-label">Total coûts${infoTip("Frais de challenge + frais d'activation payés ce mois-ci (hors mensualités).")}</div><div class="stat-value">${recapMoney(r.totalCosts,'cost',r.currency)}</div><div class="stat-sub">${recapMoney(r.challenge,'cost',r.currency)} challenges · ${recapMoney(r.activation,'cost',r.currency)} activation</div></div>
-            <div class="stat-tile" style="--rail:${r.net>=0?'var(--accent)':'var(--danger)'}"><div class="stat-label">Net · ROI${infoTip("Net = Payouts − Total coûts du mois. ROI = ce net rapporté aux coûts du mois, en %.")}</div><div class="stat-value" style="color:${r.net>=0?'var(--accent)':'var(--danger)'}">${recapMoney(r.net,'net',r.currency)}</div><div class="stat-sub">ROI ${recapRoi(r.roi)}</div></div>
-          </div>
-        </div>
+        ${recapBarsHtml(r)}
       </div>
     </div>`;
 }
@@ -18607,12 +18735,16 @@ function dashboardRecentPayoutsWidgetHtml(payoutsAll){
           const acc = getAccount(p.accountId);
           const trader = acc ? getTrader(acc.traderId) : null;
           const firm = acc ? getFirm(acc.propFirmId) : null;
-          return `<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border-soft);">
-            <div>
-              <div style="font-size:13px;font-weight:600;">${trader?trader.pseudo:'—'} <span class="text-faint" style="font-weight:400;">· ${firm?firm.name:'—'}</span></div>
-              <div class="text-faint" style="font-size:11.5px;">${fmtDate(p.date)}</div>
+          // 21/12/2026 : nom du compte (PropFirm + taille, sinon numéro) au lieu du pseudo de trader
+          // (affichait « undefined » quand le trader n'avait pas de pseudo).
+          const accName = acc ? (`${firm ? firm.name : ''} ${sizeLabelRaw(acc) || ''}`.trim() || acc.accountNumber || '—') : '—';
+          const tp = trader && trader.pseudo ? trader.pseudo : '';
+          return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border-soft);">
+            <div style="display:flex;align-items:center;gap:10px;min-width:0;">${firm ? firmLogoHtml(firm, 26) : ''}<div style="min-width:0;">
+              <div style="font-size:13px;font-weight:600;">${escapeHtml(accName)}${acc && acc.type ? ` <span class="text-faint" style="font-weight:400;">· ${escapeHtml(acc.type === 'CHALLENGE' ? 'Challenge' : acc.type)}</span>` : ''}</div>
+              <div class="text-faint" style="font-size:11.5px;">${fmtDate(p.date)}${tp ? ' · ' + escapeHtml(tp) : ''}</div></div>
             </div>
-            <span style="font-weight:700;color:var(--accent);">+${fmtMoneyDisp(p.amount, p.currency, p.fxRateToEur)}</span>
+            <span style="font-weight:700;color:var(--accent);white-space:nowrap;">+${fmtMoneyDisp(p.amount, p.currency, p.fxRateToEur)}</span>
           </div>`;
         }).join('')}
       </div>
@@ -18660,7 +18792,7 @@ function dashboardLastSessionWidgetHtml(f, myTraderIds){
   const s = sessions[0];
   return `
     <div class="panel">
-      <div class="panel-head"><div class="section-title" style="display:flex;align-items:center;gap:7px;">${icon('video')}Dernière session de trading</div></div>
+      <div class="panel-head"><div class="section-title" style="display:flex;align-items:center;gap:7px;">${icon('video')}${cxT('Journal de séance', 'Session journal')}</div></div>
       <div class="panel-body">
         ${!s ? `<div class="empty-sub">Aucune session enregistrée.</div>` : `
           <div data-open-session="${s.id}" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;">
@@ -21387,7 +21519,7 @@ function pilotRiskWidgetHtml(pd){
   const anyCrit = items.some(x=>x.level === 'crit');
   const seg = items.length ? `<div class="pl-seg" role="group" aria-label="Filtrer les alertes">${[['all','Tout'],['dd','Drawdown'],['goal','Objectif']].map(([k,l])=>`<button type="button" aria-pressed="${f === k ? 'true' : 'false'}" data-pl-risk-f="${k}">${l} (${n(k)})</button>`).join('')}</div>` : '';
   const ago = dlx().health && dlx().health.at ? `Deltalytix · ${dlxAgo(dlx().health.at)}` : 'Deltalytix';
-  const foot = `<div class="pl-risk-foot"><span>Seuils : drawdown critique ≤ ${p.ddCrit} %, à surveiller ≤ ${p.ddWarn} % restant · objectif proche ≥ ${p.goalNear} % · ${ago}</span><a href="#" data-nav="mon-plan">Régler dans mon trading plan</a></div>`;
+  const foot = `<div class="pl-risk-foot"><span>${cxT(`Seuils : drawdown critique ≤ ${p.ddCrit} %, à surveiller ≤ ${p.ddWarn} % restant · objectif proche ≥ ${p.goalNear} %`, `Thresholds: critical drawdown ≤ ${p.ddCrit} %, watch ≤ ${p.ddWarn} % left · target close ≥ ${p.goalNear} %`)}</span><span> · ${ago}</span><a href="#" data-nav="mon-plan">Régler dans mon trading plan</a></div>`;
   if(!items.length){
     const tracked = pd.act.filter(a=>{ const h = dlxHealthOf(a.id); return h && (h.remainingLoss != null || h.targetProgress != null); }).length;
     return `<section class="panel pl-card pl-risk-card" aria-label="Alertes de risque">${head('<span class="pl-dot ok" aria-hidden="true"></span>')}
@@ -21670,7 +21802,7 @@ function pilotKpisWidgetHtml(pd){
       pilotTrend(n.net, b.net, { fmt: money, minAbs: 0.5 }),
       `${money(n.pa)} retirés · ${money(n.ex)} dépensés · ${mName(k.pym)} entier : ${pilotSigned(k.prvFull.net, c)}`)}
     ${tile('Multiplicateur', 'Payouts ÷ dépenses du mois. 1,50 × = chaque euro dépensé en a rapporté 1,50. Sous 1 ×, le mois coûte plus qu’il ne rapporte.',
-      n.mult == null ? (n.pa > 0 ? '∞' : '—') : mult(n.mult), n.mult == null ? (n.pa > 0 ? 'pl-pos' : '') : (n.mult >= 1 ? 'pl-pos' : 'pl-neg'),
+      n.mult == null ? '—' : mult(n.mult), n.mult == null ? '' : (n.mult >= 1 ? 'pl-pos' : 'pl-neg'),
       pilotTrend(n.mult, b.mult, { fmt: (x)=>x.toFixed(2).replace('.', ','), minAbs: 0.005 }),
       n.mult == null ? (n.pa > 0 ? 'aucune dépense ce mois-ci' : 'ni payout ni dépense ce mois-ci') : (n.mult >= 1 ? 'le mois est rentable' : `il manque ${money(n.ex - n.pa)} pour être à l’équilibre`))}
     ${tile('Coût d’un PA obtenu', 'Dépenses sur tes challenges du mois ÷ nombre de PA (et comptes Live) obtenus dans le mois. Plus c’est bas, mieux c’est.',
@@ -22107,9 +22239,17 @@ function viewDashboard(){
   const curMonthKey = currMonth.mk; // toujours un mois (YYYY-MM), quelle que soit la granularité du Cash flow
   const monthCostEur = burnFundUsesDateFilter ? eurSum(allExpenses) : eurSum(allExpensesUnfiltered.filter(e=>monthKey(e.date)===curMonthKey));
   const monthPayEur = burnFundUsesDateFilter ? eurSum(payoutsF) : eurSum(payoutsUnfiltered.filter(p=>monthKey(p.date)===curMonthKey));
-  const burnFundRatio = monthCostEur>0 ? monthPayEur/monthCostEur : null;
-  const fundedByPayoutsEur = Math.min(monthPayEur, monthCostEur);
-  const paidOutOfPocketEur = Math.max(0, monthCostEur - monthPayEur);
+  // 21/12/2026 : sans filtre de dates et sans dépense ce mois-ci, on montre le mois précédent (signalé).
+  let bCost = monthCostEur, bPay = monthPayEur, burnPrevLabel = null;
+  if(!burnFundUsesDateFilter && monthCostEur <= 0){
+    const [yy, mm] = curMonthKey.split('-').map(Number);
+    const pk = `${mm === 1 ? yy - 1 : yy}-${String(mm === 1 ? 12 : mm - 1).padStart(2, '0')}`;
+    const pc = eurSum(allExpensesUnfiltered.filter(e=>monthKey(e.date)===pk));
+    if(pc > 0){ bCost = pc; bPay = eurSum(payoutsUnfiltered.filter(p=>monthKey(p.date)===pk)); burnPrevLabel = monthLabelCap(pk); }
+  }
+  const burnFundRatio = bCost>0 ? bPay/bCost : null;
+  const fundedByPayoutsEur = Math.min(bPay, bCost);
+  const paidOutOfPocketEur = Math.max(0, bCost - bPay);
 
   const filterBar = `
     <div class="filter-bar">
@@ -22240,7 +22380,7 @@ function viewDashboard(){
       </div>`;
     })(),
     decisionRepurchase: dashboardDecisionRepurchaseWidgetHtml({ treasuryEur, cashAdjustment, nextPurchaseBudget, nextPurchaseBuffer, repurchaseMargin }),
-    burnVsFund: dashboardBurnVsFundWidgetHtml({ monthCostEur, monthPayEur, burnFundRatio, fundedByPayoutsEur, paidOutOfPocketEur, usesDateFilter: burnFundUsesDateFilter }),
+    burnVsFund: dashboardBurnVsFundWidgetHtml({ monthCostEur: bCost, monthPayEur: bPay, burnFundRatio, fundedByPayoutsEur, paidOutOfPocketEur, usesDateFilter: burnFundUsesDateFilter, prevLabel: burnPrevLabel }),
     accountsByType: dashboardAccountsByTypeWidgetHtml({ challenges, pas, lives, challengeCapitalMoney, capitalActifPA, capitalActifLive, accountStatusSummary }),
     propfirmSplit: dashboardPropfirmSplitWidgetHtml(accountsF, f),
     pnlCal: (state.__pnlAccountsF = accountsF, dashboardPnlCalWidgetHtml(accountsF)),
@@ -22259,8 +22399,17 @@ function viewDashboard(){
   const dashEditing = !!state.dashEdit;
   const hiddenAvail = dashEditing ? state.dashboardLayout.order.filter(id=>state.dashboardLayout.hidden.includes(id) && widgetHtml[id]!==undefined) : [];
   const hiddenOut = hiddenAvail.length ? `<div class="dash-widget dash-widget-off"><div class="panel dash-off-card"><b>Masqués dans cette vue</b><span>Clique sur un widget pour le réafficher à la fin du Dashboard.</span><div class="dash-off-list">${hiddenAvail.map(id=>{ const w = DASHBOARD_WIDGETS.find(x=>x.id===id); return `<button type="button" class="btn btn-outline btn-sm" data-dw-show="${id}">${icon('plus')}${escapeHtml(w ? w.label : id)}</button>`; }).join('')}</div></div></div>` : '';
+  // Vues fournies (21/12/2026) : un widget moyen resté seul sur sa ligne (voisin absent pour cet utilisateur,
+  // ex. Amplitude NQ sans Helious) passe en pleine largeur, pour ne laisser aucun trou.
+  const effSize = {};
+  if(dashIsPreset(state.dashboardLayout.activeView) && !dashEditing){
+    let run = [];
+    const flush = ()=>{ if(run.length % 2 === 1) effSize[run[run.length - 1]] = 'lg'; run = []; };
+    visibleOrder.forEach(id=>{ if(dlSizes[id] === 'md') run.push(id); else flush(); });
+    flush();
+  }
   const widgetsOut = `<div class="dash-grid${dashEditing ? ' is-editing' : ''}">${visibleOrder.map((id,i)=>{
-    const size = ['sm','md'].includes(dlSizes[id]) ? dlSizes[id] : 'lg';
+    const size = effSize[id] || (['sm','md'].includes(dlSizes[id]) ? dlSizes[id] : 'lg');
     const sizeBtns = ['sm','md','lg'].map(s=>`<button type="button" class="dlw-size-btn ${s===size?'active':''}" data-dw-size="${id}" data-dw-size-val="${s}" title="${DASH_SIZE_LABELS[s]}">${s.toUpperCase()}</button>`).join('');
     return `<div class="dash-widget${size!=='lg'?` dash-widget-${size}`:''}" data-dash-widget="${id}">
       <div class="dash-widget-toolbar">
@@ -22285,6 +22434,8 @@ function viewDashboard(){
     ${trialBannerHtml()}
     ${iaBannerHtml()}
     ${gdStartChecklistHtml()}
+    ${dashTabsHtml()}
+    ${dashSummaryHtml(pd)}
     ${filterBar}
     ${widgetsOut}
   `;
@@ -22683,8 +22834,8 @@ function dashboardDecisionRepurchaseWidgetHtml(opts){
 // (voir monthCostEur/monthPayEur/burnFundRatio dans viewDashboard). Un ratio < 1 veut dire qu'une
 // partie des achats/resets du mois a dû être payée hors trésorerie propfirm.
 function dashboardBurnVsFundWidgetHtml(opts){
-  const { monthCostEur, monthPayEur, burnFundRatio, fundedByPayoutsEur, paidOutOfPocketEur, usesDateFilter } = opts;
-  const periodLabel = usesDateFilter ? 'période filtrée' : 'mois en cours';
+  const { monthCostEur, monthPayEur, burnFundRatio, fundedByPayoutsEur, paidOutOfPocketEur, usesDateFilter, prevLabel } = opts;
+  const periodLabel = usesDateFilter ? 'période filtrée' : prevLabel ? cxT(`${prevLabel} (rien dépensé ce mois-ci)`, `${prevLabel} (nothing spent this month)`) : 'mois en cours';
   if(monthCostEur<=0){
     return `
       <div class="panel">
@@ -22789,18 +22940,16 @@ function dashboardAccountsByTypeWidgetHtml(opts){
       <div class="panel-head"><div class="section-title" style="display:flex;align-items:center;gap:7px;">${icon('layers')}Mes comptes</div></div>
       <div class="panel-body">
         <div class="stats-grid" style="margin-bottom:0;">
-          ${card('Challenge', 'bolt',
-            challengeCapitalMoney.amount>0 ? fmtSumMoney(challengeCapitalMoney,{compact:true}) : '—',
-            accountStatusSummary(challenges, [['ACTIF','en cours'],['REUSSI','réussi','réussis'],['BREACHED','breached']]),
-            'var(--slate)')}
-          ${card('PA', 'wallet',
-            capitalActifPA>0 ? fmtMoneyCur(capitalActifPA,'USD') : '—',
-            accountStatusSummary(pas, [['ACTIF','actif'],['BREACHED','breached'],['FERME','fermé']]),
-            'var(--accent)')}
-          ${card('Live', 'barChart',
-            capitalActifLive>0 ? fmtMoneyCur(capitalActifLive,'USD') : '—',
-            accountStatusSummary(lives, [['ACTIF','actif'],['BREACHED','breached'],['FERME','fermé']]),
-            'var(--gold)')}
+          ${(()=>{ // 21/12/2026 : le nombre de comptes en grand (au lieu de « — » quand le capital est inconnu).
+            const nAct = (arr)=>arr.filter(a=>a.status === 'ACTIF').length;
+            const big = (n, w1, wN)=> `${n}<span style="font-size:13px;font-weight:500;color:var(--text-dim);margin-left:6px;">${n > 1 ? wN : w1}</span>`;
+            return card('Challenge', 'bolt', big(nAct(challenges), cxT('en cours', 'running'), cxT('en cours', 'running')),
+              accountStatusSummary(challenges, [['REUSSI','réussi','réussis'],['BREACHED','breached']]) + (challengeCapitalMoney.amount > 0 ? ' · ' + cxT('dépensé ', 'spent ') + fmtSumMoney(challengeCapitalMoney,{compact:true}) : ''), 'var(--slate)')
+            + card('PA', 'wallet', big(nAct(pas), cxT('actif', 'active'), cxT('actifs', 'active')),
+              (capitalActifPA > 0 ? cxT('capital ', 'capital ') + fmtMoneyCur(capitalActifPA,'USD') : '') + (pas.length > nAct(pas) ? (capitalActifPA > 0 ? ' · ' : '') + accountStatusSummary(pas, [['BREACHED','breached'],['FERME','fermé']]) : ''), 'var(--accent)')
+            + card('Live', 'barChart', big(nAct(lives), cxT('actif', 'active'), cxT('actifs', 'active')),
+              (capitalActifLive > 0 ? cxT('capital ', 'capital ') + fmtMoneyCur(capitalActifLive,'USD') : '') + (lives.length > nAct(lives) ? (capitalActifLive > 0 ? ' · ' : '') + accountStatusSummary(lives, [['BREACHED','breached'],['FERME','fermé']]) : ''), 'var(--gold)');
+          })()}
         </div>
         <div class="field-hint" style="margin-top:10px;">Challenge : total dépensé (achats + mensualités), tout l'historique. PA/Live : capital sous gestion (tailles cumulées des comptes actifs) — pas un solde de compte en temps réel.</div>
       </div>
@@ -34093,6 +34242,7 @@ function bindViewEvents(){
     state.filters.dashboard = {trader:[],propfirm:'',dateFrom:'',dateTo:'',calMonth:'',dateMenuOpen:false,traderMenuOpen:false,pfSplitStatus,pfSplitType};
     setTraderFilterEverywhere([]); renderView();
   };
+  dashBindTabs();
   const dashEditBtn = document.getElementById('dash-edit-btn');
   if(dashEditBtn) dashEditBtn.onclick = dashEditStart;
   document.querySelectorAll('[data-dw-show]').forEach(b=>b.onclick = (e)=>{
