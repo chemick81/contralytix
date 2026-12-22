@@ -19479,11 +19479,15 @@ function coIsoAdd(iso, n){ const d = new Date(iso + 'T12:00:00'); d.setDate(d.ge
 function coDays(a, b){ return Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 86400000); }
 function coMonthLabel(ym){ return new Date(ym + '-15T12:00:00').toLocaleDateString(cxLoc(), { month:'short' }).replace('.', ''); }
 
-function computeCoachData(){
+// 22/12/2026 : filtre trader appliqué (avant, tous les comptes du périmètre, tous traders confondus).
+// Coach : filtre de Rentabilité ; Dashboard (pilotData) : filtre trader du Dashboard. Les deux sont
+// synchronisés par setTraderFilterEverywhere() et pré-réglés sur le trader par défaut.
+function computeCoachData(traderIds){
   const st = coachSettings();
   const today = todayISO();
   const restricted = !canSeeAllData();
-  const accounts = restricted ? state.accounts.filter(isMineAccount) : state.accounts.slice();
+  const tIds = Array.isArray(traderIds) ? traderIds : (state.filters.rentabilite.trader || []);
+  const accounts = (restricted ? state.accounts.filter(isMineAccount) : state.accounts.slice()).filter(a=>!tIds.length || tIds.includes(a.traderId));
   const accIds = new Set(accounts.map(a=>a.id));
   const allExp = computeAllExpenses().filter(e=>accIds.has(e.accountId));
   const allPay = state.payouts.filter(p=>accIds.has(p.accountId));
@@ -19799,8 +19803,11 @@ function viewCoach(){
   const premium = perms().isPremium;
   const expert = st.mode === 'expert';
 
+  const coTraders = canSeeAllData() ? state.traders : state.traders.filter(isMineTrader);
+  const coF = state.filters.rentabilite;
   const bar = `
     <div class="co-bar">
+      ${coTraders.length > 1 || coF.trader.length ? renderMultiSelect('rt-trader', coTraders.map(t=>({v:t.id,l:t.pseudo})), coF.trader, 'Tous les traders', coF.traderMenuOpen) : ''}
       ${coSeg('period', COACH_PERIODS, st.period)}
       <div class="filter-bar-spacer"></div>
       ${coSeg('mode', [{v:'simple', l:'Vue simple'}, {v:'expert', l:'Vue experte'}], st.mode)}
@@ -21402,11 +21409,12 @@ function pilotMoney(x, cur){ const n = Math.round(Number(x) || 0); return (n < 0
 function pilotSigned(x, cur){ const n = Math.round(Number(x) || 0); return (n > 0 ? '+' : '') + pilotMoney(n, cur); }
 function pilotTip(txt){ const t = escapeHtml(txt); return `<button type="button" class="pl-info" aria-label="${t}" data-tip="${t}">?</button>`; }
 function pilotData(){
-  const d = computeCoachData();
+  const tIds = state.filters.dashboard.trader || [];
+  const d = computeCoachData(tIds);
   const p = planSettings();
   const cur = d.currency || 'USD';
   const goal = Number(p.payoutGoal) || 0, budget = Number(p.budget) || 0;
-  const accounts = canSeeAllData() ? state.accounts.slice() : state.accounts.filter(isMineAccount);
+  const accounts = (canSeeAllData() ? state.accounts.slice() : state.accounts.filter(isMineAccount)).filter(a=>!tIds.length || tIds.includes(a.traderId));
   const accIds = new Set(accounts.map(a=>a.id));
   const ym = d.today.slice(0,7);
   const pays = state.payouts.filter(x=>accIds.has(x.accountId) && x.date && x.date.slice(0,7) === ym).sort((a,b)=>a.date.localeCompare(b.date));
@@ -23436,7 +23444,11 @@ function sortComparatifRows(rows, sortKey, sortDir){
 ============================================================ */
 function anpState(){ return state.anp || (state.anp = { firm:'', period:'90', tab:'todo', by:'firm', ddWin:30 }); }
 function anpSet(k, v){ anpState()[k] = v; renderView(); }
-function anpAccounts(){ const s = anpState(); return accountsInScope().filter(a=>!s.firm || String(a.propFirmId) === String(s.firm)); }
+// 22/12/2026 : filtre trader (le même que Rentabilité / Coach, réglé aussi par le trader par défaut).
+// Avant, la page prenait tous les comptes du périmètre (tous les traders suivis, ou toute la plateforme
+// en Vue debug admin) : ex. « 52 achetés » chez Apex au lieu des 9 comptes du trader choisi.
+function anpTraderAccounts(){ const t = state.filters.rentabilite.trader || []; return accountsInScope().filter(a=>!t.length || t.includes(a.traderId)); }
+function anpAccounts(){ const s = anpState(); return anpTraderAccounts().filter(a=>!s.firm || String(a.propFirmId) === String(s.firm)); }
 function anpFrom(){ const s = anpState(); if(s.period === 'all') return ''; const d = new Date(); d.setDate(d.getDate() - Number(s.period)); return d.toISOString().slice(0,10); }
 function anpDaysBetween(a, b){ if(!a || !b) return null; return Math.round((new Date(b.slice(0,10)+'T00:00:00') - new Date(a.slice(0,10)+'T00:00:00')) / 86400000); }
 function anpAddSessions(n){ // n séances (jours ouvrés) à partir d'aujourd'hui
@@ -23591,12 +23603,14 @@ function viewAnalyse(){
   const s = anpState();
   const prem = perms().isPremium;
   const accounts = anpAccounts();
-  const firms = sortedFirms().filter(f=>accountsInScope().some(a=>String(a.propFirmId) === String(f.id)));
+  const firms = sortedFirms().filter(f=>anpTraderAccounts().some(a=>String(a.propFirmId) === String(f.id)));
+  const rf = state.filters.rentabilite;
+  const anpTraders = canSeeAllData() ? state.traders : state.traders.filter(isMineTrader);
   const statuses = accounts.map(a=>payoutStatus(a)).filter(x=>x && x.state !== 'norules');
   const y = anpYield(accounts, s.by);
   const cur = y.cur;
   const seg = (key, opts) => `<div class="anp-seg">${opts.map(([v, l])=>`<button type="button" class="${String(s[key]) === String(v) ? 'on' : ''}" onclick="anpSet('${key}', ${typeof v === 'number' ? v : `'${v}'`})">${l}</button>`).join('')}</div>`;
-  const tools = `<div class="anp-tools"><select class="anp-sel" onchange="anpSet('firm', this.value)" aria-label="Prop firm"><option value="">Toutes les prop firms</option>${firms.map(f=>`<option value="${escapeHtml(String(f.id))}" ${String(s.firm) === String(f.id) ? 'selected' : ''}>${escapeHtml(f.name)}</option>`).join('')}</select>
+  const tools = `<div class="anp-tools">${anpTraders.length > 1 || rf.trader.length ? renderMultiSelect('rt-trader', anpTraders.map(t=>({v:t.id,l:t.pseudo})), rf.trader, 'Tous les traders', rf.traderMenuOpen) : ''}<select class="anp-sel" onchange="anpSet('firm', this.value)" aria-label="Prop firm"><option value="">Toutes les prop firms</option>${firms.map(f=>`<option value="${escapeHtml(String(f.id))}" ${String(s.firm) === String(f.id) ? 'selected' : ''}>${escapeHtml(f.name)}</option>`).join('')}</select>
     <select class="anp-sel" onchange="anpSet('period', this.value)" aria-label="Période des achats"><option value="30" ${s.period==='30'?'selected':''}>Achats des 30 derniers jours</option><option value="90" ${s.period==='90'?'selected':''}>Achats des 90 derniers jours</option><option value="365" ${s.period==='365'?'selected':''}>Achats des 12 derniers mois</option><option value="all" ${s.period==='all'?'selected':''}>Tout l’historique</option></select></div>`;
   if(!accounts.length) return `${tools}${emptyState('barChart', 'Rien à analyser pour l’instant', 'Ajoute tes comptes, tes achats et tes payouts : cette page te dira où en est chaque compte sur la route du payout.')}`;
   const hero = anpHeroHtml(statuses, y, cur);
@@ -24274,7 +24288,8 @@ function hxMove(){
 }
 function hxAccountRows(m){
   if(!m || !m.mnq || !pilotHealthAllowed()) return [];
-  const accs = (canSeeAllData() ? state.accounts : state.accounts.filter(isMineAccount)).filter(a=>a.status === 'ACTIF');
+  const tIds = state.filters.dashboard.trader || [];
+  const accs = (canSeeAllData() ? state.accounts : state.accounts.filter(isMineAccount)).filter(a=>a.status === 'ACTIF' && (!tIds.length || tIds.includes(a.traderId)));
   return accs.map(a=>{
     const h = dlxHealthOf(a.id);
     if(!h || h.breached || h.remainingLoss == null || !(h.remainingLoss > 0)) return null;
