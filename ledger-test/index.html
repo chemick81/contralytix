@@ -23861,36 +23861,100 @@ const ECO_FR = {
 const ECO_FR_COUNTRY = { german:'Allemagne', french:'France', italian:'Italie', spanish:'Espagne', tokyo:'Tokyo', chinese:'Chine', canadian:'Canada', australian:'Australie', swiss:'Suisse' };
 const ECO_FR_TAG = { prelim:'prélim.', flash:'flash', final:'final', revised:'révisé', advance:'1re estimation', 'second estimate':'2e estimation' };
 const ECO_FR_WHO = [[/^Fed Chair\s+/i, 'Fed'], [/^FOMC Member\s+/i, 'FOMC'], [/^ECB President\s+/i, 'BCE'], [/^BOE Gov(ernor)?\s+/i, 'BoE'], [/^BOJ Gov(ernor)?\s+/i, 'BoJ'], [/^ECB Member\s+/i, 'BCE'], [/^Treasury Sec(retary)?\s+/i, 'Trésor US'], [/^President\s+/i, '']];
+// Format Helious (22/12/2026) : « GB: Gross Domestic Product (QoQ) », « 13-Week Bill Auction · $95B »,
+// « BoJ Governor Ueda speech », « Core Personal Consumption Expenditures - Price Index (MoM) »…
+Object.assign(ECO_FR, {
+  'gross domestic product':'PIB', 'gross domestic product annualized':'PIB annualisé', 'gross domestic product price index':'Déflateur du PIB',
+  'core personal consumption expenditures - price index':'Indice des prix PCE de base', 'personal consumption expenditures - price index':'Indice des prix PCE',
+  'core personal consumption expenditures':'PCE de base', 'personal consumption expenditures prices':'Prix PCE', 'personal consumption expenditures':'Consommation des ménages (PCE)',
+  'durable goods orders ex transportation':'Commandes de biens durables hors transport', 'durable goods orders ex defense':'Commandes de biens durables hors défense',
+  'nondefense capital goods orders ex aircraft':'Commandes de biens d’équipement hors défense et aéronautique',
+  'initial jobless claims 4-week average':'Inscriptions hebdo au chômage (moyenne 4 sem.)', 'adp employment change 4-week average':'Emplois privés ADP (moyenne 4 sem.)',
+  'adp employment change':'Emplois privés ADP', 'redbook index':'Indice Redbook (ventes au détail)',
+  'richmond fed manufacturing index':'Indice manufacturier de la Fed de Richmond', 'dallas fed manufacturing business index':'Indice manufacturier de la Fed de Dallas',
+  'chicago fed national activity index':'Indice d’activité de la Fed de Chicago', 'philadelphia fed manufacturing survey':'Indice manufacturier de la Fed de Philadelphie',
+  'ny empire state manufacturing index':'Indice manufacturier Empire State', 'kansas fed manufacturing activity':'Indice manufacturier de la Fed de Kansas City',
+  'api weekly crude oil stock':'Stocks de pétrole brut (API)', 'eia crude oil stocks change':'Stocks de pétrole brut (EIA)', 'eia distillate stocks change':'Stocks de distillats (EIA)',
+  'eia gasoline stocks change':'Stocks d’essence (EIA)', 'eia heating oil stocks change':'Stocks de fioul (EIA)', 'eia natural gas storage change':'Stocks de gaz naturel (EIA)',
+  'eia crude oil imports':'Importations de pétrole brut (EIA)', 'eia refinery crude runs':'Raffinage de brut (EIA)', 'cushing crude oil inventories':'Stocks de brut de Cushing',
+  'mba mortgage applications':'Demandes de prêts immobiliers (MBA)', 'boj monetary policy meeting minutes':'Compte rendu de politique monétaire de la BoJ',
+  'german buba monthly report':'Rapport mensuel de la Bundesbank', 'buba monthly report':'Rapport mensuel de la Bundesbank',
+  'new home sales change':'Variation des ventes de logements neufs', 'baker hughes us oil rig count':'Plateformes pétrolières Baker Hughes', 'baker hughes us total rig count':'Plateformes de forage Baker Hughes',
+  'tokyo consumer price index':'IPC de Tokyo', 'tokyo cpi ex food, energy':'IPC de Tokyo hors alimentation et énergie', 'tokyo cpi ex fresh food':'IPC de Tokyo hors produits frais',
+  'national consumer price index':'IPC national', 'national cpi ex food, energy':'IPC national hors alimentation et énergie', 'national cpi ex fresh food':'IPC national hors produits frais',
+  'consumer price index':'IPC', 'core consumer price index':'IPC de base', 'consumer price index ex food & energy':'IPC hors alimentation et énergie', 'consumer price index n.s.a':'IPC (non cvs)',
+  'producer price index':'IPP', 'producer price index ex food & energy':'IPP hors alimentation et énergie', 'core producer price index':'IPP de base',
+  'harmonized index of consumer prices':'IPCH', 'core harmonized index of consumer prices':'IPCH de base',
+  'jobs / applicants ratio':'Ratio offres / demandes d’emploi', 'large retailer sales':'Ventes des grands distributeurs', 'retail trade':'Commerce de détail', 'retail trade s.a':'Commerce de détail (cvs)',
+  'retail sales ex autos':'Ventes au détail hors auto', 'retail sales control group':'Ventes au détail (groupe témoin)',
+  'nonfarm payrolls':'Créations d’emplois non agricoles (NFP)', 'average hourly earnings':'Salaire horaire moyen', 'labor force participation rate':'Taux de participation',
+  's&p global manufacturing pmi':'PMI manufacturier S&P Global', 's&p global services pmi':'PMI services S&P Global', 's&p global composite pmi':'PMI composite S&P Global',
+  'hcob manufacturing pmi':'PMI manufacturier HCOB', 'hcob services pmi':'PMI services HCOB', 'hcob composite pmi':'PMI composite HCOB',
+  'ism manufacturing prices paid':'ISM manufacturier : prix payés', 'ism services prices paid':'ISM services : prix payés', 'ism manufacturing new orders index':'ISM manufacturier : nouvelles commandes', 'ism manufacturing employment index':'ISM manufacturier : emploi',
+  'fed interest rate decision':'Décision de taux de la Fed', 'fomc minutes':'Compte rendu du FOMC', 'fed monetary policy statement':'Communiqué de politique monétaire de la Fed',
+  'ecb interest rate decision':'Décision de taux de la BCE', 'ecb deposit facility rate':'Taux de dépôt de la BCE', 'ecb main refinancing operations rate':'Taux de refinancement de la BCE',
+  'boe interest rate decision':'Décision de taux de la BoE', 'boj interest rate decision':'Décision de taux de la BoJ',
+  'michigan consumer sentiment index':'Moral des consommateurs Michigan', 'michigan consumer expectations index':'Anticipations des consommateurs Michigan',
+  'uom 5-year consumer inflation expectation':'Anticipations d’inflation à 5 ans (Michigan)', 'uom 5-year consumer inflation expectations':'Anticipations d’inflation à 5 ans (Michigan)',
+  'conference board consumer confidence':'Confiance des consommateurs (Conference Board)', 'monthly budget statement':'Solde budgétaire mensuel',
+  'jolts job openings':'Offres d’emploi JOLTS', 'challenger job cuts':'Suppressions d’emplois Challenger', 'ifo business climate':'Climat des affaires Ifo',
+  'zew survey – economic sentiment':'Moral économique ZEW', 'zew survey - economic sentiment':'Moral économique ZEW', 'gfk consumer confidence survey':'Confiance des consommateurs GfK',
+  'unemployment change':'Variation du chômage', 'claimant count change':'Demandeurs d’allocations chômage', 'ilo unemployment rate':'Taux de chômage (BIT)',
+  'christmas eve':'Veille de Noël', 'christmas day':'Noël', 'boxing day':'Lendemain de Noël (Boxing Day)', 'boxing day (substitute day)':'Lendemain de Noël (jour reporté)',
+  'new year\u2019s day':'Jour de l’An', 'new year\'s day':'Jour de l’An', 'new year\'s eve':'Saint-Sylvestre', 'good friday':'Vendredi saint', 'easter monday':'Lundi de Pâques',
+  'thanksgiving day':'Thanksgiving', 'independence day':'Fête de l’Indépendance (US)', 'labor day':'Fête du Travail (US)', 'labour day':'Fête du Travail',
+  'martin luther king, jr. day':'Martin Luther King Day', 'martin luther king jr. day':'Martin Luther King Day', 'presidents\' day':'Presidents’ Day', 'washington\'s birthday':'Presidents’ Day',
+  'memorial day':'Memorial Day', 'juneteenth':'Juneteenth', 'columbus day':'Columbus Day', 'veterans day':'Veterans Day', 'early may bank holiday':'Jour férié de mai (RU)', 'spring bank holiday':'Jour férié de printemps (RU)', 'summer bank holiday':'Jour férié d’été (RU)',
+});
+Object.assign(ECO_FR_COUNTRY, { gb:'Royaume-Uni', uk:'Royaume-Uni', jp:'Japon', eu:'Zone euro', ez:'Zone euro', de:'Allemagne', fr:'France', it:'Italie', es:'Espagne', cn:'Chine', ca:'Canada', au:'Australie', ch:'Suisse', us:'' });
 const ecoFrCache = new Map();
 function ecoTitle(x){
   const t = typeof x === 'string' ? x : (x && x.title) || '';
   if(cxLang() !== 'fr' || !t || (x && x.kind === 'earn')) return t;
   if(ecoFrCache.has(t)) return ecoFrCache.get(t);
-  let s = t.trim(), suf = '', tags = [], country = '';
-  const sm = s.match(/\s+(m\/m|y\/y|q\/q|w\/w)$/i);
-  if(sm){ s = s.slice(0, sm.index); suf = ' ' + ({ 'm/m':'m/m', 'y/y':'a/a', 'q/q':'t/t', 'w/w':'h/h' })[sm[1].toLowerCase()]; }
+  let s = t.trim(), suf = '', tags = [], country = '', amt = '';
+  // Préfixe pays Helious « GB: », « JP: », « EU: ».
+  const pm = s.match(/^([A-Z]{2}):\s+/);
+  if(pm && ECO_FR_COUNTRY[pm[1].toLowerCase()] !== undefined){ country = ECO_FR_COUNTRY[pm[1].toLowerCase()]; s = s.slice(pm[0].length); }
+  // Montant d'adjudication « · $95B ».
+  const am = s.match(/\s+·\s+\$([\d.,]+)\s*([BM])$/);
+  if(am){ amt = ` · ${am[1].replace('.', ',')} ${am[2] === 'B' ? 'Md' : 'M'}$`; s = s.slice(0, am.index); }
+  // Période : « m/m », « (MoM) », « (YoY) », « (QoQ) »…
+  const PER = { 'm/m':'m/m', 'mom':'m/m', 'y/y':'a/a', 'yoy':'a/a', 'q/q':'t/t', 'qoq':'t/t', 'w/w':'h/h', 'wow':'h/h' };
+  const sm = s.match(/\s+(?:\((MoM|YoY|QoQ|WoW)\)|(m\/m|y\/y|q\/q|w\/w))$/i);
+  if(sm){ suf = ' ' + PER[(sm[1] || sm[2]).toLowerCase()]; s = s.slice(0, sm.index); }
   let out = null;
-  const sp = s.match(/^(.*\S)\s+Speaks$/i);
+  const sp = s.match(/^(.*\S)\s+(?:Speaks|speech|Speech)$/);
+  const au = s.match(/^(\d+)-(Week|Year|year|week)\s+(Bill|Note|Bond|FRN|TIPS)\s+Auction$/i);
+  const cf = s.match(/^CFTC\s+(.+?)\s+NC Net Positions$/i);
   if(sp){
     // « Fed Chair Powell Speaks » → « Discours de Powell (Fed) ».
-    let who = sp[1], inst = '';
-    for(const [re, fr] of ECO_FR_WHO) if(re.test(who)){ who = who.replace(re, ''); inst = fr; break; }
+    let who = sp[1].replace(/^Fed's\s+/i, 'FOMC Member '), inst = '';
+    const W = ECO_FR_WHO.concat([[/^Fed Governor\s+/i, 'Fed'], [/^Fed Vice Chair\s+/i, 'Fed'], [/^BoJ Deputy Governor\s+/i, 'BoJ'], [/^ECB Vice President\s+/i, 'BCE'], [/^BoE Deputy Governor\s+/i, 'BoE']]);
+    for(const [re, fr] of W) if(re.test(who)){ who = who.replace(re, ''); inst = fr; break; }
     out = `Discours de ${who}${inst ? ` (${inst})` : ''}`;
+  } else if(au){
+    const n = au[1], wk = /week/i.test(au[2]), ty = au[3].toLowerCase();
+    out = `Adjudication ${ty === 'bill' ? 'de bons' : ty === 'frn' ? 'de FRN' : ty === 'tips' ? 'de TIPS' : 'd’obligations'} à ${n} ${wk ? 'semaines' : 'ans'}`;
+  } else if(cf){
+    const what = { gold:'sur l’or', oil:'sur le pétrole', silver:'sur l’argent', copper:'sur le cuivre', 'natural gas':'sur le gaz naturel', 's&p 500':'sur le S&P 500', 'nasdaq 100':'sur le Nasdaq 100', 'eur':'sur l’euro', 'jpy':'sur le yen', 'gbp':'sur la livre' }[cf[1].toLowerCase()] || cf[1];
+    out = `Positions spéculatives nettes ${what} (CFTC)`;
   } else {
     let changed = true;
     while(changed){
       changed = false;
       const cm = s.match(/^(German|French|Italian|Spanish|Tokyo|Chinese|Canadian|Australian|Swiss)\s+/i);
-      if(cm && !country){ country = ECO_FR_COUNTRY[cm[1].toLowerCase()]; s = s.slice(cm[0].length); changed = true; }
+      if(cm && !country && !ECO_FR[s.toLowerCase()]){ country = ECO_FR_COUNTRY[cm[1].toLowerCase()]; s = s.slice(cm[0].length); changed = true; }
       const tm = s.match(/^(Prelim|Flash|Final|Revised|Advance|Second Estimate)\s+/i);
       if(tm){ tags.push(ECO_FR_TAG[tm[1].toLowerCase()]); s = s.slice(tm[0].length); changed = true; }
     }
     const base = ECO_FR[s.toLowerCase()];
     // Après « Pays : », minuscule sauf sigle (IPC, PIB, PMI…).
     const b2 = base && country && /^[A-ZÉ][a-zé]/.test(base) ? base.charAt(0).toLowerCase() + base.slice(1) : base;
-    if(base) out = (country ? country + ' : ' : '') + b2 + suf + (tags.length ? ` (${tags.join(', ')})` : '');
+    if(base) out = b2 + suf + (tags.length ? ` (${tags.join(', ')})` : '');
   }
-  if(out && sp) out += suf;
+  if(out && (sp || au || cf)) out += suf;
+  if(out){ if(country) out = country + ' : ' + (/^[A-ZÉ][a-zé]/.test(out) ? out.charAt(0).toLowerCase() + out.slice(1) : out); out += amt; }
   const r = out || t;
   ecoFrCache.set(t, r);
   return r;
@@ -23909,7 +23973,7 @@ const ECO_SUGGEST = [
   { k:'SUG|nfp', t:'Non-Farm Payrolls', cur:'USD', re:'non.?farm' },
   { k:'SUG|fed', t:'Federal Funds Rate', cur:'USD', re:'federal funds rate|fed interest rate decision|fomc statement' },
   { k:'SUG|cpi', t:'CPI', cur:'USD', re:'^(core )?cpi\\b|consumer price index' },
-  { k:'SUG|pce', t:'Core PCE', cur:'USD', re:'core pce' },
+  { k:'SUG|pce', t:'Core PCE', cur:'USD', re:'core pce|core personal consumption expenditures' },
   { k:'SUG|ism', t:'ISM Manufacturing PMI', cur:'USD', re:'ism manufacturing' },
   { k:'EARN|NVDA', t:'Nvidia', cur:'USD', earn:true },
 ];
