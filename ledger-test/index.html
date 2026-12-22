@@ -3698,6 +3698,10 @@ html{overflow-x:clip;}
 .bp-curve .pinb{fill:#1A1710;stroke:rgba(217,166,90,.75);}
 .bp-curve .pint{fill:#F0C98A;font:600 9.5px Inter,sans-serif;text-anchor:middle;}
 .bp-curve .gd{fill:#D9A65A;stroke:#0A0E13;stroke-width:1.5;}
+.bp-curve .df{fill:#0A0E13;stroke:rgba(255,255,255,.22);stroke-width:1.2;stroke-dasharray:2 2;}
+.bp-curve .pinl.up{stroke:rgba(217,166,90,.45);}
+.bp-curve .pinb.up{fill:#0F1216;stroke:rgba(217,166,90,.55);stroke-dasharray:3 2;}
+.bp-curve .pint.up{fill:#C9A877;}
 .bp-xd{display:flex;justify-content:space-between;padding:0 14px 2px;font:600 9px 'JetBrains Mono',ui-monospace,monospace;color:#5B6673;}
 .bp-st{display:grid;grid-template-columns:repeat(3,1fr);margin-top:10px;border-top:1px solid #1C2530;border-bottom:1px solid #1C2530;}
 .bp-st div{padding:8px 4px;text-align:center;} .bp-st div+div{border-left:1px solid #1C2530;}
@@ -3706,6 +3710,9 @@ html{overflow-x:clip;}
 .bp-st .g{color:#6FF0CF;} .bp-st .r{color:#FF8E7E;} .bp-st .y{color:#F0C98A;}
 .bp-qt{position:relative;margin-top:12px;padding-left:16px;font:500 13px/1.45 'Space Grotesk',Inter,sans-serif;color:#E8EDF2;}
 .bp-qt::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:2px;border-radius:2px;background:linear-gradient(180deg,#D9A65A,transparent);}
+.bp-qt.mut{color:#5B6673;font-size:12px;}
+.bp-qt.mut::before{background:linear-gradient(180deg,#3A4552,transparent);}
+.bp-res.mut{color:#5B6673;text-shadow:none;}
 .bp-qt em{font-style:normal;color:#D9A65A;}
 .bp-ft{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font:500 10.5px 'JetBrains Mono',ui-monospace,monospace;color:#8B98A5;}
 .bp-who{color:#E8EDF2;} .bp-src{font-family:Inter;font-size:9.5px;color:#5B6673;}
@@ -3730,6 +3737,24 @@ html{overflow-x:clip;}
 .bp-gold{color:#F0C98A;}
 .bp-pin{display:grid;grid-template-columns:78px 1fr;gap:6px;}
 .bp-pin select{font:600 11.5px 'JetBrains Mono',monospace;color:var(--gold);padding:7px 6px;}
+.bp-prepb{display:flex;align-items:flex-start;gap:10px;border:1px solid rgba(217,166,90,.45);background:rgba(217,166,90,.07);border-radius:11px;padding:10px 12px;font-size:12px;color:var(--text-dim);line-height:1.45;}
+.bp-prepb svg{width:16px;height:16px;color:var(--gold);flex:none;margin-top:1px;}
+.bp-prepb b{color:var(--gold);}
+.bp-plist{background:var(--surface-2);border:1px solid var(--border);border-radius:11px;padding:2px 10px;max-height:300px;overflow:auto;}
+.bp-pev{display:grid;grid-template-columns:18px 34px 40px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--border-soft);font-size:12.5px;}
+.bp-pev:last-child{border-bottom:0;}
+.bp-pev input[type=checkbox]{width:15px;height:15px;accent-color:var(--accent);margin:0;}
+.bp-pev .d{font:600 11px 'JetBrains Mono',monospace;color:var(--gold);}
+.bp-pev .t{font:500 11px 'JetBrains Mono',monospace;color:var(--text-dim);}
+.bp-pev .n{min-width:0;display:flex;flex-direction:column;gap:2px;}
+.bp-pev .n b{font-weight:600;}
+.bp-pev .n small{color:var(--text-faint);font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.bp-pev .n input{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:3px 7px;font:600 12.5px Inter,sans-serif;color:var(--text);width:100%;max-width:170px;}
+.bp-pev.off .n b{color:var(--text-dim);font-weight:500;}
+.bp-ptag{font:600 10.5px Inter,sans-serif;border-radius:6px;padding:2px 7px;border:1px solid var(--border);color:var(--text-dim);white-space:nowrap;}
+.bp-ptag.f{border-color:color-mix(in srgb,var(--accent) 45%,var(--border));color:var(--accent);}
+.bp-ptag.h{border-color:color-mix(in srgb,var(--danger) 45%,var(--border));color:var(--danger);}
+.bp-th.prep{border-style:dashed;}
 .bp-ai{border:1px dashed rgba(62,214,181,.45);border-radius:11px;padding:10px;display:flex;flex-direction:column;gap:7px;background:rgba(62,214,181,.04);}
 .bp-ai-h{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--accent);}
 .bp-ai-h .btn{margin-left:auto;}
@@ -4124,7 +4149,7 @@ html{overflow-x:clip;}
 .eco-cur.on{color:var(--text);border-color:color-mix(in srgb,var(--text-dim) 40%,var(--border));background:var(--surface-2);}
 .eco-day{padding:7px 16px;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-faint);background:var(--surface-2);border-bottom:1px solid var(--border);}
 .eco-list{max-height:360px;overflow:auto;}
-.eco-ev{display:grid;grid-template-columns:54px 38px 20px minmax(0,1fr) 58px 58px 28px;gap:9px;align-items:center;padding:8px 16px;border-bottom:1px solid var(--border-soft);font-size:12.5px;}
+.eco-ev{display:grid;grid-template-columns:54px 38px 20px minmax(0,1fr) 58px 58px auto;gap:9px;align-items:center;padding:8px 16px;border-bottom:1px solid var(--border-soft);font-size:12.5px;}
 .eco-tm{font:600 12px var(--font-mono,monospace);color:var(--text-dim);}
 .eco-tm small{display:block;font:600 10px Inter,system-ui,sans-serif;color:var(--danger);margin-top:1px;}
 .eco-cc{font:600 11px var(--font-mono,monospace);color:var(--text-dim);}
@@ -4186,6 +4211,17 @@ html{overflow-x:clip;}
 .eco-bell:hover{color:var(--text);border-color:color-mix(in srgb,var(--text-dim) 40%,var(--border));}
 .eco-bell.on{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--border));background:var(--accent-dim);}
 .eco-bell.on svg{fill:currentColor;}
+.eco-acts{display:inline-flex;gap:4px;justify-content:flex-end;}
+.eco-pin{width:26px;height:26px;border-radius:7px;border:1px solid var(--border);background:none;color:var(--text-faint);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;}
+.eco-pin svg{width:13px;height:13px;}
+.eco-pin:hover{color:var(--text);}
+.eco-pin.on{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 55%,var(--border));background:color-mix(in srgb,var(--gold) 12%,transparent);}
+.eco-pin.on svg{fill:currentColor;}
+.eco-pinbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 16px;border-top:1px solid var(--border);font-size:11.5px;color:var(--text-dim);}
+.eco-pinbar > span{display:inline-flex;align-items:center;gap:6px;} .eco-pinbar > span svg{width:13px;height:13px;color:var(--gold);}
+.eco-pinbar b{color:var(--gold);}
+.eco-pinall{background:var(--gold);color:#241A08;border:0;font-weight:700;display:inline-flex;align-items:center;gap:6px;}
+.eco-pinall svg{width:13px;height:13px;}
 .eco-bell[aria-expanded="true"]{outline:2px solid var(--accent);outline-offset:1px;}
 .eco-ev.kept{background:linear-gradient(90deg,var(--accent-dim),transparent 65%);}
 .eco-ev.kept.next{background:linear-gradient(90deg,var(--danger-dim),var(--accent-dim) 40%,transparent 75%);}
@@ -4220,7 +4256,7 @@ html{overflow-x:clip;}
 .eco-pill button svg{width:11px;height:11px;}
 .eco-pill.sug{border-style:dashed;color:var(--text-dim);padding:4px 10px;cursor:pointer;}
 .eco-pill.sug:hover{color:var(--accent);border-color:var(--accent);}
-@media (max-width:520px){ .eco-ev{grid-template-columns:44px 14px minmax(0,1fr) 54px 26px;gap:7px;padding:8px 12px;} .eco-ev > :nth-child(2), .eco-ev > :nth-child(5){display:none;} }
+@media (max-width:520px){ .eco-ev{grid-template-columns:44px 14px minmax(0,1fr) 54px auto;gap:7px;padding:8px 12px;} .eco-ev > :nth-child(2), .eco-ev > :nth-child(5){display:none;} }
 /* Données de marché Helious (18/12/2026) */
 .hx-w{padding:0;overflow:hidden;}
 .hx-w .panel-head{padding:14px 16px;border-bottom:1px solid var(--border);margin:0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
@@ -10340,6 +10376,7 @@ const ICONS = {
   externalLink: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
   link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 15l6-6"/><path d="M10.5 6.5l1.2-1.2a3.5 3.5 0 0 1 5 5L15.5 11.5"/><path d="M13.5 17.5l-1.2 1.2a3.5 3.5 0 0 1-5-5l1.2-1.2"/></svg>',
   download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/></svg>',
+  pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3-1-6Z"/><path d="M12 14v7"/></svg>',
   bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 16v-5a6 6 0 1 0-12 0v5l-1.5 2.5h15L18 16Z"/><path d="M9.5 20a2.5 2.5 0 0 0 5 0"/></svg>',
   sparkles: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M11 3.5 12.6 8l4.4 1.6-4.4 1.6L11 15.7l-1.6-4.5L5 9.6 9.4 8 11 3.5Z"/><path d="M18 14.5l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9.9-2.3Z"/></svg>',
   shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg>',
@@ -23783,6 +23820,7 @@ function ecoWidgetHtml(){
   const today = ecoParisDay(new Date());
   const now = Date.now();
   const wk = useHx ? ecoWeekRange(p.tab === 'next') : null;
+  const pinWk = wk || ecoWeekRange(false);
   const all = e.events.filter(x=>!p.curs.length || p.curs.includes(x.cur)).filter(x=>{
     const dd = ecoParisDay(new Date(x.at));
     if(p.tab === 'today') return dd === today;
@@ -23819,7 +23857,7 @@ function ecoWidgetHtml(){
       <span class="eco-cc">${escapeHtml(x.cur)}</span>${ecoImpactHtml(x.impact)}
       <span class="eco-nm" title="${escapeHtml(x.title)}">${escapeHtml(ecoTitle(x))}${x.sub ? `<span class="eco-sub">${escapeHtml(x.sub)}</span>` : ''}${ecoKeptSub(x)}</span>
       <span class="eco-v">${escapeHtml(x.forecast || '—')}<small>${x.kind === 'earn' ? cxT('BPA prév.', 'EPS est.') : 'Prév.'}</small></span><span class="eco-v">${x.actual ? `<b class="eco-act">${escapeHtml(x.actual)}</b><small>Réel${useHx ? hxSurpriseHtml(x) : ''}</small>` : `${escapeHtml(x.previous || '—')}<small>Préc.</small>`}</span>
-      ${x.impact === 'holiday' ? '<span></span>' : ecoBellHtml(x, shown.indexOf(x))}
+      ${x.impact === 'holiday' ? '<span></span>' : `<span class="eco-acts">${p.tab !== 'today' ? ecoPinHtml(x, shown.indexOf(x)) : ''}${ecoBellHtml(x, shown.indexOf(x))}</span>`}
     </div>`;
   });
   const wd = new Date().toLocaleDateString('fr' + '-FR', { weekday:'long', timeZone:'Europe/Paris' });
@@ -23828,6 +23866,7 @@ function ecoWidgetHtml(){
     ${p.tab === 'today' && shown.length ? `<div class="eco-day">${new Date().toLocaleDateString(cxLoc(), { weekday:'long', day:'numeric', month:'long', timeZone:'Europe/Paris' })} · heure de Paris</div>` : ''}
     ${weekDone ? `<div class="eco-msg eco-wknote">${icon('info')}Semaine terminée. Les annonces de la semaine prochaine s’afficheront ici dès que le calendrier passera à la nouvelle semaine, le dimanche.</div>` : ''}
     <div class="eco-list">${rows || empty}</div>
+    ${p.tab !== 'today' && shown.some(x=>x.impact !== 'holiday') ? `<div class="eco-pinbar"><span>${icon('pin')}${cxT(`Épinglées sur ton bilan de la semaine ${bpWeekNo(pinWk[0]).w} : <b>${bperfPins(pinWk[0]).length}</b>`, `Pinned on your week ${bpWeekNo(pinWk[0]).w} card: <b>${bperfPins(pinWk[0]).length}</b>`)}</span><button type="button" class="btn btn-sm eco-pinall" onclick="ecoPinAll('${pinWk[0]}')">${icon('pin')}${cxT('Épingler sur mon bilan', 'Pin on my card')}</button></div>` : ''}
     <div class="eco-foot"><span>${useHx ? `${cxT('Calendrier', 'Calendar')} <a href="https://helious.io" target="_blank" rel="noopener" class="hx-src">Helious</a> · ${cxT('heure de Paris · décalé de 60 min', 'Paris time · 60-min delay')}${(hxDs('calendar')||{}).at ? ' · ' + hxAgo(hxDs('calendar').at) : ''}` : `Calendrier ForexFactory · heure de Paris${e.error ? ' · ' + escapeHtml(e.error) : ''}`}</span><span>${hiddenN ? `${hiddenN} annonce${hiddenN>1?'s':''} plus faible${hiddenN>1?'s':''} masquée${hiddenN>1?'s':''}` : ''}</span></div>
   </div>`;
 }
@@ -24043,6 +24082,33 @@ function ecoKeptSub(x){
   const when = p.notify ? cxT(' · alerte 15 min et 1 min', ' · alert 15 min and 1 min') : '';
   return `<span class="eco-sub eco-kept">${k === 'o' ? cxT('Cette fois seulement', 'This time only') : x.kind === 'earn' ? cxT('Suivi chaque trimestre', 'Followed every quarter') : cxT('Suivie chaque semaine', 'Followed every week')}${when}</span>`;
 }
+// Épingle 📌 (22/12/2026) : ajoute / retire l'annonce de la courbe du bilan de sa semaine.
+function ecoPinHtml(x, i){
+  if(x.kind === 'earn' && !ecoKept(x)) return '';
+  const dd = ecoParisDay(new Date(x.at)), dow = new Date(dd + 'T12:00:00').getDay();
+  if(dow === 0 || dow === 6) return '';
+  const mon = bpMonday(dd), on = bperfPins(mon).some(p=>p.k === bpPinKey(x));
+  const label = on ? cxT('Retirer de mon bilan de la semaine', 'Remove from my week card') : cxT('Épingler sur mon bilan de la semaine', 'Pin on my week card');
+  return `<button type="button" class="eco-pin${on ? ' on' : ''}" aria-pressed="${on}" aria-label="${escapeHtml(cxT('Épingler sur mon bilan de la semaine', 'Pin on my week card') + ' — ' + ecoTitle(x))}" title="${escapeHtml(label)}" onclick="ecoPinToggle(${i})">${icon('pin')}</button>`;
+}
+function ecoPinToggle(i){
+  const x = (state.__ecoShown || [])[i]; if(!x) return;
+  const mon = bpMonday(ecoParisDay(new Date(x.at))), r = bperfPinToggle(mon, x);
+  if(r === null) showToast(cxT(`${BP_PIN_MAX} annonces au maximum sur le bilan : retires-en une d’abord.`, `${BP_PIN_MAX} events max on the card: remove one first.`), 'danger');
+  else if(r) showToast(cxT(`${bpShortName(x)} épinglée sur ton bilan de la semaine ${bpWeekNo(mon).w}. Ouvrir le bilan →`, `${bpShortName(x)} pinned on your week ${bpWeekNo(mon).w} card. Open →`), '', ()=>bperfOpenWeek(mon));
+  renderView();
+}
+// « Épingler sur mon bilan » : les annonces suivies de la semaine (sinon les fortes en USD), 5 au plus.
+function ecoPinAll(mon){
+  const evs = bpWeekEvents(mon), auto = bpAutoPins(evs), cur = bperfPins(mon);
+  const list = [...cur]; auto.forEach(p=>{ if(list.length < BP_PIN_MAX && !list.some(q=>q.k === p.k)) list.push(p); });
+  list.sort((a,b)=>String(a.at).localeCompare(String(b.at)));
+  bperfPinsSet(mon, list);
+  const n = list.length;
+  showToast(n ? cxT(`${n} annonce${n>1?'s':''} épinglée${n>1?'s':''} sur ton bilan de la semaine ${bpWeekNo(mon).w}. Ouvrir le bilan →`, `${n} event${n>1?'s':''} pinned on your week ${bpWeekNo(mon).w} card. Open →`) : cxT('Aucune annonce suivie ni à fort impact en USD cette semaine.', 'No followed or high-impact USD event this week.'), '', n ? ()=>bperfOpenWeek(mon) : undefined);
+  renderView();
+}
+function bperfOpenWeek(mon){ const s = bperf(); s.gran = 'week'; s.key = mon; bperfSave(); state.filters.bilan.viewMode = 'perf'; state.route = 'bilan'; render(); }
 // Menu de la cloche : un seul popover natif (popover="auto" : clic à côté et Échap le ferment), placé
 // contre la cloche par positionnement d'ancre quand le navigateur le sait, sinon centré. Sans popover
 // (navigateurs anciens), les mêmes choix s'ouvrent dans une fenêtre.
@@ -27063,13 +27129,13 @@ function bperf(){
   if(!state.__bperf){
     let saved = {};
     try{ saved = JSON.parse(localStorage.getItem(BPERF_LS + ':' + ((state.session && state.session.user && state.session.user.id) || '')) || '{}') || {}; }catch(e){ saved = {}; }
-    state.__bperf = { gran:'week', key:null, off:[], handle:'', sub:'', hide:false, brand:true, ai:{}, ...saved, aiBusy:false };
+    state.__bperf = { gran:'week', key:null, off:[], handle:'', sub:'', hide:false, brand:true, ai:{}, pins:{}, ...saved, aiBusy:false };
   }
   return state.__bperf;
 }
 function bperfSave(){
   const s = bperf();
-  const keep = { gran:s.gran, off:s.off, handle:s.handle, sub:s.sub, hide:s.hide, brand:s.brand, ai:s.ai };
+  const keep = { gran:s.gran, off:s.off, handle:s.handle, sub:s.sub, hide:s.hide, brand:s.brand, ai:s.ai, pins:s.pins || {} };
   try{ localStorage.setItem(BPERF_LS + ':' + ((state.session && state.session.user && state.session.user.id) || ''), JSON.stringify(keep)); }catch(e){}
 }
 function bpISO(dt){ return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`; }
@@ -27200,15 +27266,28 @@ function bperfCurveSvg(d, opts){
   if(lastIdx < n) out.push(`<line x1="${X(lastIdx).toFixed(1)}" y1="${Y(shown[shown.length-1]).toFixed(1)}" x2="${X(n).toFixed(1)}" y2="${Y(shown[shown.length-1]).toFixed(1)}" class="fut"/>`);
   vals.forEach((x, i)=>{ if(i < lastIdx) out.push(`<circle cx="${X(i+1).toFixed(1)}" cy="${Y(cum[i+1]).toFixed(1)}" r="3.6" class="${x.v === null ? 'do' : x.v > 0 ? 'dg' : x.v < 0 ? 'dr' : 'do'}"/>`); });
   gold.forEach(day=>{ const i = d.days.indexOf(day); if(i < 0 || i >= lastIdx) return; const x = X(i+1), y = Y(cum[i+1]); out.push(`<rect x="${(x-5).toFixed(1)}" y="${(y-5).toFixed(1)}" width="10" height="10" transform="rotate(45 ${x.toFixed(1)} ${y.toFixed(1)})" class="gd"/>`); });
+  // Séances à venir : point creux à chaque jour.
+  vals.forEach((x, i)=>{ if(i >= lastIdx) out.push(`<circle cx="${X(i+1).toFixed(1)}" cy="${Y(shown[shown.length-1]).toFixed(1)}" r="3" class="df"/>`); });
+  // Épingles : au-dessus ou en dessous du point, décalées si deux étiquettes se chevauchent.
+  const placed = [];
   pins.forEach((p, k)=>{
     const i = d.days.indexOf(p.day); if(i < 0 || !p.label) return;
     const x = X(i+1), y = Y(cum[Math.min(i+1, cum.length-1)]);
     let up = k % 2 === 1 || y > H * 0.62;
     if(up && y - 26 < 14) up = false;
     if(!up && y + 30 > H - 26) up = true;
-    const ty = up ? y - 26 : y + 30, txt = escapeHtml(String(p.label).slice(0, 22));
-    const tw = Math.min(150, String(p.label).slice(0, 22).length * 5.6 + 14), tx = Math.min(Math.max(x - tw / 2, 4), W - tw - 4);
-    out.push(`<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${x.toFixed(1)}" y2="${(up ? ty + 6 : ty - 12).toFixed(1)}" class="pinl"/><rect x="${tx.toFixed(1)}" y="${(ty-11).toFixed(1)}" width="${tw.toFixed(1)}" height="17" rx="8.5" class="pinb"/><text x="${(tx + tw/2).toFixed(1)}" y="${(ty+1).toFixed(1)}" class="pint">${txt}</text>`);
+    const lbl = String(p.label).slice(0, 24), txt = escapeHtml(lbl);
+    const tw = Math.min(160, lbl.length * 5.4 + 14), tx = Math.min(Math.max(x - tw / 2, 4), W - tw - 4);
+    let ty = up ? y - 26 : y + 30;
+    const hit = (t)=>placed.some(b=>tx < b.x + b.w + 3 && b.x < tx + tw + 3 && Math.abs(b.y - t) < 19);
+    for(let n = 0; n < 4 && hit(ty); n++){
+      const t2 = ty + (up ? -20 : 20);
+      if(t2 < 12 || t2 > H - 12){ up = !up; ty = up ? y - 26 : y + 30; if(!hit(ty)) break; ty += up ? -20 : 20; }
+      else ty = t2;
+    }
+    placed.push({ x:tx, w:tw, y:ty });
+    const c = p.up ? ' up' : '';
+    out.push(`<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${x.toFixed(1)}" y2="${(up ? ty + 6 : ty - 12).toFixed(1)}" class="pinl${c}"/><rect x="${tx.toFixed(1)}" y="${(ty-11).toFixed(1)}" width="${tw.toFixed(1)}" height="17" rx="8.5" class="pinb${c}"/><text x="${(tx + tw/2).toFixed(1)}" y="${(ty+1).toFixed(1)}" class="pint${c}">${txt}</text>`);
   });
   out.push('</svg>');
   return out.join('');
@@ -27236,13 +27315,17 @@ async function bperfAskAi(d){
   if(s.aiBusy) return;
   s.aiBusy = true; bperfRefresh();
   const lines = d.vals.map(x=>`${x.day} : ${x.v === null ? (x.future ? 'à venir' : 'pas de séance') : (x.v >= 0 ? '+' : '') + x.v.toFixed(2) + ' $'}`).join('\n');
+  // Semaine préparée : l'IA garde les annonces épinglées et n'ajoute qu'une ou deux actus imprévues.
+  const kept = d.gran === 'week' ? bperfPins(d.key) : [];
+  const room = kept.length ? Math.max(0, Math.min(2, BP_PIN_MAX + 1 - kept.length)) : 3;
+  const keptTxt = kept.length ? `\nAnnonces déjà épinglées par le trader (à NE PAS reproposer) :\n${kept.map(p=>`- ${ecoParisDay(new Date(p.at))} : ${p.t}${p.actual ? ' (réel ' + p.actual + ')' : ''}`).join('\n')}\n` : '';
   const prompt = `Tu prépares une carte « bilan ${d.gran === 'week' ? 'de la semaine' : 'du mois'} » qu'un trader de futures (prop firm) va partager.
 Période : du ${d.days[0]} au ${d.days[d.days.length-1]}. Marché suivi : ${s.sub || 'indices US (Nasdaq / S&P 500)'}.
 P&L par séance (somme de ses comptes, en dollars) :
 ${lines}
-Total : ${d.total.toFixed(2)} $, ${d.green} séance(s) verte(s) sur ${d.traded.length}.${d.gran === 'month' && d.payouts ? ` Payouts encaissés : ${d.payouts.toFixed(0)} $.` : ''}
+Total : ${d.total.toFixed(2)} $, ${d.green} séance(s) verte(s) sur ${d.traded.length}.${d.gran === 'month' && d.payouts ? ` Payouts encaissés : ${d.payouts.toFixed(0)} $.` : ''}${keptTxt}
 
-1. Trouve les ${d.gran === 'week' ? 3 : 3} événements de marché les plus marquants de la période pour ces indices (statistique macro, banque centrale, résultats d'entreprise, actualité). Pour chacun : la date exacte (AAAA-MM-JJ, un jour de la période) et un libellé très court (2 à 3 mots, 20 caractères maximum, ex. « NFP », « Powell », « ISM services »). Ne mets un événement que si tu l'as trouvé dans une source fiable ; sinon, mets-en moins.
+1. ${kept.length ? (room ? `En plus des annonces déjà épinglées, trouve au plus ${room} autre(s) événement(s) de marché marquant(s) et imprévu(s) de la période` : `N'ajoute aucun événement (mets "events":[])`) : `Trouve les 3 événements de marché les plus marquants de la période`} pour ces indices (statistique macro, banque centrale, résultats d'entreprise, actualité). Pour chacun : la date exacte (AAAA-MM-JJ, un jour de la période) et un libellé très court (2 à 3 mots, 20 caractères maximum, ex. « NFP », « Powell », « ISM services »). Ne mets un événement que si tu l'as trouvé dans une source fiable ; sinon, mets-en moins.
 2. Écris une phrase de conclusion ${cxT('en français', 'EN ANGLAIS (in English)')}, tutoiement inutile, ton factuel et sobre, en deux morceaux : « a » (le contexte, 12 mots max) et « em » (la chute mise en valeur, 10 mots max). Appuie-toi uniquement sur les chiffres ci-dessus ; si le résultat est négatif, reste honnête et souligne seulement un point positif réel s'il existe. N'invente aucun chiffre.
 
 Réponds UNIQUEMENT avec ce JSON, sans texte autour :
@@ -27253,19 +27336,128 @@ Réponds UNIQUEMENT avec ce JSON, sans texte autour :
   let j = null;
   try{ const m = r.text.match(/\{[\s\S]*\}/); j = m ? JSON.parse(m[0]) : null; }catch(e){ j = null; }
   if(!j){ showToast('Réponse de l’IA illisible : réessaie ou écris les textes toi-même.', 'danger'); bperfRefresh(); return; }
-  const events = (Array.isArray(j.events) ? j.events : []).filter(e=>e && d.days.includes(e.day) && e.label).slice(0, 3).map(e=>({ day:e.day, label:String(e.label).slice(0, 22) }));
+  const events = (Array.isArray(j.events) ? j.events : []).filter(e=>e && d.days.includes(e.day) && e.label).slice(0, room).map(e=>({ day:e.day, label:String(e.label).slice(0, 22) }));
   const ph = j.phrase && (j.phrase.a || j.phrase.em) ? { a:String(j.phrase.a || '').slice(0, 120), em:String(j.phrase.em || '').slice(0, 100) } : bperfAutoPhrase(d);
   bperfSetTexts(d, { events, phrase: ph, ai:true });
   bperfRefresh();
   if(!r.web && !events.length) showToast('Phrase proposée par l’IA. Recherche web indisponible pour le moment : ajoute toi-même les actus de la période.');
 }
+/* ---- Préparer la semaine d'avance (22/12/2026, maquette « Bilan — préparer la semaine d'avance » validée
+   par Mickael) : les annonces éco de la semaine sont épinglées sur la courbe avant même la première séance.
+   Choix automatique : les annonces suivies (cloche « Mes annonces »), sinon les annonces à fort impact en USD ;
+   5 au maximum. Affichage « NFP · 14:30 » tant que l'annonce n'est pas publiée, puis le chiffre réel
+   (« NFP 212K ▲ », ▲ / ▼ par rapport au prévu). Calendrier : Helious (2 semaines) quand il est ouvert,
+   sinon ForexFactory (semaine en cours seulement). Rangé dans cx_bperf (pins), sans base de données.
+   L'IA de fin de semaine garde ces épingles : elle écrit la phrase et peut ajouter une actu imprévue. */
+const BP_PIN_MAX = 5;
+const BP_SHORT = [
+  [/\badp\b/i, 'ADP', 'ADP'], [/non.?farm|nfp/i, 'NFP', 'NFP'], [/jolts/i, 'JOLTS', 'JOLTS'],
+  [/jobless claims|unemployment claims/i, 'Chômage hebdo', 'Jobless claims'], [/unemployment rate/i, 'Taux de chômage', 'Unemployment'],
+  [/average hourly earnings/i, 'Salaires', 'Earnings'],
+  [/core (cpi|consumer price)/i, 'IPC de base', 'Core CPI'], [/^cpi\b|consumer price index/i, 'IPC', 'CPI'],
+  [/core (ppi|producer price)/i, 'IPP de base', 'Core PPI'], [/^ppi\b|producer price index/i, 'IPP', 'PPI'],
+  [/core (pce|personal consumption)/i, 'PCE de base', 'Core PCE'], [/pce|personal consumption/i, 'PCE', 'PCE'],
+  [/fomc (meeting )?minutes/i, 'Minutes FOMC', 'FOMC minutes'], [/fomc press|fed chair .*(speaks|speech)|powell/i, 'Powell', 'Powell'],
+  [/federal funds rate|fed interest rate decision|fomc statement/i, 'Fed (taux)', 'Fed rate'],
+  [/ism manufacturing pmi$|ism manufacturing$/i, 'ISM manuf.', 'ISM mfg'], [/ism services pmi$|ism services$/i, 'ISM services', 'ISM services'],
+  [/retail sales/i, 'Ventes au détail', 'Retail sales'], [/gross domestic product|^gdp/i, 'PIB', 'GDP'],
+  [/michigan|uom consumer sentiment/i, 'Michigan', 'UoM sentiment'], [/(cb|conference board) consumer confidence/i, 'Conf. Board', 'Conf. Board'],
+  [/durable goods/i, 'Biens durables', 'Durable goods'], [/beige book/i, 'Livre beige', 'Beige Book'],
+  [/ecb (interest rate decision|press conference)|main refinancing/i, 'BCE', 'ECB'], [/boj (interest rate|policy rate)/i, 'BoJ', 'BoJ'],
+  [/crude oil (inventories|stock)/i, 'Stocks pétrole', 'Crude stocks'], [/pending home sales/i, 'Promesses vente', 'Pending homes'],
+  [/existing home sales/i, 'Logements anciens', 'Existing homes'], [/new home sales/i, 'Logements neufs', 'New homes'],
+  [/housing starts/i, 'Mises en chantier', 'Housing starts'], [/building permits/i, 'Permis constr.', 'Permits'],
+  [/s&p global manufacturing pmi|^manufacturing pmi/i, 'PMI manuf.', 'Mfg PMI'], [/s&p global services pmi|^services pmi/i, 'PMI services', 'Services PMI'],
+  [/trade balance/i, 'Balance comm.', 'Trade balance'], [/industrial production/i, 'Prod. industrielle', 'Industrial prod.'],
+  [/philadelphia fed|philly fed/i, 'Philly Fed', 'Philly Fed'], [/empire state/i, 'Empire State', 'Empire State'],
+];
+function bpShortName(x){
+  if(!x) return '';
+  if(x.kind === 'earn') return String(x.symbol || (x.title || '').replace(/ · .*$/, '')).slice(0, 14);
+  const t = String(x.title || '').replace(/^[A-Z]{2}:\s+/, '').replace(/\s+\((MoM|YoY|QoQ|WoW)\)$|\s+(m\/m|y\/y|q\/q)$/i, '');
+  for(const [re, fr, en] of BP_SHORT) if(re.test(t)) return cxT(fr, en);
+  const f = ecoTitle(x).replace(/\s+(m\/m|a\/a|t\/t|y\/y|q\/q)$/,'');
+  return f.length > 16 ? f.slice(0, 15).trim() + '…' : f;
+}
+// ▲ / ▼ : réel au-dessus / en dessous du prévu (écart Helious en σ, verdict, sinon comparaison des nombres).
+function bpPinDir(x){
+  if(!x || !x.actual) return '';
+  if(x.sigma != null && Math.abs(x.sigma) >= 0.1) return x.sigma > 0 ? '▲' : '▼';
+  if(x.surprise === 'BEAT') return '▲'; if(x.surprise === 'MISS') return '▼';
+  const n = v=>{ const m = String(v || '').replace(',', '.').match(/-?\d+(\.\d+)?/); return m ? Number(m[0]) : NaN; };
+  const a = n(x.actual), f = n(x.forecast);
+  return isFinite(a) && isFinite(f) && a !== f ? (a > f ? '▲' : '▼') : '';
+}
+function bpPinKey(x){ return String(x.at) + '|' + x.title; }
+function bpEcoSource(){
+  const hx = hxEcoEvents(); if(hx) return hx;
+  if(!state.eco){ setTimeout(()=>ecoLoad(), 0); return []; }
+  return state.eco.events || [];
+}
+function bpWeekEvents(mon){
+  const days = bperfDays('week', mon);
+  return bpEcoSource().filter(x=>x && x.at && x.impact !== 'holiday' && days.includes(ecoParisDay(new Date(x.at))));
+}
+function bpPinFromEv(x){ return { k: bpPinKey(x), at: x.at, t: x.title, cur: x.cur || '', short: bpShortName(x), actual: x.actual || '', dir: bpPinDir(x) }; }
+function bpAutoPins(evs){
+  const kept = evs.filter(x=>ecoKept(x));
+  const base = kept.length ? kept : evs.filter(x=>x.impact === 'high' && x.cur === 'USD' && x.kind !== 'earn');
+  const seen = new Set(), out = [];
+  base.forEach(x=>{ const k = ecoParisDay(new Date(x.at)) + '|' + bpShortName(x); if(seen.has(k) || out.length >= BP_PIN_MAX) return; seen.add(k); out.push(bpPinFromEv(x)); });
+  return out;
+}
+function bperfPinStore(){ const s = bperf(); if(!s.pins || typeof s.pins !== 'object') s.pins = {}; return s.pins; }
+function bperfPinsTrim(){ const st = bperfPinStore(), ks = Object.keys(st).sort(); if(ks.length > 12) ks.slice(0, ks.length - 12).forEach(k=>delete st[k]); }
+// Épingles de la semaine (lundi = mon) : choisies par l'utilisateur (set) ou automatiques ; chiffres réels mis à jour
+// depuis le calendrier et gardés pour quand la semaine en sortira.
+function bperfPins(mon){
+  if(!mon) return [];
+  const st = bperfPinStore(), rec = st[mon], evs = bpWeekEvents(mon), byK = new Map(evs.map(x=>[bpPinKey(x), x]));
+  let list = rec && rec.set ? rec.list : (()=>{ const a = bpAutoPins(evs); return a.length ? a : ((rec && rec.list) || []); })();
+  let changed = !rec ? list.length > 0 : (!rec.set && JSON.stringify(rec.list) !== JSON.stringify(list));
+  list = (list || []).map(p=>{
+    const x = byK.get(p.k);
+    if(x && (x.actual || '') !== (p.actual || '')){ changed = true; return { ...p, actual: x.actual || '', dir: bpPinDir(x) }; }
+    return p;
+  });
+  if(changed){ st[mon] = { list, set: !!(rec && rec.set) }; bperfPinsTrim(); bperfSave(); }
+  return list;
+}
+function bperfPinsSet(mon, list){ const st = bperfPinStore(); st[mon] = { list: list.slice(0, BP_PIN_MAX), set:true }; bperfPinsTrim(); bperfSave(); }
+// Ajoute / retire une annonce (true = épinglée après coup, false = retirée, null = limite atteinte).
+function bperfPinToggle(mon, x){
+  const list = [...bperfPins(mon)], k = bpPinKey(x), i = list.findIndex(p=>p.k === k);
+  if(i >= 0){ list.splice(i, 1); bperfPinsSet(mon, list); return false; }
+  if(list.length >= BP_PIN_MAX) return null;
+  list.push(bpPinFromEv(x)); list.sort((a,b)=>String(a.at).localeCompare(String(b.at)));
+  bperfPinsSet(mon, list); return true;
+}
+// Libellés pour la courbe. compact : nom court seul (widget du Dashboard).
+function bperfPinLabels(d, compact){
+  if(d.gran !== 'week') return [];
+  const now = Date.now();
+  return bperfPins(d.key).map(p=>{
+    const at = new Date(p.at), day = ecoParisDay(at), fut = at.getTime() > now;
+    const label = p.actual ? `${p.short} ${p.actual}${p.dir ? ' ' + p.dir : ''}` : (fut && !compact ? `${p.short} · ${ecoParisTime(at)}` : p.short);
+    return { day, label, up: !p.actual && fut, eco:true };
+  });
+}
+function bperfCardPins(d, compact){
+  const eco = bperfPinLabels(d, compact), seen = new Set(eco.map(p=>p.day + '|' + p.label.toLowerCase()));
+  const extra = bperfTexts(d).events.filter(e=>e && e.day && e.label && !seen.has(e.day + '|' + String(e.label).toLowerCase())).map(e=>({ day:e.day, label:e.label }));
+  return eco.concat(extra).slice(0, 6);
+}
 /* ---- Carte 4:5 ---- */
 function bperfCardHtml(d, id){
   const s = bperf(), tx = bperfTexts(d), neg = d.total < 0;
+  // Semaine préparée (aucune séance encore) ou en cours (des séances à venir).
+  const prep = d.gran === 'week' && !d.traded.length && d.vals.every(x=>x.future);
+  const live = d.gran === 'week' && !prep && d.vals.some(x=>x.future);
+  const ownTxt = !!bperf().ai[d.gran + ':' + d.key];
   const head = d.gran === 'week'
     ? (()=>{ const w = bpWeekNo(d.key); return { k:`SEMAINE ${w.w} · ${w.y}`, sub:`${bpShort(d.days[0])} → ${bpShort(d.days[4])}` }; })()
     : (()=>{ const [y, m] = d.key.split('-').map(Number); return { k:`${BP_MONTHS_FULL[m-1]} ${y}`, sub:`${d.traded.length} séance${d.traded.length>1?'s':''}` }; })();
-  const subParts = [head.sub, s.sub, `${d.sel.length} compte${d.sel.length>1?'s':''}`].filter(Boolean).join(' · ');
+  const subParts = [head.sub, s.sub, prep ? '' : `${d.sel.length} compte${d.sel.length>1?'s':''}`, live ? cxT('en cours', 'in progress') : ''].filter(Boolean).join(' · ');
   const pct = d.size > 0 ? (d.total / d.size * 100) : null;
   const pctTxt = pct === null ? '' : (pct > 0 ? '+' : pct < 0 ? '−' : '') + Math.abs(pct).toLocaleString(cxLoc(), { minimumFractionDigits:2, maximumFractionDigits:2 }) + ' %';
   const sizeTxt = d.size >= 1000 ? Math.round(d.size / 1000) + ' K$' : d.size + ' $';
@@ -27276,54 +27468,93 @@ function bperfCardHtml(d, id){
   } else {
     side1 = s.hide ? `<b>${d.green} séance${d.green>1?'s':''} verte${d.green>1?'s':''}</b> sur ${d.traded.length}` : (pct !== null ? `soit <b>${pctTxt}</b> sur ${sizeTxt} de comptes` : '');
     side2 = bperfBestSince(d) || (d.vals.some(x=>x.v === null && !x.future) ? `${d.vals.filter(x=>x.v === null && !x.future).length} jour(s) sans séance` : '');
+    if(live){ const rest = d.vals.map((x, i)=>x.future ? BP_DOW[i].toLowerCase() + '.' : null).filter(Boolean); side2 = cxT(`reste <b>${rest.join(', ')}</b>`, `<b>${rest.join(', ')}</b> to go`); }
+  }
+  const pins = bperfCardPins(d);
+  if(prep){
+    const n = pins.length;
+    side1 = n ? cxT(`<b>${n} annonce${n>1?'s':''}</b> épinglée${n>1?'s':''} d’avance`, `<b>${n} event${n>1?'s':''}</b> pinned ahead`) : cxT('aucune annonce épinglée', 'no event pinned');
+    side2 = cxT('la courbe se remplit séance après séance', 'the curve fills in session by session');
   }
   const third = d.gran === 'month' ? { l:'Série', v: d.streak ? `${d.streak} verte${d.streak>1?'s':''}` : '—' } : { l:'Moyenne', v: d.traded.length ? bpMoney(d.avg, d, { short:true }) : '—' };
   const xd = d.gran === 'week'
     ? `<span>·</span>${BP_DOW.map(x=>`<span>${x}</span>`).join('')}`
     : (()=>{ const ws = []; d.days.forEach((day, i)=>{ const w = bpWeekNo(day).w; if(!ws.length || ws[ws.length-1] !== w) ws.push(w); }); return ws.map(w=>`<span>S${w}</span>`).join(''); })();
-  const pins = tx.events.map(e=>({ day:e.day, label:e.label }));
   const gold = d.gran === 'month' ? d.payDays : [];
+  const lastDone = (()=>{ let k = -1; d.vals.forEach((x, i)=>{ if(!x.future) k = i; }); return k; })();
+  const resL = prep ? cxT('Semaine préparée', 'Week prepared') : live && lastDone >= 0 ? cxT(`P&amp;L à ${['lundi','mardi','mercredi','jeudi','vendredi'][lastDone]}`, `P&amp;L to ${['Monday','Tuesday','Wednesday','Thursday','Friday'][lastDone]}`) : `P&amp;L ${d.gran === 'week' ? 'de la semaine' : 'du mois'}`;
+  const qt = (prep || live) && !ownTxt
+    ? `<div class="bp-qt mut">${prep ? cxT('La phrase s’écrit en fin de semaine, d’après tes chiffres.', 'The closing line is written at the end of the week, from your numbers.') : cxT('Bilan en cours — finalisé après la séance de vendredi.', 'In progress — finalised after Friday’s session.')}</div>`
+    : `<div class="bp-qt">${escapeHtml(tx.phrase.a || '')} ${tx.phrase.em ? `<em>${escapeHtml(tx.phrase.em)}</em>` : ''}</div>`;
   return `<div class="bp-card${neg ? ' neg' : ''}" id="${id || 'bperf-card'}">
     <div class="bp-hd"><div><div class="bp-wk">${escapeHtml(head.k)}</div><div class="bp-wkd">${escapeHtml(subParts)}</div></div>${s.brand ? `<div class="bp-mk"><b>CONTRALYTI<i>X</i></b>BILAN</div>` : ''}</div>
     <div class="bp-hero">
-      <div class="bp-rw">${bperfRingSvg(d.vals)}<div class="bp-rc"><b>${d.green}<small>/${d.traded.length}</small></b><span>séances vertes</span></div></div>
-      <div><div class="bp-rl">P&amp;L ${d.gran === 'week' ? 'de la semaine' : 'du mois'}</div><div class="bp-res">${bpMoney(d.total, d)}</div><div class="bp-rs">${side1}${side1 && side2 ? '<br>' : ''}${side2}</div></div>
+      <div class="bp-rw">${bperfRingSvg(d.vals)}<div class="bp-rc"><b>${d.green}<small>/${prep ? d.vals.length : d.traded.length}</small></b><span>${prep ? cxT('séances à venir', 'sessions ahead') : 'séances vertes'}</span></div></div>
+      <div><div class="bp-rl">${resL}</div><div class="bp-res${prep ? ' mut' : ''}">${prep ? '— $' : bpMoney(d.total, d)}</div><div class="bp-rs">${side1}${side1 && side2 ? '<br>' : ''}${side2}</div></div>
     </div>
-    <div class="bp-cv"><div class="bp-cvh"><span>P&amp;L cumulé</span><span>${d.gran === 'month' && d.payDays.length ? '◆ payouts' : (pins.length ? 'actus épinglées' : '')}</span></div>${bperfCurveSvg(d, { pins, gold })}<div class="bp-xd">${xd}</div></div>
+    <div class="bp-cv"><div class="bp-cvh"><span>P&amp;L cumulé</span><span>${d.gran === 'month' && d.payDays.length ? '◆ payouts' : (pins.length ? ((prep || live) ? cxT('annonces de la semaine', 'this week’s events') : 'actus épinglées') : '')}</span></div>${bperfCurveSvg(d, { pins, gold })}<div class="bp-xd">${xd}</div></div>
     <div class="bp-st"><div><small>Meilleure</small><b class="g">${d.best ? bpMoney(d.best.v, d, { short:true }) : '—'}</b></div><div><small>Pire</small><b class="${d.worst && d.worst.v < 0 ? 'r' : 'g'}">${d.worst ? bpMoney(d.worst.v, d, { short:true }) : '—'}</b></div><div><small>${third.l}</small><b class="y">${third.v}</b></div></div>
-    <div class="bp-qt">${escapeHtml(tx.phrase.a || '')} ${tx.phrase.em ? `<em>${escapeHtml(tx.phrase.em)}</em>` : ''}</div>
+    ${qt}
     <div class="bp-ft"><span class="bp-who">${escapeHtml(s.handle || '')}</span>${s.brand ? '<span class="bp-src">contralytix.fr</span>' : ''}</div>
   </div>`;
+}
+/* ---- Panneau « Annonces épinglées sur la courbe » (semaine) ---- */
+function bperfPinsPanelHtml(d){
+  const mon = d.key, pins = bperfPins(mon), pinK = new Set(pins.map(p=>p.k)), evs = bpWeekEvents(mon);
+  const monNow = bpMonday(todayISO()), ahead = mon > monNow, prep = !d.traded.length;
+  // Liste : annonces suivies, à fort impact sur les devises du widget, et celles déjà épinglées.
+  const curs = (ecoPrefs().curs || []);
+  const list = evs.filter(x=>pinK.has(bpPinKey(x)) || ecoKept(x) || (x.impact === 'high' && x.kind !== 'earn' && (!curs.length || curs.includes(x.cur))));
+  pins.forEach(p=>{ if(!list.some(x=>bpPinKey(x) === p.k)) list.push({ title:p.t, at:p.at, cur:p.cur, actual:p.actual, impact:'', __saved:true }); });
+  list.sort((a,b)=>String(a.at).localeCompare(String(b.at)));
+  const tag = x=>ecoKept(x) ? `<span class="bp-ptag f">${cxT('Suivie', 'Followed')}</span>` : x.impact === 'high' ? `<span class="bp-ptag h">${cxT('Fort', 'High')}</span>` : x.impact === 'medium' ? `<span class="bp-ptag">${cxT('Moyen', 'Medium')}</span>` : '';
+  const rows = list.map(x=>{
+    const k = bpPinKey(x), on = pinK.has(k), p = pins.find(q=>q.k === k), at = new Date(x.at), di = d.days.indexOf(ecoParisDay(at));
+    return `<div class="bp-pev${on ? '' : ' off'}"><input type="checkbox" data-bp-pin="${escapeHtml(k)}" ${on ? 'checked' : ''} aria-label="${escapeHtml(cxT('Épingler', 'Pin') + ' ' + ecoTitle(x))}">
+      <span class="d">${di >= 0 ? BP_DOW[di] : ''}</span><span class="t">${x.allDay ? '—' : ecoParisTime(at)}</span>
+      <span class="n">${on ? `<input type="text" maxlength="16" data-bp-pshort="${escapeHtml(k)}" value="${escapeHtml(p.short)}" aria-label="${escapeHtml(cxT('Nom court sur la courbe', 'Short name on the curve'))}">` : `<b>${escapeHtml(bpShortName(x))}</b>`}<small>${escapeHtml(ecoTitle(x))}${x.cur ? ' · ' + escapeHtml(x.cur) : ''}${x.actual ? ' · ' + cxT('réel ', 'actual ') + escapeHtml(x.actual) : ''}</small></span>${tag(x)}</div>`;
+  }).join('');
+  const src = hxEcoEvents() ? 'Helious' : 'ForexFactory';
+  const none = !evs.length
+    ? `<div class="hint" style="padding:8px 2px;">${ahead && !hxEcoEvents() ? cxT('Le calendrier de la semaine prochaine arrive le dimanche (ForexFactory ne publie que la semaine en cours). Tu peux déjà ajouter des actus libres plus bas.', 'Next week’s calendar arrives on Sunday (ForexFactory only publishes the current week). You can already add free notes below.') : cxT('Calendrier indisponible pour cette semaine.', 'No calendar for this week.')}</div>` : '';
+  return `${prep ? `<div class="bp-prepb">${icon('pin')}<div><b>${ahead ? cxT('Semaine préparée d’avance.', 'Week prepared ahead.') : cxT('Semaine en préparation.', 'Week being prepared.')}</b> ${cxT('Tes annonces suivies sont cochées. La courbe se remplira avec tes séances ; les chiffres réels s’ajoutent à la publication.', 'Your followed events are ticked. The curve fills in with your sessions; actual figures appear when published.')}</div></div>` : ''}
+    <div class="bp-f"><label style="display:flex;justify-content:space-between;gap:8px;">${cxT('Annonces épinglées sur la courbe', 'Events pinned on the curve')} <span class="hint">${pins.length} / ${BP_PIN_MAX} max</span></label>
+      <div class="bp-plist">${rows}${none}</div>
+      <div class="hint" style="margin-top:6px;">${cxT(`Calendrier ${src}, heure de Paris. Le nom court se modifie dans la case.`, `${src} calendar, Paris time. Edit the short name in the box.`)}</div></div>`;
 }
 /* ---- Onglet du Bilan visuel ---- */
 function viewBperf(){
   const s = bperf(), key = bperfKey(), d = bperfData(s.gran, key), tx = bperfTexts(d);
-  const label = s.gran === 'week' ? (()=>{ const w = bpWeekNo(key); return `Semaine ${w.w} · ${bpShort(d.days[0])} → ${bpShort(d.days[4])}`; })() : (()=>{ const [y,m] = key.split('-').map(Number); return `${BP_MONTHS_FULL[m-1].charAt(0) + BP_MONTHS_FULL[m-1].slice(1).toLowerCase()} ${y}`; })();
+  const label = s.gran === 'week' ? (()=>{ const w = bpWeekNo(key); return `Semaine ${w.w} · ${bpShort(d.days[0])} → ${bpShort(d.days[4])}${key > bpMonday(todayISO()) ? ' · ' + cxT('à venir', 'ahead') : ''}`; })() : (()=>{ const [y,m] = key.split('-').map(Number); return `${BP_MONTHS_FULL[m-1].charAt(0) + BP_MONTHS_FULL[m-1].slice(1).toLowerCase()} ${y}`; })();
   // Vignettes : 4 dernières semaines + 2 derniers mois.
   const thumbs = [];
-  const wk0 = bperfDefaultKey('week');
-  for(let i = 0; i < 4; i++){ const k = bpAdd(wk0, -7 * i), o = bperfData('week', k); thumbs.push({ g:'week', k, t:`S${bpWeekNo(k).w}`, v:o.traded.length ? bpMoney(o.total, o, { short:true }) : '—', neg:o.total < 0 }); }
+  const wk0 = bperfDefaultKey('week'), monNow = bpMonday(todayISO());
+  // Semaine prochaine (à préparer) et semaine en cours, puis les dernières semaines terminées.
+  [bpAdd(monNow, 7), monNow].forEach(k=>{ if(k <= wk0) return; const o = bperfData('week', k), fut = !o.traded.length;
+    thumbs.push({ g:'week', k, t:`S${bpWeekNo(k).w}`, v: fut ? (k > monNow ? cxT('à venir', 'ahead') : cxT('en cours', 'live')) : bpMoney(o.total, o, { short:true }), neg:o.total < 0, prep:true }); });
+  for(let i = 0; i < 3; i++){ const k = bpAdd(wk0, -7 * i), o = bperfData('week', k); thumbs.push({ g:'week', k, t:`S${bpWeekNo(k).w}`, v:o.traded.length ? bpMoney(o.total, o, { short:true }) : '—', neg:o.total < 0 }); }
   const m0 = todayISO().slice(0,7);
   [m0, (()=>{ const [y,m] = m0.split('-').map(Number); return m === 1 ? `${y-1}-12` : `${y}-${String(m-1).padStart(2,'0')}`; })()].forEach(k=>{ const o = bperfData('month', k), [y,m] = k.split('-').map(Number); thumbs.push({ g:'month', k, t:BP_MONTHS[m-1], v:o.traded.length ? bpMoney(o.total, o, { short:true }) : '—', neg:o.total < 0 }); });
   const accList = d.accs.length ? d.accs.map(a=>{ const firm = getFirm(a.propFirmId); return `<label class="bp-acc"><input type="checkbox" data-bp-acc="${escapeHtml(String(a.id))}" ${s.off.includes(String(a.id)) ? '' : 'checked'}><span>${escapeHtml([(firm||{}).name, a.accountNumber].filter(Boolean).join(' · ') || 'Compte')}</span></label>`; }).join('') : '<div class="hint">Aucune séance enregistrée sur la période.</div>';
   const evRows = [0,1,2].map(i=>{ const e = tx.events[i] || { day:'', label:'' };
-    return `<div class="bp-pin"><select data-bp-evday="${i}"><option value="">—</option>${d.days.filter(x=>!d.vals.find(v=>v.day===x).future).map(x=>`<option value="${x}" ${e.day===x?'selected':''}>${d.gran==='week' ? BP_DOW[d.days.indexOf(x)] : x.slice(8)+'/'+x.slice(5,7)}</option>`).join('')}</select><input type="text" maxlength="22" placeholder="Actu (ex. NFP)" data-bp-evlbl="${i}" value="${escapeHtml(e.label)}"></div>`; }).join('');
+    return `<div class="bp-pin"><select data-bp-evday="${i}"><option value="">—</option>${d.days.filter(x=>d.gran === 'week' || !d.vals.find(v=>v.day===x).future).map(x=>`<option value="${x}" ${e.day===x?'selected':''}>${d.gran==='week' ? BP_DOW[d.days.indexOf(x)] : x.slice(8)+'/'+x.slice(5,7)}</option>`).join('')}</select><input type="text" maxlength="22" placeholder="Actu (ex. NFP)" data-bp-evlbl="${i}" value="${escapeHtml(e.label)}"></div>`; }).join('');
   return `<div class="bp-ed">
     <div class="bp-stage">
-      <div class="bp-thumbs">${thumbs.map(t=>`<button type="button" class="bp-th${t.g===s.gran && t.k===key ? ' on' : ''}${t.neg ? ' neg' : ''}" data-bp-go="${t.g}|${t.k}"><b>${t.t}</b><span>${t.v}</span></button>`).join('')}</div>
-      <div class="bp-scale">${d.traded.length || d.vals.some(x=>!x.future) ? bperfCardHtml(d) : emptyState('camera','Aucune séance sur la période','Choisis une autre semaine ou un autre mois.')}</div>
+      <div class="bp-thumbs">${thumbs.map(t=>`<button type="button" class="bp-th${t.g===s.gran && t.k===key ? ' on' : ''}${t.neg ? ' neg' : ''}${t.prep ? ' prep' : ''}" data-bp-go="${t.g}|${t.k}"><b>${t.t}</b><span>${t.v}</span></button>`).join('')}</div>
+      <div class="bp-scale">${d.traded.length || d.vals.some(x=>!x.future) || s.gran === 'week' ? bperfCardHtml(d) : emptyState('camera','Aucune séance sur la période','Choisis une autre semaine ou un autre mois.')}</div>
     </div>
     <div class="bp-panel">
       <div class="bp-f"><label>Période</label><div class="bp-seg"><button type="button" class="${s.gran==='week'?'on':''}" data-bp-gran="week">Semaine</button><button type="button" class="${s.gran==='month'?'on':''}" data-bp-gran="month">Mois</button></div></div>
       <div class="bp-f"><div class="bp-nav"><button type="button" data-bp-step="-1" aria-label="Période précédente">${icon('chevLeft')}</button><b>${escapeHtml(label)}</b><button type="button" data-bp-step="1" aria-label="Période suivante">${icon('chevRight')}</button></div></div>
       <div class="bp-f"><label>Comptes inclus <span class="hint">(${d.sel.length}/${d.accs.length} avec des séances)</span></label><div class="bp-accs">${accList}</div></div>
       <div class="bp-f"><label>Sous-titre</label><input type="text" class="bp-inp" maxlength="24" placeholder="ex. NQ, ES, Nasdaq" data-bp-sub value="${escapeHtml(s.sub)}"></div>
+      ${s.gran === 'week' ? bperfPinsPanelHtml(d) : ''}
       <div class="bp-ai">
-        <div class="bp-ai-h">${icon('sparkles')} Textes ${tx.fromAi ? 'proposés par l’IA' : 'de la carte'} <button type="button" class="btn btn-outline btn-sm" data-bp-ai ${s.aiBusy ? 'disabled' : ''}>${s.aiBusy ? '<span class="co-spin"></span> L’IA cherche…' : (tx.fromAi ? '↻ Régénérer' : '✦ Proposer avec l’IA')}</button></div>
+        <div class="bp-ai-h">${icon('sparkles')} Textes ${tx.fromAi ? 'proposés par l’IA' : 'de la carte'} <button type="button" class="btn btn-outline btn-sm" data-bp-ai ${s.aiBusy || !d.traded.length ? 'disabled' : ''}>${s.aiBusy ? '<span class="co-spin"></span> L’IA cherche…' : (tx.fromAi ? '↻ Régénérer' : '✦ Proposer avec l’IA')}</button></div>
         ${evRows}
         <input type="text" class="bp-inp" maxlength="120" placeholder="Phrase (contexte)" data-bp-pa value="${escapeHtml(tx.phrase.a || '')}">
         <input type="text" class="bp-inp bp-gold" maxlength="100" placeholder="Chute en doré" data-bp-pe value="${escapeHtml(tx.phrase.em || '')}">
-        <div class="hint">Chaque actu est rattachée à un jour et s’épingle sur la courbe à ce point. Tout est modifiable.</div>
+        <div class="hint">${!d.traded.length ? cxT('L’IA écrit la phrase après tes séances. ', 'The AI writes the closing line after your sessions. ') : ''}${s.gran === 'week' && bperfPins(key).length ? cxT('L’IA garde tes annonces épinglées : elle écrit la phrase et peut ajouter une actu imprévue. Ci-dessus, des actus libres (jour + texte).', 'The AI keeps your pinned events: it writes the line and may add an unexpected story. Above, free notes (day + text).') : 'Chaque actu est rattachée à un jour et s’épingle sur la courbe à ce point. Tout est modifiable.'}</div>
       </div>
       <div class="bp-f"><label>Signature</label><input type="text" class="bp-inp" maxlength="30" placeholder="@ton.pseudo" data-bp-handle value="${escapeHtml(s.handle)}"></div>
       <label class="bp-tog"><span>Masquer les montants (en % des comptes)</span><input type="checkbox" data-bp-hide ${s.hide ? 'checked' : ''}></label>
@@ -27370,7 +27601,9 @@ function bindBperf(){
       const st = Number(t.dataset.bpStep), k = bperfKey();
       if(s.gran === 'week') s.key = bpAdd(k, 7 * st);
       else { const [y, m] = k.split('-').map(Number), dt = new Date(y, m - 1 + st, 1); s.key = `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}`; }
-      if((s.gran === 'week' ? s.key : s.key + '-01') > todayISO()) s.key = bperfDefaultKey(s.gran) > todayISO() ? bperfDefaultKey(s.gran) : (s.gran === 'week' ? bpMonday(todayISO()) : todayISO().slice(0,7));
+      // Semaine : on peut aller jusqu'à la semaine prochaine (à préparer) ; mois : jusqu'au mois en cours.
+      if(s.gran === 'week'){ const maxK = bpAdd(bpMonday(todayISO()), 7); if(s.key > maxK) s.key = maxK; }
+      else if(s.key + '-01' > todayISO()) s.key = todayISO().slice(0,7);
       bperfRefresh();
     }
     else if(t.hasAttribute('data-bp-ai')) bperfAskAi(cur());
@@ -27395,6 +27628,11 @@ function bindBperf(){
       s.off = [...off]; bperfSave(); bperfRefresh();
     } else if(t.hasAttribute('data-bp-hide')){ s.hide = t.checked; bperfSave(); bperfCardOnly(); }
     else if(t.hasAttribute('data-bp-brand')){ s.brand = t.checked; bperfSave(); bperfCardOnly(); }
+    else if(t.dataset.bpPin !== undefined){
+      const mon = bperfKey(), x = bpWeekEvents(mon).find(e=>bpPinKey(e) === t.dataset.bpPin) || bperfPins(mon).map(p=>({ title:p.t, at:p.at, cur:p.cur, actual:p.actual })).find(e=>bpPinKey(e) === t.dataset.bpPin);
+      if(x){ const r = bperfPinToggle(mon, x); if(r === null){ t.checked = false; showToast(cxT(`${BP_PIN_MAX} annonces au maximum : retires-en une pour garder la courbe lisible.`, `${BP_PIN_MAX} events max: remove one to keep the curve readable.`), 'danger'); } }
+      bperfRefresh();
+    }
     else if(t.dataset.bpEvday !== undefined){
       const d = cur(), ev = [...bperfTexts(d).events]; const i = Number(t.dataset.bpEvday);
       ev[i] = { ...(ev[i] || { label:'' }), day:t.value }; bperfSetTexts(d, { events: ev.filter(x=>x && (x.day || x.label)) }); bperfCardOnly();
@@ -27409,6 +27647,10 @@ function bindBperf(){
       const dayEl = root.querySelector(`[data-bp-evday="${i}"]`);
       ev[i] = { day: (ev[i] && ev[i].day) || (dayEl && dayEl.value) || '', label:t.value.slice(0, 22) };
       bperfSetTexts(d, { events: ev.filter(x=>x && (x.day || x.label)) }); bperfCardOnly();
+    }
+    else if(t.dataset.bpPshort !== undefined){
+      const mon = bperfKey(), list = bperfPins(mon).map(p=>p.k === t.dataset.bpPshort ? { ...p, short: t.value.slice(0, 16) || p.short } : p);
+      bperfPinsSet(mon, list); bperfCardOnly();
     }
     else if(t.hasAttribute('data-bp-pa') || t.hasAttribute('data-bp-pe')){
       const ph = { ...bperfTexts(d).phrase };
@@ -27426,15 +27668,16 @@ function dashboardWeekCardWidgetHtml(){
   const done = now.getDay() === 0 || now.getDay() === 6 || (now.getDay() === 5 && now.getHours() >= 18);
   let d = bperfData('week', mon), key = mon, inProgress = !done;
   // Lundi matin sans séance : on montre la semaine précédente, terminée.
-  if(!d.traded.length && !done){ key = bpAdd(mon, -7); d = bperfData('week', key); inProgress = false; }
+  // …sauf si la semaine a été préparée (annonces épinglées) : on la montre, annonces en pointillés.
+  if(!d.traded.length && !done && !bperfPins(mon).length){ key = bpAdd(mon, -7); d = bperfData('week', key); inProgress = false; }
   const w = bpWeekNo(key), left = d.vals.filter(x=>x.future).length;
   const sub = d.traded.length ? (inProgress ? cxT(`${d.green} séance${d.green>1?'s':''} verte${d.green>1?'s':''} · ${left} restante${left>1?'s':''}`, `${d.green} green session${d.green>1?'s':''} · ${left} left`) : cxT(`${d.green} séance${d.green>1?'s':''} verte${d.green>1?'s':''} sur ${d.traded.length}`, `${d.green} green session${d.green>1?'s':''} out of ${d.traded.length}`)) : cxT('pas encore de séance enregistrée', 'no session recorded yet');
   return `<section class="panel bp-wpanel bpw2" aria-label="Ma semaine">
       <div class="bp-wt"><div><div class="bp-wk">SEMAINE ${w.w}${inProgress ? ' · EN COURS' : ''}</div><div class="bp-wv${d.total < 0 ? ' neg' : ''}">${d.traded.length ? (d.total >= 0 ? '+' : '−') + Math.abs(Math.round(d.total)).toLocaleString(cxLoc()).replace(/ | /g, ' ') + ' $' : '—'}</div><div class="bp-ws">${sub}</div></div>
-        ${inProgress ? `<span class="bp-wbtn off">Bilan vendredi soir</span>` : `<button type="button" class="bp-wbtn" data-bp-open="${key}">${icon('sparkles')}Créer mon bilan</button>`}</div>
+        ${inProgress ? `<button type="button" class="bp-wbtn" data-bp-open="${key}">${icon('pin')}${cxT('Mes annonces', 'My events')}</button>` : `<button type="button" class="bp-wbtn" data-bp-open="${key}">${icon('sparkles')}Créer mon bilan</button>`}</div>
     <div class="bpw2-body">
       <div class="bp-rw">${bperfRingSvg(d.vals)}<div class="bp-rc"><b>${d.green}<small>/${d.traded.length}</small></b><span>séances vertes</span></div></div>
-      <div class="bp-cv bpw2-cv" data-bpw-fit="${key}">${bperfCurveSvg(d, { h:84, pad:10 })}</div>
+      <div class="bp-cv bpw2-cv" data-bpw-fit="${key}">${bperfCurveSvg(d, { h:84, pad:10, pins: bperfCardPins(d, true) })}</div>
     </div>
   </section>`;
 }
@@ -27444,7 +27687,8 @@ function bpwFit(){
     const w = Math.round(el.clientWidth), h = Math.round(el.clientHeight);
     if(w < 80 || h < 60 || (el.dataset.fw == w && el.dataset.fh == h)) return;
     el.dataset.fw = w; el.dataset.fh = h;
-    el.innerHTML = bperfCurveSvg(bperfData('week', el.dataset.bpwFit), { w, h, pad:10 });
+    const d = bperfData('week', el.dataset.bpwFit);
+    el.innerHTML = bperfCurveSvg(d, { w, h, pad:10, pins: bperfCardPins(d, true) });
   });
 }
 window.addEventListener('resize', ()=>{ clearTimeout(window.__bpwT); window.__bpwT = setTimeout(bpwFit, 150); });
