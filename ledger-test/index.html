@@ -16728,7 +16728,7 @@ function dashSummaryHtml(pd){
     const today = ecoParisDay(new Date()), now = Date.now();
     const hi = ev.filter(x=>x.impact === 'high' && x.kind !== 'earn' && ecoParisDay(new Date(x.at)) === today);
     const nextHi = hi.find(x=>Date.parse(x.at) > now - 60000);
-    tiles.push(dashSumTile(cxT('Annonces fortes', 'High-impact events'), hi.length ? `${hi.length}${nextHi ? ' · ' + ecoParisTime(new Date(nextHi.at)) : ''}` : cxT('aucune', 'none'), hi.length ? 'o' : '', nextHi ? escapeHtml(nextHi.title) : hi.length ? cxT('toutes publiées', 'all released') : ''));
+    tiles.push(dashSumTile(cxT('Annonces fortes', 'High-impact events'), hi.length ? `${hi.length}${nextHi ? ' · ' + ecoParisTime(new Date(nextHi.at)) : ''}` : cxT('aucune', 'none'), hi.length ? 'o' : '', nextHi ? escapeHtml(ecoTitle(nextHi)) : hi.length ? cxT('toutes publiées', 'all released') : ''));
     const m = heliousAllowed() ? hxMove() : null;
     if(m && m.pts) tiles.push(dashSumTile(cxT('Mouvement normal', 'Normal move'), `±${hxNum(m.pts)} pts NQ`, '', `±${hxNum(m.pct, 2)} %`));
     if(pd){
@@ -23734,7 +23734,7 @@ function ecoAlertHtml(){
   const soon = e.events.filter(x=>x.impact === 'high' && (!p.curs.length || p.curs.includes(x.cur))).filter(x=>{ const t = new Date(x.at).getTime(); return t - now <= 15 * 60000 && t - now > -60000; }).filter(x=>!d.has(ecoAlertKey(x)));
   if(!soon.length) return '';
   const first = soon[0], same = soon.filter(x=>x.at === first.at);
-  const names = same.map(x=>`${escapeHtml(x.title)} (${escapeHtml(x.cur)})`).join(', ');
+  const names = same.map(x=>`${escapeHtml(ecoTitle(x))} (${escapeHtml(x.cur)})`).join(', ');
   const t = ecoParisTime(new Date(first.at));
   return `<div class="eco-alert" role="alert">${icon('alertTriangle')}<span><b>${names} <span data-eco-at="${first.at}">${ecoCountdown(first.at)}</span>.</b> ${cxT(`Annonce à fort impact : attention au spread et aux mèches à ${t}.`, `High-impact event: watch spreads and wicks at ${t}.`)}${hxEv && hxAlertAccountsText() ? `<span class="hx-al">${hxAlertAccountsText()}</span>` : ''}</span><button type="button" class="eco-alert-x" onclick="${same.map(x=>`ecoAlertDismiss('${escapeHtml(ecoAlertKey(x)).replace(/'/g, "\\'")}')`).join(';')}" aria-label="Masquer cette alerte" title="Masquer cette alerte">${icon('x')}</button></div>`;
 }
@@ -23803,7 +23803,7 @@ function ecoWidgetHtml(){
     rows += `<div class="eco-ev${past ? ' past' : ''}${isNext ? ' next' : ''}${x.impact === 'high' ? ' hi' : ''}${kept ? ' kept' : ''}">
       <span class="eco-tm">${time}${isNext && d.getTime() - now < 864e5 ? `<small data-eco-at="${x.at}">${ecoCountdown(x.at)}</small>` : ''}</span>
       <span class="eco-cc">${escapeHtml(x.cur)}</span>${ecoImpactHtml(x.impact)}
-      <span class="eco-nm" title="${escapeHtml(x.title)}">${escapeHtml(x.title)}${x.sub ? `<span class="eco-sub">${escapeHtml(x.sub)}</span>` : ''}${ecoKeptSub(x)}</span>
+      <span class="eco-nm" title="${escapeHtml(x.title)}">${escapeHtml(ecoTitle(x))}${x.sub ? `<span class="eco-sub">${escapeHtml(x.sub)}</span>` : ''}${ecoKeptSub(x)}</span>
       <span class="eco-v">${escapeHtml(x.forecast || '—')}<small>${x.kind === 'earn' ? cxT('BPA prév.', 'EPS est.') : 'Prév.'}</small></span><span class="eco-v">${x.actual ? `<b class="eco-act">${escapeHtml(x.actual)}</b><small>Réel${useHx ? hxSurpriseHtml(x) : ''}</small>` : `${escapeHtml(x.previous || '—')}<small>Préc.</small>`}</span>
       ${x.impact === 'holiday' ? '<span></span>' : ecoBellHtml(x, shown.indexOf(x))}
     </div>`;
@@ -23816,6 +23816,84 @@ function ecoWidgetHtml(){
     <div class="eco-list">${rows || empty}</div>
     <div class="eco-foot"><span>${useHx ? `${cxT('Calendrier', 'Calendar')} <a href="https://helious.io" target="_blank" rel="noopener" class="hx-src">Helious</a> · ${cxT('heure de Paris · décalé de 60 min', 'Paris time · 60-min delay')}${(hxDs('calendar')||{}).at ? ' · ' + hxAgo(hxDs('calendar').at) : ''}` : `Calendrier ForexFactory · heure de Paris${e.error ? ' · ' + escapeHtml(e.error) : ''}`}</span><span>${hiddenN ? `${hiddenN} annonce${hiddenN>1?'s':''} plus faible${hiddenN>1?'s':''} masquée${hiddenN>1?'s':''}` : ''}</span></div>
   </div>`;
+}
+
+/* ---- Titres des annonces en français (22/12/2026) ----
+   Les calendriers (ForexFactory, Helious) publient en anglais. En français, on traduit les indicateurs
+   courants ; un titre inconnu reste en anglais. Le titre d'origine reste au survol (attribut title) et
+   sert toujours de clé (suivis, alertes déjà fermées). */
+const ECO_FR = {
+  'cpi':'IPC', 'core cpi':'IPC de base', 'ppi':'IPP', 'core ppi':'IPP de base', 'ppi input':'IPP intrants', 'ppi output':'IPP production',
+  'pce price index':'Indice des prix PCE', 'core pce price index':'Indice des prix PCE de base', 'core pce':'PCE de base',
+  'retail sales':'Ventes au détail', 'core retail sales':'Ventes au détail hors auto', 'retail sales control group':'Ventes au détail (groupe témoin)',
+  'non-farm employment change':'Créations d’emplois non agricoles (NFP)', 'nonfarm payrolls':'Créations d’emplois non agricoles (NFP)', 'non-farm payrolls':'Créations d’emplois non agricoles (NFP)',
+  'adp non-farm employment change':'Emplois privés ADP', 'adp employment change':'Emplois privés ADP',
+  'unemployment rate':'Taux de chômage', 'unemployment claims':'Inscriptions hebdo au chômage', 'initial jobless claims':'Inscriptions hebdo au chômage',
+  'continuing jobless claims':'Inscriptions continues au chômage', 'average hourly earnings':'Salaire horaire moyen', 'jolts job openings':'Offres d’emploi JOLTS',
+  'employment cost index':'Indice du coût de l’emploi', 'unit labor costs':'Coûts unitaires de main-d’œuvre', 'nonfarm productivity':'Productivité non agricole',
+  'challenger job cuts':'Suppressions d’emplois Challenger', 'employment change':'Variation de l’emploi', 'unemployment change':'Variation du chômage', 'claimant count change':'Demandeurs d’allocations chômage',
+  'average earnings index 3m/y':'Salaires moyens (3 mois, a/a)',
+  'federal funds rate':'Taux directeur de la Fed', 'fomc statement':'Communiqué du FOMC', 'fomc press conference':'Conférence de presse du FOMC',
+  'fomc meeting minutes':'Compte rendu du FOMC', 'fomc economic projections':'Projections économiques du FOMC', 'beige book':'Livre beige de la Fed',
+  'main refinancing rate':'Taux de refinancement de la BCE', 'monetary policy statement':'Communiqué de politique monétaire', 'ecb press conference':'Conférence de presse de la BCE',
+  'ecb monetary policy meeting accounts':'Compte rendu de la BCE', 'official bank rate':'Taux directeur de la BoE', 'boe monetary policy report':'Rapport de politique monétaire de la BoE',
+  'mpc official bank rate votes':'Votes du MPC sur le taux', 'boj policy rate':'Taux directeur de la BoJ', 'boj outlook report':'Rapport de perspectives de la BoJ', 'boj press conference':'Conférence de presse de la BoJ',
+  'gdp':'PIB', 'gdp price index':'Déflateur du PIB', 'gdp growth rate':'Croissance du PIB',
+  'ism manufacturing pmi':'ISM manufacturier', 'ism services pmi':'ISM services', 'ism manufacturing prices':'ISM manufacturier : prix', 'ism services prices':'ISM services : prix',
+  'manufacturing pmi':'PMI manufacturier', 'services pmi':'PMI services', 'composite pmi':'PMI composite', 'chicago pmi':'PMI de Chicago',
+  'philly fed manufacturing index':'Indice manufacturier de la Fed de Philadelphie', 'empire state manufacturing index':'Indice manufacturier Empire State',
+  'richmond manufacturing index':'Indice manufacturier de la Fed de Richmond', 'kansas city fed manufacturing index':'Indice manufacturier de la Fed de Kansas City',
+  'durable goods orders':'Commandes de biens durables', 'core durable goods orders':'Commandes de biens durables hors transport', 'factory orders':'Commandes industrielles',
+  'industrial production':'Production industrielle', 'capacity utilization rate':'Taux d’utilisation des capacités',
+  'building permits':'Permis de construire', 'housing starts':'Mises en chantier', 'existing home sales':'Ventes de logements anciens', 'new home sales':'Ventes de logements neufs',
+  'pending home sales':'Promesses de ventes de logements', 'hpi':'Prix des logements', 's&p/cs composite-20 hpi':'Prix des logements Case-Shiller (20 villes)', 'construction spending':'Dépenses de construction',
+  'cb consumer confidence':'Confiance des consommateurs (Conference Board)', 'consumer confidence':'Confiance des consommateurs',
+  'uom consumer sentiment':'Moral des consommateurs Michigan', 'uom inflation expectations':'Anticipations d’inflation Michigan',
+  'trade balance':'Balance commerciale', 'goods trade balance':'Balance commerciale des biens', 'current account':'Balance courante',
+  'crude oil inventories':'Stocks de pétrole brut', 'natural gas storage':'Stocks de gaz naturel',
+  'personal income':'Revenus des ménages', 'personal spending':'Dépenses des ménages', 'federal budget balance':'Solde budgétaire fédéral',
+  'wholesale inventories':'Stocks des grossistes', 'business inventories':'Stocks des entreprises', 'treasury currency report':'Rapport du Trésor sur les devises',
+  'ifo business climate':'Climat des affaires Ifo', 'zew economic sentiment':'Moral économique ZEW', 'gfk consumer climate':'Climat de consommation GfK',
+  'sentix investor confidence':'Confiance des investisseurs Sentix', 'tankan manufacturing index':'Tankan manufacturier', 'tankan non-manufacturing index':'Tankan non manufacturier',
+  'eurogroup meetings':'Réunion de l’Eurogroupe', 'ecofin meetings':'Réunion de l’Ecofin', 'bank holiday':'Jour férié', 'french bank holiday':'France : jour férié',
+  '10-y bond auction':'Adjudication à 10 ans', '30-y bond auction':'Adjudication à 30 ans', '5-y note auction':'Adjudication à 5 ans', '2-y note auction':'Adjudication à 2 ans', '7-y note auction':'Adjudication à 7 ans',
+};
+const ECO_FR_COUNTRY = { german:'Allemagne', french:'France', italian:'Italie', spanish:'Espagne', tokyo:'Tokyo', chinese:'Chine', canadian:'Canada', australian:'Australie', swiss:'Suisse' };
+const ECO_FR_TAG = { prelim:'prélim.', flash:'flash', final:'final', revised:'révisé', advance:'1re estimation', 'second estimate':'2e estimation' };
+const ECO_FR_WHO = [[/^Fed Chair\s+/i, 'Fed'], [/^FOMC Member\s+/i, 'FOMC'], [/^ECB President\s+/i, 'BCE'], [/^BOE Gov(ernor)?\s+/i, 'BoE'], [/^BOJ Gov(ernor)?\s+/i, 'BoJ'], [/^ECB Member\s+/i, 'BCE'], [/^Treasury Sec(retary)?\s+/i, 'Trésor US'], [/^President\s+/i, '']];
+const ecoFrCache = new Map();
+function ecoTitle(x){
+  const t = typeof x === 'string' ? x : (x && x.title) || '';
+  if(cxLang() !== 'fr' || !t || (x && x.kind === 'earn')) return t;
+  if(ecoFrCache.has(t)) return ecoFrCache.get(t);
+  let s = t.trim(), suf = '', tags = [], country = '';
+  const sm = s.match(/\s+(m\/m|y\/y|q\/q|w\/w)$/i);
+  if(sm){ s = s.slice(0, sm.index); suf = ' ' + ({ 'm/m':'m/m', 'y/y':'a/a', 'q/q':'t/t', 'w/w':'h/h' })[sm[1].toLowerCase()]; }
+  let out = null;
+  const sp = s.match(/^(.*\S)\s+Speaks$/i);
+  if(sp){
+    // « Fed Chair Powell Speaks » → « Discours de Powell (Fed) ».
+    let who = sp[1], inst = '';
+    for(const [re, fr] of ECO_FR_WHO) if(re.test(who)){ who = who.replace(re, ''); inst = fr; break; }
+    out = `Discours de ${who}${inst ? ` (${inst})` : ''}`;
+  } else {
+    let changed = true;
+    while(changed){
+      changed = false;
+      const cm = s.match(/^(German|French|Italian|Spanish|Tokyo|Chinese|Canadian|Australian|Swiss)\s+/i);
+      if(cm && !country){ country = ECO_FR_COUNTRY[cm[1].toLowerCase()]; s = s.slice(cm[0].length); changed = true; }
+      const tm = s.match(/^(Prelim|Flash|Final|Revised|Advance|Second Estimate)\s+/i);
+      if(tm){ tags.push(ECO_FR_TAG[tm[1].toLowerCase()]); s = s.slice(tm[0].length); changed = true; }
+    }
+    const base = ECO_FR[s.toLowerCase()];
+    // Après « Pays : », minuscule sauf sigle (IPC, PIB, PMI…).
+    const b2 = base && country && /^[A-ZÉ][a-zé]/.test(base) ? base.charAt(0).toLowerCase() + base.slice(1) : base;
+    if(base) out = (country ? country + ' : ' : '') + b2 + suf + (tags.length ? ` (${tags.join(', ')})` : '');
+  }
+  if(out && sp) out += suf;
+  const r = out || t;
+  ecoFrCache.set(t, r);
+  return r;
 }
 
 /* ============================================================
@@ -23878,7 +23956,7 @@ function ecoSetKeep(x, mode){
 function ecoBellHtml(x, i){
   const k = ecoKept(x);
   const label = k ? cxT('Annonce suivie : modifier', 'Followed event: change') : cxT('Suivre cette annonce', 'Follow this event');
-  return `<button type="button" class="eco-bell${k ? ' on' : ''}" data-eco-i="${i}" aria-haspopup="menu" aria-expanded="false" aria-label="${escapeHtml(label + ' — ' + x.title)}" title="${escapeHtml(label)}" onclick="ecoBellOpen(this)">${icon('bell')}</button>`;
+  return `<button type="button" class="eco-bell${k ? ' on' : ''}" data-eco-i="${i}" aria-haspopup="menu" aria-expanded="false" aria-label="${escapeHtml(label + ' — ' + ecoTitle(x))}" title="${escapeHtml(label)}" onclick="ecoBellOpen(this)">${icon('bell')}</button>`;
 }
 function ecoKeptSub(x){
   const k = ecoKept(x);
@@ -23918,8 +23996,8 @@ function ecoBellChoicesHtml(x){
   const earn = x.kind === 'earn';
   const when = new Date(x.at).toLocaleString(cxLoc(), { weekday:'long', day:'numeric', month:'numeric', hour:'2-digit', minute:'2-digit', hourCycle:'h23', timeZone:'Europe/Paris' });
   const opt = (v, t, s)=>`<button type="button" role="menuitemradio" aria-checked="${k === v}" data-eco-keep="${v}"><span><b>${t}</b>${s ? `<small>${s}</small>` : ''}</span></button>`;
-  return `<div role="group" aria-label="${escapeHtml(cxT('Suivre ', 'Follow ') + x.title)}">
-    ${opt('w', earn ? cxT('Suivre chaque trimestre', 'Follow every quarter') : cxT('Suivre chaque semaine', 'Follow every week'), earn ? cxT(`Tous les résultats ${escapeHtml(x.symbol || '')}`, `Every ${escapeHtml(x.symbol || '')} earnings`) : cxT(`Toutes les publications « ${escapeHtml(x.title)} · ${escapeHtml(x.cur)} »`, `Every “${escapeHtml(x.title)} · ${escapeHtml(x.cur)}” release`))}
+  return `<div role="group" aria-label="${escapeHtml(cxT('Suivre ', 'Follow ') + ecoTitle(x))}">
+    ${opt('w', earn ? cxT('Suivre chaque trimestre', 'Follow every quarter') : cxT('Suivre chaque semaine', 'Follow every week'), earn ? cxT(`Tous les résultats ${escapeHtml(x.symbol || '')}`, `Every ${escapeHtml(x.symbol || '')} earnings`) : cxT(`Toutes les publications « ${escapeHtml(ecoTitle(x))} · ${escapeHtml(x.cur)} »`, `Every “${escapeHtml(x.title)} · ${escapeHtml(x.cur)}” release`))}
     ${opt('o', cxT('Seulement cette annonce', 'This event only'), escapeHtml(when))}
     <hr aria-hidden="true">
     ${opt('none', cxT('Ne pas suivre', 'Don’t follow'), '')}</div>`;
@@ -23929,7 +24007,7 @@ function ecoBellOpen(btn){
   if(!x) return;
   const pick = (v)=>{ ecoSetKeep(x, v); };
   if(!Object.prototype.hasOwnProperty.call(HTMLElement.prototype, 'popover')){
-    openModal({ title: escapeHtml(x.title), bodyHtml: `<div class="eco-pop eco-pop-modal">${ecoBellChoicesHtml(x)}</div>`, onMount(){
+    openModal({ title: escapeHtml(ecoTitle(x)), bodyHtml: `<div class="eco-pop eco-pop-modal">${ecoBellChoicesHtml(x)}</div>`, onMount(){
       document.querySelectorAll('.eco-pop-modal [data-eco-keep]').forEach(b=>b.onclick = ()=>{ closeModal(); pick(b.dataset.ecoKeep); });
     }});
     return;
@@ -23937,7 +24015,7 @@ function ecoBellOpen(btn){
   const m = ecoBellMenu();
   if(m.matches(':popover-open')){ const same = state.__ecoBellTrigger === btn; m.hidePopover(); if(same) return; }
   m.innerHTML = ecoBellChoicesHtml(x);
-  m.setAttribute('aria-label', cxT('Suivre ', 'Follow ') + x.title);
+  m.setAttribute('aria-label', cxT('Suivre ', 'Follow ') + ecoTitle(x));
   m.querySelectorAll('[data-eco-keep]').forEach(b=>b.onclick = ()=>{
     m.querySelectorAll('[data-eco-keep]').forEach(o=>o.setAttribute('aria-checked', String(o === b)));
     setTimeout(()=>{ try{ m.hidePopover(); }catch(e){} pick(b.dataset.ecoKeep); }, 250);
@@ -24016,7 +24094,7 @@ function ecoNotifTick(){
     if(w === '15' && log[at + '|1']) return;
     const mins = Math.max(1, Math.round((Date.parse(at) - now) / 60000));
     const t = ecoParisTime(new Date(at));
-    const names = list.map(x=>x.title).join(' + ');
+    const names = list.map(x=>ecoTitle(x)).join(' + ');
     const curs = [...new Set(list.map(x=>x.cur).filter(Boolean))].join('/');
     const title = cxT(`${names}${curs ? ` (${curs})` : ''} dans ${w === '1' ? 1 : mins} min · ${t}`, `${names}${curs ? ` (${curs})` : ''} in ${w === '1' ? 1 : mins} min · ${t}`);
     const x = list[0];
@@ -24050,7 +24128,7 @@ function ecoAlertsModal(){
     : st === 'denied' ? cxT('Bloquées par le navigateur. Pour les débloquer : clic sur l’icône à gauche de l’adresse du site › Notifications › Autoriser, puis recharge la page.', 'Blocked by the browser. To unblock: click the icon left of the site address › Notifications › Allow, then reload the page.')
     : cxT('15 min puis 1 min avant chaque annonce suivie. Elles s’affichent même si l’onglet Contralytix est en arrière-plan, tant qu’il est ouvert. Réglage propre à ce navigateur.', '15 min then 1 min before each followed event. They show even when the Contralytix tab is in the background, as long as it is open. Set per browser.');
   const pill = (txt, cur, attr)=>`<span class="eco-pill"><i>${escapeHtml(cur || '')}</i><b>${escapeHtml(txt)}</b><button type="button" ${attr} aria-label="${escapeHtml(cxT('Retirer ', 'Remove ') + txt)}">${icon('x')}</button></span>`;
-  const follow = p.follow.length ? p.follow.map((f, i)=>pill(f.earn ? f.t + cxT(' · résultats', ' · earnings') : f.t, f.cur, `data-eco-unf="${i}"`)).join('') : `<span class="field-hint" style="margin:0;">${cxT('Aucune pour l’instant : clique sur la cloche d’une annonce dans le widget.', 'None yet: click the bell on an event in the widget.')}</span>`;
+  const follow = p.follow.length ? p.follow.map((f, i)=>pill(f.earn ? f.t + cxT(' · résultats', ' · earnings') : ecoTitle(f.t), f.cur, `data-eco-unf="${i}"`)).join('') : `<span class="field-hint" style="margin:0;">${cxT('Aucune pour l’instant : clique sur la cloche d’une annonce dans le widget.', 'None yet: click the bell on an event in the widget.')}</span>`;
   const sugg = ECO_SUGGEST.filter(s=>!p.follow.some(f=>f.k === s.k)).map(s=>`<button type="button" class="eco-pill sug" data-eco-sug="${s.k}">+ ${escapeHtml(s.earn ? cxT('Résultats ', 'Earnings ') + s.t : s.t)}</button>`).join('');
   const once = p.once.filter(o=>Date.parse(o.at) > Date.now() - 3600e3);
   const bodyHtml = `<div id="eco-alerts-modal" class="eco-am">
@@ -24058,7 +24136,7 @@ function ecoAlertsModal(){
     <div class="eco-am-row"><div><b>${cxT('Masquer le reste dans la liste', 'Hide the rest in the list')}</b><small>${cxT('Le widget n’affiche que tes annonces, toutes devises et tous impacts confondus.', 'The widget only shows your events, whatever the currency or impact.')}</small></div>${sw('eco-am-mine', !!p.mine)}</div>
     <div class="eco-am-blk"><b>${cxT('Annonces suivies', 'Followed events')}</b><div class="eco-pills">${follow}</div>
       ${sugg ? `<small>${cxT('Suggestions pour le NQ, en un clic :', 'Suggestions for NQ, one click:')}</small><div class="eco-pills">${sugg}</div>` : ''}</div>
-    ${once.length ? `<div class="eco-am-blk"><b>${cxT('Cette fois seulement', 'This time only')}</b><div class="eco-pills">${once.map(o=>pill(o.t, new Date(o.at).toLocaleDateString(cxLoc(), { day:'2-digit', month:'2-digit', timeZone:'Europe/Paris' }), `data-eco-unonce="${escapeHtml(o.k)}"`)).join('')}</div></div>` : ''}
+    ${once.length ? `<div class="eco-am-blk"><b>${cxT('Cette fois seulement', 'This time only')}</b><div class="eco-pills">${once.map(o=>pill(ecoTitle(o.t), new Date(o.at).toLocaleDateString(cxLoc(), { day:'2-digit', month:'2-digit', timeZone:'Europe/Paris' }), `data-eco-unonce="${escapeHtml(o.k)}"`)).join('')}</div></div>` : ''}
     <div class="eco-am-row"><div><b>${cxT('Tester', 'Test')}</b><small>${cxT('Envoie une notification d’essai sur cet appareil.', 'Sends a test notification on this device.')}</small></div><button type="button" class="btn btn-outline btn-sm" id="eco-am-test" ${on ? '' : 'disabled'}>${cxT('Envoyer un test', 'Send a test')}</button></div>
   </div>`;
   openModal({ title: cxT('Mes alertes', 'My alerts'), bodyHtml, onMount(){
@@ -24166,7 +24244,7 @@ function mktMoveWidgetHtml(){
   const stats = `<div class="hx-stats">
     ${m.pctile != null ? `<div><small>${cxT('VXN, 1 an', 'VXN, 1 year')}</small><b>${cxT(`${hxNum(m.pctile)}ᵉ centile`, `${hxNum(m.pctile)}th percentile`)}</b></div>` : ''}
     ${m.mnq ? `<div><small>${cxT('1 MNQ sur ce mouvement', '1 MNQ on this move')}</small><b>≈ ${pilotMoney(m.mnq, 'USD')}</b></div><div><small>1 NQ</small><b>≈ ${pilotMoney(m.nqUsd, 'USD')}</b></div>` : ''}
-    ${nh ? `<div class="hot"><small>${cxT('Annonce forte', 'High-impact event')}</small><b>${ecoParisTime(new Date(nh.at))} · ${escapeHtml(nh.title)}</b></div>` : ''}
+    ${nh ? `<div class="hot"><small>${cxT('Annonce forte', 'High-impact event')}</small><b>${ecoParisTime(new Date(nh.at))} · ${escapeHtml(ecoTitle(nh))}</b></div>` : ''}
   </div>`;
   let table = '';
   if(!m.mnq){
