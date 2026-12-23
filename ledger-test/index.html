@@ -23559,34 +23559,49 @@ function anpPathRow(s, cur){
     <span class="anp-verdict ${v.cls}"><b>${escapeHtml(v.t)}</b>${escapeHtml(v.d)}</span>
   </button>`;
 }
-// Rendement des challenges par prop firm (ou par firme et taille) sur la période d'achat choisie.
+// Rendement des challenges par prop firm (ou par firme et taille) sur la période choisie.
+// 23/12/2026 (demande de Mickael) : tout est daté dans la période, quelle que soit la date d'achat du compte —
+// achetés = challenges (et funded directs) achetés dans la période ; funded = comptes PA / LIVE activés dans la
+// période ; payés = comptes funded avec au moins un payout dans la période ; coût = dépenses datées dans la
+// période ; payouts = payouts datés dans la période. Avant, seuls les comptes achetés dans la période comptaient :
+// un payout reçu sur un compte plus ancien n'apparaissait pas.
 function anpYield(accounts, by){
   const from = anpFrom();
-  const inP = a=>!from || (a.purchaseDate || a.activationDate || '') >= from;
-  const scoped = accounts.filter(inP);
-  const ids = new Set(scoped.map(a=>a.id));
-  const exps = computeAllExpenses().filter(e=>ids.has(e.accountId));
-  const pays = state.payouts.filter(p=>ids.has(p.accountId));
+  const inD = d=>!from || (!!d && String(d).slice(0,10) >= from);
+  const ids = new Set(accounts.map(a=>a.id));
+  const exps = computeAllExpenses().filter(e=>ids.has(e.accountId) && inD(e.date));
+  const pays = state.payouts.filter(p=>ids.has(p.accountId) && inD(p.date));
   const { useEur, currency } = resolveDisplayCurrency([...exps, ...pays]);
   const val = it=>useEur ? toEur(it.amount, it.fxRateToEur) : Number(it.amount || 0);
-  const payCount = new Map(), firstPay = new Map();
+  const payCount = new Map(), firstPay = new Map(), payInP = new Set(pays.map(p=>p.accountId));
   state.payouts.filter(p=>p.date).forEach(p=>{ payCount.set(p.accountId, (payCount.get(p.accountId) || 0) + 1); const f = firstPay.get(p.accountId); if(!f || p.date < f) firstPay.set(p.accountId, p.date); });
+  const isFunded = a=>a.type === 'PA' || a.type === 'LIVE';
+  const boughtIn = a=>inD(a.purchaseDate || a.activationDate);
+  const fundedIn = a=>isFunded(a) && inD(a.activationDate || a.purchaseDate);
+  const funnel = accs=>{
+    const f = computeFunnelCounts(accs.filter(boughtIn), payCount);
+    const funded = accs.filter(fundedIn), paid = accs.filter(a=>isFunded(a) && payInP.has(a.id));
+    const lostBeforePayout = funded.filter(a=>a.status === 'BREACHED' && !(payCount.get(a.id) || 0));
+    return { ...f, funded, paid, lostBeforePayout };
+  };
+  // Délai activation → 1er payout, pour les comptes dont le 1er payout tombe dans la période.
+  const delaysOf = paid=>paid.filter(a=>inD(firstPay.get(a.id))).map(a=>anpDaysBetween(a.activationDate || a.purchaseDate, firstPay.get(a.id))).filter(d=>d != null && d >= 0);
   const groups = new Map();
-  scoped.forEach(a=>{ const k = by === 'size' ? a.propFirmId + '|' + accSizeNum(a) : String(a.propFirmId); if(!groups.has(k)) groups.set(k, []); groups.get(k).push(a); });
+  accounts.forEach(a=>{ const k = by === 'size' ? a.propFirmId + '|' + accSizeNum(a) : String(a.propFirmId); if(!groups.has(k)) groups.set(k, []); groups.get(k).push(a); });
   const rows = [...groups.entries()].map(([k, accs])=>{
-    const f = computeFunnelCounts(accs, payCount);
+    const f = funnel(accs);
     const aIds = new Set(accs.map(a=>a.id));
     const cost = exps.filter(e=>aIds.has(e.accountId)).reduce((s,e)=>s + val(e), 0);
     const paid = pays.filter(p=>aIds.has(p.accountId)).reduce((s,p)=>s + val(p), 0);
-    const delays = f.paid.map(a=>anpDaysBetween(a.activationDate || a.purchaseDate, firstPay.get(a.id))).filter(d=>d != null && d >= 0);
+    const delays = delaysOf(f.paid);
     const bought = f.challenges.length + f.fundedDirect.length;
     return { k, firm:getFirm(accs[0].propFirmId), size: by === 'size' ? accSizeNum(accs[0]) : null, bought, passed: f.passed.length + f.fundedDirect.length, funded: f.funded.length, paidN: f.paid.length,
       cost, paid, perFunded: f.funded.length ? cost / f.funded.length : null, roi: cost > 0 ? (paid - cost) / cost * 100 : null,
       delay: delays.length ? Math.round(delays.reduce((s,d)=>s + d, 0) / delays.length) : null, f };
-  }).filter(r=>r.bought > 0).sort((x,y)=>(y.roi == null ? -1e9 : y.roi) - (x.roi == null ? -1e9 : x.roi));
-  const all = computeFunnelCounts(scoped, payCount);
+  }).filter(r=>r.bought > 0 || r.funded > 0 || r.paidN > 0 || r.cost > 0).sort((x,y)=>(y.roi == null ? -1e9 : y.roi) - (x.roi == null ? -1e9 : x.roi));
+  const all = funnel(accounts);
   const totCost = exps.reduce((s,e)=>s + val(e), 0), totPaid = pays.reduce((s,p)=>s + val(p), 0);
-  const delays = all.paid.map(a=>anpDaysBetween(a.activationDate || a.purchaseDate, firstPay.get(a.id))).filter(d=>d != null && d >= 0);
+  const delays = delaysOf(all.paid);
   const biggest = pays.reduce((m,p)=>Math.max(m, val(p)), 0);
   return { rows, cur: currency, all, totCost, totPaid, perFunded: all.funded.length ? totCost / all.funded.length : null,
     delay: delays.length ? Math.round(delays.reduce((s,d)=>s + d, 0) / delays.length) : null, fastest: delays.length ? Math.min(...delays) : null, biggest };
@@ -23677,23 +23692,23 @@ function viewAnalyse(){
     : best ? `Un compte funded chez <b>${rname(best)}</b> te coûte en moyenne <b>${pilotMoney(best.perFunded, cur)}</b>.` : '';
   const yieldHtml = `<div class="anp-grid2">
     <div class="panel anp-card">
-      <div class="anp-head"><div><h3><span class="anp-dot" style="background:#6FA8FF"></span>Rendement des challenges</h3><p>De l’achat au premier payout, sur les comptes achetés pendant la période choisie.</p></div>${seg('by', [['firm','Par firme'],['size','Par taille']])}</div>
+      <div class="anp-head"><div><h3><span class="anp-dot" style="background:#6FA8FF"></span>Rendement des challenges</h3><p>${cxT('Achats, comptes passés funded, dépenses et payouts datés dans la période choisie, quelle que soit la date d’achat du compte.', 'Purchases, accounts gone funded, costs and payouts dated within the chosen period, whatever the account’s purchase date.')}</p></div>${seg('by', [['firm','Par firme'],['size','Par taille']])}</div>
       ${y.rows.length ? `<div class="anp-frow anp-fhead"><span>${s.by === 'size' ? 'Firme et taille' : 'Prop firm'}</span><span>Achetés → funded → payés</span><span>Coût / funded</span><span>Rendement</span><span>1er payout</span></div>
-      ${y.rows.map(r=>`<div class="anp-frow"><span class="anp-acc">${firmLogoHtml(r.firm, 26)}<b>${rname(r)}</b></span>
-        <span><span class="anp-fb"><i class="p" style="width:${r.bought ? (r.funded / r.bought * 100).toFixed(0) : 0}%"></i><i class="f" style="width:${r.bought ? (r.paidN / r.bought * 100).toFixed(0) : 0}%"></i></span><span class="anp-fbt">${r.bought} acheté${r.bought>1?'s':''} · <b class="p">${r.funded} funded</b> · <b class="f">${r.paidN} payé${r.paidN>1?'s':''}</b></span></span>
-        <span class="anp-num">${r.perFunded != null ? pilotMoney(r.perFunded, cur) : '—'}<small>${r.funded ? cxT('1 funded pour ', '1 funded per ') + (r.bought / r.funded).toLocaleString(cxLoc(), { maximumFractionDigits:1 }) + cxT(' achat' + (r.bought / r.funded >= 2 ? 's' : ''), ' purchase' + (r.bought / r.funded >= 2 ? 's' : '')) : cxT('aucun funded', 'no funded')}</small></span>
+      ${y.rows.map(r=>{ const den = Math.max(r.bought, r.funded, r.paidN, 1); return `<div class="anp-frow"><span class="anp-acc">${firmLogoHtml(r.firm, 26)}<b>${rname(r)}</b></span>
+        <span><span class="anp-fb"><i class="p" style="width:${(r.funded / den * 100).toFixed(0)}%"></i><i class="f" style="width:${(r.paidN / den * 100).toFixed(0)}%"></i></span><span class="anp-fbt">${r.bought} acheté${r.bought>1?'s':''} · <b class="p">${r.funded} funded</b> · <b class="f">${r.paidN} payé${r.paidN>1?'s':''}</b></span></span>
+        <span class="anp-num">${r.perFunded != null ? pilotMoney(r.perFunded, cur) : '—'}<small>${r.funded && r.bought ? cxT('1 funded pour ', '1 funded per ') + (r.bought / r.funded).toLocaleString(cxLoc(), { maximumFractionDigits:1 }) + cxT(' achat' + (r.bought / r.funded >= 2 ? 's' : ''), ' purchase' + (r.bought / r.funded >= 2 ? 's' : '')) : r.funded ? cxT('challenges achetés avant', 'challenges bought earlier') : r.paidN ? cxT('payout sur un compte plus ancien', 'payout on an older account') : cxT('aucun funded', 'no funded')}</small></span>
         <span class="anp-num ${r.roi == null ? '' : r.roi >= 0 ? 'pos' : 'neg'}">${r.roi == null ? '—' : (r.roi > 0 ? '+' : '') + Math.round(r.roi) + ' %'}<small>${pilotSigned(r.paid - r.cost, cur)}</small></span>
-        <span class="anp-num">${r.delay != null ? r.delay + ' j' : '—'}</span></div>`).join('')}
+        <span class="anp-num">${r.delay != null ? r.delay + ' j' : '—'}</span></div>`; }).join('')}
       <div class="anp-legend"><span><i style="background:var(--surface-3)"></i>Achetés</span><span><i style="background:rgba(111,168,255,.55)"></i>Passés funded</span><span><i style="background:rgba(62,214,181,.7)"></i>Au moins un payout</span></div>
-      ${insight ? `<div class="anp-insight">${insight}</div>` : ''}` : `<div class="anp-empty">Aucun achat sur la période. Élargis la période en haut de la page.</div>`}
+      ${insight ? `<div class="anp-insight">${insight}</div>` : ''}` : `<div class="anp-empty">${cxT('Aucun achat, aucune dépense ni aucun payout sur la période. Élargis la période en haut de la page.', 'No purchase, cost or payout in this period. Widen the period at the top of the page.')}</div>`}
     </div>
     <div class="panel anp-card">
       <div class="anp-head"><div><h3><span class="anp-dot" style="background:var(--gold)"></span>Tes challenges en chiffres</h3><p>${s.firm ? escapeHtml((getFirm(s.firm) || {}).name || '') : 'Toutes prop firms'} · ${s.period === 'all' ? 'tout l’historique' : s.period === '365' ? '12 derniers mois' : s.period + ' derniers jours'}</p></div></div>
       <div class="anp-stats">
         <div><span>Taux de réussite des challenges</span><b>${(y.all.passed.length + y.all.failed.length) ? Math.round(y.all.passed.length / (y.all.passed.length + y.all.failed.length) * 100) + ' %' : '—'}<em>${y.all.passed.length} sur ${y.all.passed.length + y.all.failed.length} terminés</em></b></div>
         <div><span>Comptes funded qui ont payé</span><b>${y.all.funded.length ? Math.round(y.all.paid.length / y.all.funded.length * 100) + ' %' : '—'}<em>${y.all.paid.length} sur ${y.all.funded.length}</em></b></div>
-        <div><span>Dépensé sur ces comptes</span><b class="neg">${pilotMoney(y.totCost, cur)}</b></div>
-        <div><span>Payouts encaissés sur ces comptes</span><b class="pos">${pilotMoney(y.totPaid, cur)}</b></div>
+        <div><span>${cxT('Dépensé sur la période', 'Spent in the period')}</span><b class="neg">${pilotMoney(y.totCost, cur)}</b></div>
+        <div><span>${cxT('Payouts encaissés sur la période', 'Payouts received in the period')}</span><b class="pos">${pilotMoney(y.totPaid, cur)}</b></div>
         <div><span>Plus gros payout</span><b>${y.biggest ? pilotMoney(y.biggest, cur) : '—'}</b></div>
         <div><span>Comptes perdus avant le 1er payout</span><b>${y.all.lostBeforePayout.length}</b></div>
       </div>
