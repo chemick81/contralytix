@@ -22072,6 +22072,14 @@ function viewDashboard(){
     const pay = payoutsUnfiltered.filter(p=>cfKeyFn(p.date)===mk).reduce((s,p)=>s+chartVal(p),0);
     return { mk, exp, pay };
   });
+  // Report (23/12/2026, demande de Mickael) : la courbe Net cumulé part du net de tout ce qui précède la
+  // fenêtre affichée, pour finir sur le même net que la Comptabilité quelle que soit la vue (mois / trimestre / année).
+  const cfStart = !cfKeys.length ? '' : cfGran==='year' ? cfKeys[0]+'-01-01'
+    : cfGran==='quarter' ? (()=>{ const [y,q] = cfKeys[0].split('-T'); return `${y}-${pad2((Number(q)-1)*3+1)}-01`; })()
+    : cfKeys[0]+'-01';
+  const cfCarry = !cfStart ? 0
+    : payoutsUnfiltered.filter(p=>p.date && p.date < cfStart).reduce((s,p)=>s+chartVal(p),0)
+      - allExpensesUnfiltered.filter(e=>e.date && e.date < cfStart).reduce((s,e)=>s+chartVal(e),0);
   // Échelle des barres Dépenses/Payouts du widget "Cash flow" — voir renderCombinedPerfChart ci-dessous.
   const maxVal = Math.max(1, ...chartData.map(d=>Math.max(d.exp,d.pay)));
 
@@ -22418,8 +22426,9 @@ function viewDashboard(){
             ${chip('pay','Payouts','var(--accent)')}
             ${chip('net','Net cumulé','var(--gold)')}
           </div>
-          ${renderCombinedPerfChart(chartData, maxVal, cs, cfGran==='year' ? yearLabel : cfGran==='quarter' ? quarterLabel : monthLabel)}
-          <div class="field-hint" style="margin-top:6px;">Dépenses/Payouts = montants de la période. Net cumulé = somme des (payouts − dépenses) période par période — pas un solde de compte réel. Clique une puce ci-dessus pour l'afficher/la masquer.</div>
+          ${(()=>{ state.__cfChart = { chartData, maxVal, cs, labelFn: cfGran==='year' ? yearLabel : cfGran==='quarter' ? quarterLabel : monthLabel, carry: cfCarry, start: cfStart };
+            return `<div class="cf-chart" data-cf-fit="1">${renderCombinedPerfChart(chartData, maxVal, cs, state.__cfChart.labelFn, { carry: cfCarry })}</div>`; })()}
+          <div class="field-hint" style="margin-top:6px;">${cs.net !== false && Math.abs(cfCarry) >= 0.5 ? `<b class="mono" style="color:var(--gold);font-weight:600;">${cxT('Report au', 'Carried forward at')} ${fmtDate(cfStart)} : ${cfCarry>=0?'+':''}${fmtMoneyShort(cfCarry)}</b> — ${cxT('net de tout ce qui précède, la courbe part de là. ', 'net of everything before; the curve starts there. ')}` : ''}Dépenses/Payouts = montants de la période. Net cumulé = somme des (payouts − dépenses) période par période — pas un solde de compte réel. Clique une puce ci-dessus pour l'afficher/la masquer.</div>
           `}
         </div>
       </div>`;
@@ -22761,12 +22770,14 @@ function fmtMoneyShort(n){
 // classique à double axe. `series` = { exp, pay, net } (booléens) contrôle l'affichage indépendant
 // de chaque série — voir state.dashboardLayout.chartSeries, persisté par compte comme le reste de la
 // disposition du Dashboard.
-function renderCombinedPerfChart(chartData, maxVal, series, labelFn = monthLabel){
+function renderCombinedPerfChart(chartData, maxVal, series, labelFn = monthLabel, opts = {}){
   const showExp = series.exp !== false, showPay = series.pay !== false, showNet = series.net !== false;
   if(!showExp && !showPay && !showNet){
     return `<div class="empty-sub" style="padding:24px 0;text-align:center;">Aucune série sélectionnée — active Dépenses, Payouts ou Net cumulé ci-dessus.</div>`;
   }
-  const w=560, h=210, padL=10, padR=10, padTop=18, padBottom=30;
+  // 23/12/2026 : dessiné à la largeur réelle de sa zone (cfFit), plus de bandes vides à gauche / à droite ;
+  // marges latérales pour que les étiquettes des extrémités ne soient pas coupées.
+  const w = Math.max(320, Math.round(opts.w || 560)), h=220, padL=30, padR=30, padTop=22, padBottom=30;
   const plotW = w - padL - padR, plotH = h - padTop - padBottom;
   const n = chartData.length;
   const stepX = n>1 ? plotW/(n-1) : 0;
@@ -22774,6 +22785,9 @@ function renderCombinedPerfChart(chartData, maxVal, series, labelFn = monthLabel
   const baseY = padTop + plotH;
   const barMaxH = plotH*0.82;
   const barW = Math.min(22, stepX*0.28 || 22);
+  const mono = 'font-family="JetBrains Mono, monospace"';
+  const halo = 'stroke="var(--surface)" stroke-width="3" paint-order="stroke" stroke-linejoin="round"';
+  const barTops = []; // étiquettes des barres déjà posées (x, y), pour écarter celles de la courbe
 
   let bars = '';
   if(showExp || showPay){
@@ -22783,20 +22797,21 @@ function renderCombinedPerfChart(chartData, maxVal, series, labelFn = monthLabel
       if(showExp){
         const hExp = maxVal>0 ? (d.exp/maxVal)*barMaxH : 0;
         bars += `<rect x="${bx.toFixed(1)}" y="${(baseY-hExp).toFixed(1)}" width="${barW}" height="${hExp.toFixed(1)}" rx="3" fill="var(--danger)" opacity="0.85"/>`;
-        if(d.exp>0) bars += `<text x="${(bx+barW/2).toFixed(1)}" y="${Math.max(padTop-4, baseY-hExp-5).toFixed(1)}" text-anchor="middle" font-size="9" fill="var(--danger)" font-family="JetBrains Mono, monospace">${fmtMoneyShort(d.exp)}</text>`;
+        if(d.exp>0){ const ty = Math.max(padTop-4, baseY-hExp-5); barTops.push({ x: bx+barW/2, y: ty, top: baseY-hExp }); bars += `<text x="${(bx+barW/2).toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" font-size="9" fill="var(--danger)" ${mono} ${halo}>${fmtMoneyShort(d.exp)}</text>`; }
         bx += barW + 4;
       }
       if(showPay){
         const hPay = maxVal>0 ? (d.pay/maxVal)*barMaxH : 0;
         bars += `<rect x="${bx.toFixed(1)}" y="${(baseY-hPay).toFixed(1)}" width="${barW}" height="${hPay.toFixed(1)}" rx="3" fill="var(--accent)" opacity="0.9"/>`;
-        if(d.pay>0) bars += `<text x="${(bx+barW/2).toFixed(1)}" y="${Math.max(padTop-4, baseY-hPay-5).toFixed(1)}" text-anchor="middle" font-size="9" fill="var(--accent)" font-family="JetBrains Mono, monospace">${fmtMoneyShort(d.pay)}</text>`;
+        if(d.pay>0){ const ty = Math.max(padTop-4, baseY-hPay-5); barTops.push({ x: bx+barW/2, y: ty, top: baseY-hPay }); bars += `<text x="${(bx+barW/2).toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" font-size="9" fill="var(--accent)" ${mono} ${halo}>${fmtMoneyShort(d.pay)}</text>`; }
       }
     });
   }
 
   let lineBlock = '';
   if(showNet){
-    let cum = 0;
+    // Départ = report (net de tout ce qui précède la fenêtre), pas 0.
+    let cum = Number(opts.carry) || 0;
     const values = chartData.map(d=>{ cum += (d.pay - d.exp); return cum; });
     const minV = Math.min(0, ...values), maxV = Math.max(0, ...values);
     const range = (maxV - minV) || 1;
@@ -22804,7 +22819,16 @@ function renderCombinedPerfChart(chartData, maxVal, series, labelFn = monthLabel
     const linePts = values.map((v,i)=>`${centerX(i).toFixed(1)},${yAt(v).toFixed(1)}`).join(' ');
     const areaPts = `${centerX(0).toFixed(1)},${yAt(0).toFixed(1)} ${linePts} ${centerX(values.length-1).toFixed(1)},${yAt(0).toFixed(1)}`;
     const dots = values.map((v,i)=>`<circle cx="${centerX(i).toFixed(1)}" cy="${yAt(v).toFixed(1)}" r="3" fill="var(--gold)"/>`).join('');
-    const valueLabels = values.map((v,i)=>`<text x="${centerX(i).toFixed(1)}" y="${Math.max(10, yAt(v)-8).toFixed(1)}" text-anchor="middle" font-size="9.5" fill="var(--gold)" font-family="JetBrains Mono, monospace">${v>=0?'+':''}${fmtMoneyShort(v)}</text>`).join('');
+    // Étiquette au-dessus du point ; en dessous si elle chevauche celle d'une barre ou si le point touche le haut.
+    const valueLabels = values.map((v,i)=>{
+      const x = centerX(i), py = yAt(v), txt = `${v>=0?'+':''}${fmtMoneyShort(v)}`, half = txt.length * 3 + 4;
+      const clash = y=>barTops.some(b=>Math.abs(b.x - x) < half + 12 && Math.abs(b.y - y) < 11);
+      let y = py - 8;
+      if(y < 10 || clash(y)) y = py + 16;
+      if(clash(y) || y > baseY - 2) y = Math.max(10, py - 8);
+      return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--gold)" ${mono} ${halo}>${txt}</text>`;
+    }).join('');
+    const zero = minV < 0 && maxV > 0 ? `<line x1="${padL}" x2="${w-padR}" y1="${yAt(0).toFixed(1)}" y2="${yAt(0).toFixed(1)}" stroke="var(--border)" stroke-dasharray="3 4"/>` : '';
     lineBlock = `
       <defs>
         <linearGradient id="perfCurveGrad" x1="0" y1="0" x2="0" y2="1">
@@ -22812,20 +22836,34 @@ function renderCombinedPerfChart(chartData, maxVal, series, labelFn = monthLabel
           <stop offset="100%" stop-color="var(--gold)" stop-opacity="0"/>
         </linearGradient>
       </defs>
+      ${zero}
       <polygon points="${areaPts}" fill="url(#perfCurveGrad)"/>
       <polyline points="${linePts}" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
       ${dots}
       ${valueLabels}`;
   }
 
-  const labels = chartData.map((d,i)=>`<text x="${centerX(i).toFixed(1)}" y="${h-8}" text-anchor="middle" font-size="10" fill="var(--text-faint)" font-family="JetBrains Mono, monospace">${labelFn(d.mk)}</text>`).join('');
+  // Libellés de l'axe : un sur deux quand la place manque (le dernier toujours affiché).
+  const lblW = Math.max(...chartData.map(d=>String(labelFn(d.mk)).length), 1) * 6.2 + 8;
+  const every = n > 1 && stepX < lblW ? Math.ceil(lblW / stepX) : 1;
+  const labels = chartData.map((d,i)=>((n - 1 - i) % every === 0) ? `<text x="${centerX(i).toFixed(1)}" y="${h-8}" text-anchor="middle" font-size="10" fill="var(--text-faint)" ${mono}>${labelFn(d.mk)}</text>` : '').join('');
 
-  return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:${h}px;overflow:visible;">
+  return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:${h}px;overflow:visible;display:block;">
     ${bars}
     ${lineBlock}
     ${labels}
   </svg>`;
 }
+// Redessine le Cash flow à la largeur réelle de sa zone (appelé après rendu et au redimensionnement).
+function cfFit(){
+  const c = state.__cfChart; if(!c) return;
+  document.querySelectorAll('[data-cf-fit]').forEach(el=>{
+    const w = el.clientWidth; if(!w || Math.abs(w - (Number(el.dataset.cfW) || 0)) < 4) return;
+    el.dataset.cfW = w;
+    el.innerHTML = renderCombinedPerfChart(c.chartData, c.maxVal, c.cs, c.labelFn, { carry: c.carry, w });
+  });
+}
+window.addEventListener('resize', ()=>{ clearTimeout(window.__cfT); window.__cfT = setTimeout(cfFit, 150); });
 // Widget "Puis-je racheter un compte cette semaine ?" — voir treasuryEur/repurchaseMargin dans
 // viewDashboard(). Tant que l'utilisateur n'a pas renseigné le coût de son prochain achat prévu
 // (profiles.next_purchase_budget), affiche une invite plutôt qu'un verdict inventé.
@@ -34674,6 +34712,7 @@ function bindViewEvents(){
   if(cashSettingsBtn2) cashSettingsBtn2.onclick = editCashSettingsModal;
   bindPnlCal();
   requestAnimationFrame(bpwFit);
+  requestAnimationFrame(cfFit);
   const dashCalPrev = document.getElementById('dashcal-prev');
   if(dashCalPrev) dashCalPrev.onclick = ()=>{
     const mk = state.filters.dashboard.calMonth || todayISO().slice(0,7);
