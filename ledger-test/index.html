@@ -17063,6 +17063,15 @@ function render(){
   }
   const root = document.getElementById('app-root');
   const ann = state.appSettings && state.appSettings.announcement;
+  // 23/12/2026 : render() reconstruit toute la page, menu compris ; sans ça, déplier un groupe du menu
+  // (ex. « Mon compte ») ou changer de page faisait remonter le menu tout en haut. On garde sa position.
+  const navOld = root.querySelector('.sidebar .nav'), sideOld = root.querySelector('.sidebar');
+  const navPos = { nav: navOld ? navOld.scrollTop : 0, side: sideOld ? sideOld.scrollTop : 0 };
+  if(navPos.nav || navPos.side) queueMicrotask(()=>{
+    const n = root.querySelector('.sidebar .nav'), sb = root.querySelector('.sidebar');
+    if(n && navPos.nav) n.scrollTop = navPos.nav;
+    if(sb && navPos.side) sb.scrollTop = navPos.side;
+  });
   root.innerHTML = `
     <aside class="sidebar${navRail() ? ' is-rail' : ''}">
       <div class="brand brand-home" data-nav="dashboard" role="link" tabindex="0" title="Retour à l'accueil" aria-label="Contralytix — retour à l'accueil">
