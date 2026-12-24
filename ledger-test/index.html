@@ -3957,6 +3957,28 @@ html{overflow-x:clip;}
 .cx-tblwrap{overflow-x:auto;}
 .cx-waitbar{display:flex;align-items:center;gap:8px;padding:10px 18px;font-size:12.5px;color:#9CC2FF;background:rgba(94,162,255,.08);border-bottom:1px solid var(--border);}
 .cx-tbl{width:100%;border-collapse:collapse;min-width:720px;}
+.cx-acc{margin-top:16px;}
+.cx-acc .cx-card-h > div:first-child{max-width:560px;}
+.cx-acc-t{display:block;font-size:14.5px;} .cx-acc-s{display:block;color:var(--text-dim);font-size:12px;line-height:1.45;margin-top:3px;}
+.cx-acc-n{font-size:12px;color:var(--text-dim);} .cx-acc-n b{color:var(--accent);font-family:'JetBrains Mono',monospace;}
+.cx-acc-all{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--text-dim);cursor:pointer;}
+.cx-alist{padding:4px 18px 12px;}
+.cx-afirm{padding:8px 0;border-bottom:1px solid var(--border-soft);} .cx-afirm:last-child{border-bottom:0;}
+.cx-afh{display:flex;align-items:center;gap:8px;padding:4px 0 6px;font-size:12.5px;}
+.cx-afh > span:not(.cx-afbtn){font:500 11px 'JetBrains Mono',monospace;color:var(--text-faint);}
+.cx-afbtn{margin-left:auto;font-size:11.5px;color:var(--text-faint);}
+.cx-arow{display:grid;grid-template-columns:42px minmax(0,1fr) auto 96px;gap:10px;align-items:center;padding:6px 4px 6px 2px;border-radius:8px;}
+.cx-arow:hover{background:var(--surface-2);}
+.cx-arow.is-off .cx-an{opacity:.55;}
+.cx-an{display:flex;align-items:center;gap:8px;min-width:0;font-size:12.5px;flex-wrap:wrap;}
+.cx-as{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;justify-self:end;}
+.cx-as i{width:7px;height:7px;border-radius:50%;}
+.cx-as.ok{color:var(--accent);} .cx-as.ok i{background:var(--accent);}
+.cx-as.na{color:var(--text-faint);} .cx-as.na i{background:var(--text-faint);}
+.cx-as.off{color:var(--gold);} .cx-as svg{width:12px;height:12px;}
+@media (max-width:640px){ .cx-arow{grid-template-columns:42px minmax(0,1fr) auto;} .cx-arow .plat-chip{display:none;} .cx-alist{padding:4px 10px 10px;} }
+.dlx-off-chip{font:600 10.5px 'JetBrains Mono',monospace;color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent);border:1px dashed color-mix(in srgb,var(--gold) 55%,var(--border));border-radius:6px;padding:2px 7px;cursor:pointer;}
+.dlx-off-chip:hover{background:color-mix(in srgb,var(--gold) 20%,transparent);}
 .cx-tbl th{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-faint);text-align:left;padding:10px 18px;}
 .cx-tbl td{padding:12px 18px;border-top:1px solid var(--border);vertical-align:middle;font-size:12.5px;}
 .cx-load{color:var(--text-dim);text-align:center;padding:22px !important;}
@@ -10376,6 +10398,7 @@ const ICONS = {
   externalLink: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
   link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 15l6-6"/><path d="M10.5 6.5l1.2-1.2a3.5 3.5 0 0 1 5 5L15.5 11.5"/><path d="M13.5 17.5l-1.2 1.2a3.5 3.5 0 0 1-5-5l1.2-1.2"/></svg>',
   download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/></svg>',
+  pause: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
   pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3-1-6Z"/><path d="M12 14v7"/></svg>',
   bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 16v-5a6 6 0 1 0-12 0v5l-1.5 2.5h15L18 16Z"/><path d="M9.5 20a2.5 2.5 0 0 0 5 0"/></svg>',
   sparkles: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M11 3.5 12.6 8l4.4 1.6-4.4 1.6L11 15.7l-1.6-4.5L5 9.6 9.4 8 11 3.5Z"/><path d="M18 14.5l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9.9-2.3Z"/></svg>',
@@ -16530,8 +16553,11 @@ function normalizeDashboardLayout(parsed){
   // Vues fournies renommées (21/12/2026) : « Mon mois » → « Ma rentabilité ».
   if(DASH_PRESET_ALIAS[parsed.activeView]) parsed.activeView = DASH_PRESET_ALIAS[parsed.activeView];
   if(DASH_PRESET_ALIAS[parsed.defaultView]) parsed.defaultView = DASH_PRESET_ALIAS[parsed.defaultView];
-  const eco = (parsed.eco && typeof parsed.eco === 'object' && Array.isArray(parsed.eco.curs)) ? { curs: parsed.eco.curs.map(String).slice(0, 12), imp: ['all','mh','h'].includes(parsed.eco.imp) ? parsed.eco.imp : 'mh', tab: ['week','next'].includes(parsed.eco.tab) ? 'week' : 'today', alert: parsed.eco.alert !== false } : undefined;
-  return { order, hidden, sizes, collapsed, chartSeries, eco, views, activeView: okId(parsed.activeView) ? parsed.activeView : null, defaultView: okId(parsed.defaultView) ? parsed.defaultView : null };
+  // 24/12/2026 : les autres réglages des Annonces éco (annonces suivies, notifications…) sont gardés ; avant,
+  // ils étaient perdus à chaque connexion. Comptes exclus de la synchro Deltalytix : dlxOff.
+  const eco = (parsed.eco && typeof parsed.eco === 'object' && Array.isArray(parsed.eco.curs)) ? { ...parsed.eco, curs: parsed.eco.curs.map(String).slice(0, 12), imp: ['all','mh','h'].includes(parsed.eco.imp) ? parsed.eco.imp : 'mh', tab: ['week','next'].includes(parsed.eco.tab) ? 'week' : 'today', alert: parsed.eco.alert !== false } : undefined;
+  const dlxOff = Array.isArray(parsed.dlxOff) ? [...new Set(parsed.dlxOff.map(String))].slice(0, 2000) : [];
+  return { order, hidden, sizes, collapsed, chartSeries, eco, dlxOff, views, activeView: okId(parsed.activeView) ? parsed.activeView : null, defaultView: okId(parsed.defaultView) ? parsed.defaultView : null };
 }
 function defaultDashboardLayout(){
   const defaultOrder = DASHBOARD_WIDGETS.map(w=>w.id);
@@ -26370,6 +26396,12 @@ function accountCard(a){
   actions += `<button class="btn btn-ghost btn-sm" data-notes="${a.id}" title="Notes et journal du compte">${icon('fileText')}Notes${state.account_notes.filter(n=>n.accountId===a.id).length ? ` (${state.account_notes.filter(n=>n.accountId===a.id).length})` : ''}</button>`;
   more.push({ icon:'clock', label:'Historique du statut', click:`[data-history="${a.id}"]`, group:'Compte' });
   hidden += `<button type="button" data-history="${a.id}"></button>`;
+  if(dlx().connected){
+    const off = dlxIsOff(a.id);
+    more.push(off ? { icon:'link', label:cxT('Synchroniser avec Deltalytix', 'Sync with Deltalytix'), sub:cxT('Séances, radar et alertes reprennent à la prochaine synchro.', 'Sessions, radar and alerts resume at the next sync.'), click:`[data-dlx-off="${a.id}"]`, group:'Deltalytix' }
+      : { icon:'pause', label:cxT('Exclure de la synchro Deltalytix', 'Exclude from Deltalytix sync'), sub:cxT('Plus de séances, de radar ni d’alerte breached pour ce compte. Ce qui est déjà importé reste.', 'No more sessions, radar or breached alerts for this account. Data already imported stays.'), click:`[data-dlx-off="${a.id}"]`, group:'Deltalytix' });
+    hidden += `<button type="button" data-dlx-off="${a.id}"></button>`;
+  }
   if(editable){
     more.push({ icon:'edit', label:'Modifier le compte', click:`[data-edit-account="${a.id}"]`, group:'Compte' });
     more.push({ icon:'trash', label:'Supprimer le compte', click:`[data-del-account="${a.id}"]`, group:'Compte', danger:true });
@@ -26390,6 +26422,7 @@ function accountCard(a){
             <span class="firm-name-inline">${firmLogoHtml(firm,18)}${firm?firm.name:'—'}</span>
             <span class="acc-size">${sizeLabel(a)}</span>
             ${platformChipHtml(a.platform)}
+            ${dlx().connected && dlxIsOff(a.id) ? `<button type="button" class="dlx-off-chip" data-dlx-off="${a.id}" title="${escapeHtml(cxT('Exclu de la synchro Deltalytix — cliquer pour le synchroniser à nouveau', 'Excluded from Deltalytix sync — click to sync it again'))}">DX off</button>` : ''}
             <span class="text-faint">·</span>
             <span class="tag-pseudo">${trader?trader.pseudo:'—'}</span>
             ${paymentTypeBadgeHtml(a)}
@@ -32268,7 +32301,38 @@ function dlxCacheKey(name){ return `cx-dlx-${name}-${currentUserId()||'anon'}`; 
 function dlxLoadCache(name){ try{ const v = localStorage.getItem(dlxCacheKey(name)); return v ? JSON.parse(v) : null; }catch(e){ return null; } }
 function dlxSaveCache(name, v){ try{ if(v==null) localStorage.removeItem(dlxCacheKey(name)); else localStorage.setItem(dlxCacheKey(name), JSON.stringify(v)); }catch(e){} }
 // Santé d'un compte d'après Deltalytix (dernière synchro) : { breached, lastTradeDay, remainingLoss, balance }
-function dlxHealthOf(accId){ const h = dlx().health; return h && h.byId ? h.byId[accId] || null : null; }
+function dlxHealthOf(accId){ if(dlxIsOff(accId)) return null; const h = dlx().health; return h && h.byId ? h.byId[accId] || null : null; }
+/* Comptes exclus de la synchro Deltalytix (24/12/2026, demande de Mickael : comptes Live TPT avec wallet,
+   sans buffer, dont Deltalytix gère mal les retraits ; comptes saisis à la main). Pour un compte exclu, tout
+   s'arrête : plus de séances / P&L écrits, plus de pointage Radar, plus de santé (breached, marge drawdown),
+   plus d'alerte « connexion en retard », plus de plateforme complétée. Ce qui est déjà importé reste.
+   Rangé dans profiles.dashboard_layout.dlxOff (pas de migration) ; le serveur relit la liste à chaque synchro. */
+function dlxOffSet(){
+  const arr = (state.dashboardLayout && Array.isArray(state.dashboardLayout.dlxOff)) ? state.dashboardLayout.dlxOff : [];
+  if(!state.__dlxOff || state.__dlxOff.src !== arr) state.__dlxOff = { src: arr, set: new Set(arr.map(String)) };
+  return state.__dlxOff.set;
+}
+function dlxIsOff(id){ return dlxOffSet().has(String(id)); }
+function dlxSetOff(ids, off){
+  if(!state.dashboardLayout) return;
+  const s = new Set(dlxOffSet());
+  ids.forEach(id=>off ? s.add(String(id)) : s.delete(String(id)));
+  state.dashboardLayout.dlxOff = [...s];
+  saveDashboardLayout();
+}
+function dlxToggleOff(id){
+  const a = getAccount(id); if(!a) return;
+  const off = !dlxIsOff(id);
+  dlxSetOff([id], off);
+  const name = `${(getFirm(a.propFirmId)||{}).name || 'Compte'} ${sizeLabelRaw(a) || ''}`.trim();
+  showToast(off ? cxT(`${name} exclu de la synchro Deltalytix. Ce qui est déjà importé reste.`, `${name} excluded from Deltalytix sync. Data already imported stays.`)
+    : cxT(`${name} de nouveau synchronisé avec Deltalytix (à la prochaine synchro).`, `${name} synced with Deltalytix again (from the next sync).`), '', off ? null : ()=>dlxSync());
+  render();
+}
+document.addEventListener('click', e=>{
+  const b = e.target.closest('[data-dlx-off]'); if(!b) return;
+  e.preventDefault(); dlxToggleOff(b.dataset.dlxOff);
+});
 // Comptes encore « Actif » dans Contralytix mais breached d'après Deltalytix (alerte non ignorée).
 function dlxBreachCandidates(){
   const d = dlx();
@@ -32492,7 +32556,7 @@ async function dlxSyncImpl(opts){
     dlxSaveCache('health', d.health);
     // Plateforme connue chez Deltalytix mais pas encore renseignée ici : on la complète (jamais d'écrasement).
     for(const h of (r.data.health || [])){
-      const acc = h.platform && getAccount(h.accountId);
+      const acc = h.platform && !dlxIsOff(h.accountId) && getAccount(h.accountId);
       if(acc && !acc.platform && PLATFORMS[h.platform] && canEdit(acc)) await upsert('accounts', { ...acc, platform: h.platform });
     }
     // Journées tradées déjà connues AVANT la synchro, pour n'annoncer que les nouvelles.
@@ -32629,7 +32693,7 @@ function dlxDisconnect(){
 
 // Résumé lisible d'une synchro : comptes suivis / introuvables, nouvelles journées tradées.
 function dlxSyncSummary(data, before){
-  const funded = dmFundedAccounts();
+  const funded = dmFundedAccounts().filter(a=>!dlxIsOff(a.id));   // comptes exclus de la synchro : ni suivis ni introuvables
   const fundedIds = new Set(funded.map(a=>String(a.id)));
   let matchedIds = Array.isArray(data.matchedIds) ? data.matchedIds.map(String) : null;
   let missingIds = Array.isArray(data.missingIds) ? data.missingIds.map(String) : null;
@@ -32692,7 +32756,9 @@ function dlxRadarStripHtml(){
 const DLX_SERVICE_LABELS = { tradovate:'Tradovate', 'rithmic-protocol':'Rithmic', rithmic:'Rithmic', ibkr:'Interactive Brokers', dxfeed:'DXfeed', thor:'Thor', etp:'ETP' };
 function dlxStaleHtml(){
   const d = dlx();
-  const st = d.connected && d.health && Array.isArray(d.health.stale) ? d.health.stale : [];
+  const st = (d.connected && d.health && Array.isArray(d.health.stale) ? d.health.stale : [])
+    .map(c=>Array.isArray(c.accountIds) ? { ...c, accountIds: c.accountIds.filter(id=>!dlxIsOff(id)), accounts: c.accountIds.filter(id=>!dlxIsOff(id)).length } : c)
+    .filter(c=>!Array.isArray(c.accountIds) || c.accountIds.length);
   if(!st.length) return '';
   // 23/10/2026 (demande de Mickael) : on nomme les comptes concernés, retrouvés côté navigateur avec
   // la même règle que les cartes du Radar (dlxStaleFor) ; à défaut, on garde le simple compteur.
@@ -33015,11 +33081,44 @@ function viewConnexions(){
         <div class="cx-tblwrap"><table class="cx-tbl"><thead><tr><th>Plateforme</th><th>Comptes</th><th>Dernière synchro</th><th>État</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
         <div class="cx-foot"><span>Pour retirer une connexion : Paramètres › Connexions sur <a href="${DLX_SITE}" target="_blank" rel="noopener">deltalytix.app ↗</a> (impossible depuis leur API).</span><div class="cx-btns"><button type="button" class="btn btn-ghost btn-sm" data-cx-reload title="Relire la liste">${icon('reset')}</button><button type="button" class="btn btn-outline btn-sm cx-add" data-cx-add>+ Ajouter une plateforme</button></div></div>
       </div>
+      ${cxAccountsCardHtml()}
     </div>
     ${howto}
   </div>`;
 }
 function connPaint(){ if(state.route === 'connexions'){ renderView(); } }
+// Comptes synchronisés (24/12/2026) : un interrupteur par compte pour l'exclure de la synchro Deltalytix.
+function cxAccountsCardHtml(){
+  const st = state.__cxAcc || (state.__cxAcc = { all:false });
+  const mine = (typeof accountsInScope === 'function' ? accountsInScope() : state.accounts).filter(a=>isMineAccount(a));
+  const list = mine.filter(a=>st.all || a.status === 'ACTIF');
+  const offN = list.filter(a=>dlxIsOff(a.id)).length, closedN = mine.filter(a=>a.status !== 'ACTIF').length;
+  const groups = new Map();
+  list.forEach(a=>{ const k = String(a.propFirmId); if(!groups.has(k)) groups.set(k, []); groups.get(k).push(a); });
+  const typeRank = { LIVE:0, PA:1, CHALLENGE:2 };
+  const firms = [...groups.entries()].map(([k, accs])=>({ firm:getFirm(k), accs: accs.sort((x,y)=>(typeRank[x.type] ?? 3) - (typeRank[y.type] ?? 3) || String(x.accountNumber||'').localeCompare(String(y.accountNumber||''))) }))
+    .sort((x,y)=>String((x.firm||{}).name||'').localeCompare(String((y.firm||{}).name||'')));
+  const h = dlx().health && dlx().health.byId || {};
+  const row = a=>{
+    const off = dlxIsOff(a.id), found = !!h[a.id];
+    const stTxt = off ? `<span class="cx-as off">${icon('pause')}${cxT('Exclu', 'Excluded')}</span>`
+      : found ? `<span class="cx-as ok"><i></i>${cxT('Suivi', 'Tracked')}</span>`
+      : `<span class="cx-as na" title="${escapeHtml(cxT('Ce numéro n’a pas été trouvé dans Deltalytix à la dernière synchro.', 'This number was not found in Deltalytix at the last sync.'))}"><i></i>${cxT('Pas trouvé', 'Not found')}</span>`;
+    const label = cxT(`Synchroniser ${(getFirm(a.propFirmId)||{}).name || ''} ${sizeLabelRaw(a) || ''} ${a.accountNumber || ''} avec Deltalytix`, `Sync ${(getFirm(a.propFirmId)||{}).name || ''} ${sizeLabelRaw(a) || ''} ${a.accountNumber || ''} with Deltalytix`);
+    return `<div class="cx-arow${off ? ' is-off' : ''}">
+      <label class="switch"><input type="checkbox" role="switch" data-cx-acc="${a.id}" ${off ? '' : 'checked'} aria-label="${escapeHtml(label)}"><span class="switch-track"></span></label>
+      <span class="cx-an">${typeBadgeHtml(a.type)}<b>${escapeHtml(sizeLabelRaw(a) || '—')}</b>${maskAccountNumber(a.accountNumber)}${a.status !== 'ACTIF' ? `<span class="badge ${statusBadgeClass(a)}">${statusLabel(a)}</span>` : ''}</span>
+      ${platformChipHtml(a.platform)}${stTxt}</div>`;
+  };
+  const body = firms.length ? firms.map(g=>`<div class="cx-afirm"><div class="cx-afh">${firmLogoHtml(g.firm, 16)}<b>${escapeHtml((g.firm||{}).name || '—')}</b><span>${g.accs.length}</span>
+      ${g.accs.length > 1 ? `<span class="cx-afbtn"><button type="button" class="dlx-textbtn" data-cx-firm-on="${g.accs.map(a=>a.id).join(',')}">${cxT('Tout activer', 'All on')}</button> · <button type="button" class="dlx-textbtn" data-cx-firm-off="${g.accs.map(a=>a.id).join(',')}">${cxT('Tout couper', 'All off')}</button></span>` : ''}</div>${g.accs.map(row).join('')}</div>`).join('')
+    : `<div class="cx-load">${cxT('Aucun compte actif.', 'No active account.')}</div>`;
+  return `<div class="panel cx-card cx-acc">
+    <div class="cx-card-h"><div><b class="cx-acc-t">${cxT('Comptes synchronisés', 'Synced accounts')}</b><small class="cx-acc-s">${cxT('Coupe la synchro d’un compte : Deltalytix n’y écrit plus ses séances, son P&amp;L ni ses alertes (radar, breached, marge). Ce qui est déjà importé reste. Utile pour un compte Live avec wallet, ou un compte que tu saisis à la main.', 'Turn sync off for an account: Deltalytix no longer writes its sessions, P&amp;L or alerts (radar, breached, margin). Data already imported stays. Handy for a Live account with a wallet, or one you enter by hand.')}</small></div>
+      <div class="cx-btns"><span class="cx-acc-n"><b>${list.length - offN}</b> / ${list.length} ${cxT('synchronisés', 'synced')}</span>${closedN ? `<label class="cx-acc-all"><input type="checkbox" data-cx-acc-all ${st.all ? 'checked' : ''}> ${cxT(`Voir aussi les ${closedN} comptes terminés`, `Also show the ${closedN} closed accounts`)}</label>` : ''}</div></div>
+    <div class="cx-alist">${body}</div>
+  </div>`;
+}
 async function connSyncOne(id){
   const c = connState(); c.busy[id] = true; connPaint();
   const r = await dlxCall('connection_sync', { id });
@@ -33105,6 +33204,10 @@ async function connDeltalytixFlow(kind){
   }, 1000);
 }
 function bindConnexions(){
+  document.querySelectorAll('[data-cx-acc]').forEach(b=>b.onchange=()=>{ dlxSetOff([b.dataset.cxAcc], !b.checked); renderView(); });
+  document.querySelectorAll('[data-cx-firm-on]').forEach(b=>b.onclick=()=>{ dlxSetOff(b.dataset.cxFirmOn.split(','), false); renderView(); });
+  document.querySelectorAll('[data-cx-firm-off]').forEach(b=>b.onclick=()=>{ const ids = b.dataset.cxFirmOff.split(','); dlxSetOff(ids, true); renderView(); showToast(cxT(`${ids.length} compte${ids.length>1?'s':''} exclu${ids.length>1?'s':''} de la synchro Deltalytix.`, `${ids.length} account${ids.length>1?'s':''} excluded from Deltalytix sync.`)); });
+  document.querySelectorAll('[data-cx-acc-all]').forEach(b=>b.onchange=()=>{ (state.__cxAcc = state.__cxAcc || {}).all = b.checked; renderView(); });
   document.querySelectorAll('[data-cx-sync]').forEach(b=>b.onclick=()=>connSyncOne(b.dataset.cxSync));
   document.querySelectorAll('[data-cx-reload]').forEach(b=>b.onclick=()=>connLoad(true));
   document.querySelectorAll('[data-cx-add]').forEach(b=>b.onclick=()=>connAddModal(b.dataset.cxAdd || null));
@@ -33352,6 +33455,7 @@ function dlxSvcKey(v){ v = String(v||'').toLowerCase(); return v.indexOf('rithmi
 // (un compte qui a des trades plus récents est forcément suivi par une autre connexion, active).
 function dlxNormNum(v){ return String(v||'').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
 function dlxStaleMatch(a, c){
+  if(dlxIsOff(a.id)) return false;
   // Liste exacte envoyée par le serveur (deltalytix.js, 23/10/2026) : prioritaire sur toute déduction.
   if(Array.isArray(c.accountIds)) return c.accountIds.includes(a.id);
   const h = dlxHealthOf(a.id); if(!h) return false;

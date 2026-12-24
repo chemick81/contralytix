@@ -205,6 +205,17 @@ async function userAccounts(db, userId, email) {
   return accounts || [];
 }
 
+// Comptes que l'utilisateur a exclus de la synchro Deltalytix (Profil › Connexions ou menu ⋯ du compte).
+// En cas d'erreur de lecture : aucun exclu, la synchro continue comme avant.
+async function excludedAccountIds(db, userId) {
+  try {
+    const { data, error } = await db.from('profiles').select('dashboard_layout').eq('id', userId).maybeSingle();
+    if (error || !data || !data.dashboard_layout) return new Set();
+    const l = typeof data.dashboard_layout === 'string' ? JSON.parse(data.dashboard_layout) : data.dashboard_layout;
+    return new Set(Array.isArray(l && l.dlxOff) ? l.dlxOff.map(String) : []);
+  } catch (e) { console.error('Deltalytix : lecture des comptes exclus', e.message); return new Set(); }
+}
+
 // Synchro « lecture » (radar, santé des comptes, P&L) pour un utilisateur. Partagée par le bouton
 // (action 'sync') et par la fonction d'arrière-plan deltalytix-refresh-background (synchro auto, 27/11/2026).
 async function runSync(db, user, token, { radar, deadline }) {
@@ -220,7 +231,10 @@ async function runSync(db, user, token, { radar, deadline }) {
     byNum.set(n, (a.metrics && a.metrics.dailyPnL && typeof a.metrics.dailyPnL === 'object') ? a.metrics.dailyPnL : {});
   });
   const since = new Date(Date.now() - SYNC_DAYS * 86400000).toISOString().slice(0, 10);
-  const allMine = await userAccounts(db, user.id, user.email);
+  // Comptes exclus de la synchro par l'utilisateur (24/12/2026, profiles.dashboard_layout.dlxOff) : ignorés
+  // partout ici (pas de journées écrites ni effacées, pas de santé, pas d'alerte de retard).
+  const off = await excludedAccountIds(db, user.id);
+  const allMine = (await userAccounts(db, user.id, user.email)).filter((a) => !off.has(String(a.id)));
   // Connexions broker : plateforme de chaque compte + connexions en retard de synchro
   // (portée connections:read ; absente des autorisations données avant le 13/10/2026).
   const conns = await connectionsOf(token, deadline);
